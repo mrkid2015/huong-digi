@@ -1,0 +1,546 @@
+import Key from "../i18nKey";
+import type { Translation } from "../translation";
+
+export const vi: Translation = {
+	[Key.home]: "Trang chủ",
+	[Key.about]: "Giới thiệu",
+	[Key.archive]: "Lưu trữ",
+	[Key.search]: "Tìm kiếm",
+	[Key.searchNoResults]: "Không tìm thấy kết quả.",
+	[Key.searchTypeSomething]: "Nhập nội dung để tìm kiếm...",
+	[Key.searchLoading]: "Đang tìm kiếm...",
+	[Key.searchSummary]: "Tóm tắt",
+	[Key.searchContent]: "Nội dung",
+	[Key.searchViewMore]: "Xem thêm kết quả (còn {count} kết quả)",
+	[Key.other]: "Khác",
+
+	// Navbar menu groups
+	[Key.navArticles]: "Bài viết",
+	[Key.navSocial]: "Mạng xã hội",
+	[Key.navMine]: "Của tôi",
+	[Key.navAbout]: "Giới thiệu",
+	[Key.navLinks]: "Liên kết",
+	[Key.all]: "Tất cả",
+
+	[Key.tags]: "Thẻ",
+	[Key.categories]: "Danh mục",
+	[Key.allCategories]: "Tất cả danh mục",
+	[Key.allTags]: "Tất cả thẻ",
+	[Key.allSeries]: "Tất cả loạt bài",
+	[Key.recentPosts]: "Bài viết gần đây",
+	[Key.postList]: "Danh sách bài viết",
+	[Key.tableOfContents]: "Mục lục",
+	[Key.tocEmpty]: "Trang này không có mục lục",
+	[Key.music]: "Âm nhạc",
+	[Key.dynamic]: "Khoảnh khắc",
+	[Key.latestDynamics]: "Khoảnh khắc mới nhất",
+	[Key.moreDynamics]: "Thêm khoảnh khắc",
+	[Key.dynamicDescription]: "Những suy nghĩ ngắn và khoảnh khắc thường ngày.",
+	[Key.dynamicEmpty]: "Chưa có khoảnh khắc nào được đăng",
+	[Key.dynamicSearch]: "Tìm khoảnh khắc...",
+	[Key.dynamicNoResults]: "Không tìm thấy khoảnh khắc phù hợp",
+	[Key.dynamicLoading]: "Đang tải khoảnh khắc",
+	[Key.dynamicAllYears]: "Tất cả các năm",
+	[Key.dynamicLoadMore]: "Tải thêm",
+	[Key.dynamicBackToList]: "Quay lại khoảnh khắc",
+	[Key.dynamicProfile]: "Xem hồ sơ của {name}",
+	[Key.dynamicPermalink]: "Liên kết cố định đến khoảnh khắc này",
+	[Key.dynamicCollapseGallery]: "Thu gọn",
+	[Key.dynamicViewOriginal]: "Xem kích thước đầy đủ",
+	[Key.dynamicPreviousImage]: "Ảnh trước",
+	[Key.dynamicNextImage]: "Ảnh tiếp theo",
+	[Key.dynamicViewImage]: "Xem ảnh {index}",
+	[Key.dynamicSelectImage]: "Chọn ảnh {index}",
+	[Key.musicNoPlaying]: "Không có bài đang phát",
+	[Key.musicLyrics]: "Lời bài hát",
+	[Key.musicVolume]: "Âm lượng",
+	[Key.musicPlayMode]: "Chuyển chế độ phát",
+	[Key.musicPrev]: "Bài trước",
+	[Key.musicNext]: "Bài tiếp theo",
+	[Key.musicPlaylist]: "Danh sách phát",
+	[Key.musicNoLyrics]: "Chưa có lời bài hát",
+	[Key.musicLoadingLyrics]: "Đang tải lời bài hát...",
+	[Key.musicFailedLyrics]: "Không tải được lời bài hát",
+	[Key.musicNoSongs]: "Không có bài hát",
+	[Key.musicError]: "Lỗi trình phát",
+	[Key.musicPlay]: "Phát",
+	[Key.musicPause]: "Tạm dừng",
+	[Key.musicProgress]: "Tiến trình phát",
+	[Key.musicCover]: "Ảnh bìa",
+	[Key.musicNoCover]: "Chưa có ảnh bìa",
+	[Key.musicAudioPlayer]: "Trình phát âm thanh",
+	[Key.musicFloatingLyrics]: "Lời bài hát nổi",
+	[Key.musicCloseFloatingLyrics]: "Đóng lời bài hát nổi",
+
+	// Announcement
+	[Key.announcement]: "Thông báo",
+	[Key.announcementClose]: "Đóng",
+
+	[Key.comments]: "Bình luận",
+	[Key.commentSection]: "Bình luận",
+	[Key.commentSubtitle]: "Chia sẻ suy nghĩ và cùng mọi người thảo luận",
+	[Key.commentNotConfigured]: "Hệ thống bình luận chưa được cấu hình",
+	[Key.guestbookCommentHint]:
+		"Bạn chưa bật hệ thống bình luận trong file cấu hình. Sau khi bật, khách truy cập sẽ có thể để lại lời nhắn tại đây",
+	[Key.friends]: "Bạn bè",
+	[Key.friendsDescription]:
+		"Đây là những người bạn của tôi, mời bạn ghé thăm và giao lưu với nhau",
+	[Key.searchFriends]: "Tìm bạn bè...",
+	[Key.friendsEmpty]: "Chưa có bạn bè nào.",
+	[Key.booknav]: "Dấu trang",
+	[Key.booknavDescription]:
+		"Tuyển tập các trang hữu ích, được sắp xếp theo danh mục.",
+	[Key.searchBooknav]: "Tìm dấu trang...",
+	[Key.booknavEmpty]: "Chưa có dấu trang nào.",
+
+	// Project showcase
+	[Key.projects]: "Dự án",
+	[Key.projectsDescription]: "Đây là những dự án tôi đã xây dựng",
+	[Key.projectDetails]: "Xem chi tiết",
+	[Key.projectBack]: "Quay lại dự án",
+	[Key.projectEmpty]: "Chưa có dự án nào",
+	[Key.projectSearch]: "Tìm dự án",
+	[Key.projectStatusPlanning]: "Đang lên kế hoạch",
+	[Key.projectStatusDeveloping]: "Đang phát triển",
+	[Key.projectStatusPublished]: "Đã xuất bản",
+	[Key.projectStatusArchived]: "Đã lưu trữ",
+	[Key.guestbook]: "Sổ lưu bút",
+	[Key.guestbookDescription]:
+		"Mời bạn để lại dấu ấn tại đây, chia sẻ suy nghĩ và góp ý của bạn",
+	[Key.untitled]: "Chưa đặt tiêu đề",
+	[Key.uncategorized]: "Chưa phân loại",
+	[Key.noTags]: "Không có thẻ",
+
+	[Key.wordCount]: "từ",
+	[Key.wordsCount]: "từ",
+	[Key.minuteCount]: "phút",
+	[Key.minutesCount]: "phút",
+	[Key.postCount]: "bài viết",
+	[Key.postsCount]: "bài viết",
+	[Key.tagsCount]: "thẻ",
+	[Key.noData]: "Chưa có dữ liệu",
+
+	[Key.themeColor]: "Màu chủ đề",
+
+	[Key.lightMode]: "Sáng",
+	[Key.darkMode]: "Tối",
+	[Key.systemMode]: "Hệ thống",
+
+	[Key.more]: "Thêm",
+	[Key.collapse]: "Thu gọn",
+
+	[Key.author]: "Tác giả",
+	[Key.publishedAt]: "Ngày đăng",
+	[Key.updatedAt]: "Ngày cập nhật",
+	[Key.readTime]: "Thời gian đọc",
+	[Key.license]: "Giấy phép",
+	[Key.bangumi]: "Bangumi",
+
+	// Bangumi Filter and Status Text
+	[Key.bangumiTitle]: "Bangumi của tôi",
+	[Key.bangumiSubtitle]: "Ghi lại hành trình ACG của tôi",
+	[Key.bangumiFilterAll]: "Tất cả",
+	[Key.bangumiFilterWatched]: "Đã xem",
+	[Key.bangumiFilterWatching]: "Đang xem",
+	[Key.bangumiFilterWish]: "Muốn xem",
+	[Key.bangumiFilterOnHold]: "Tạm dừng",
+	[Key.bangumiFilterDropped]: "Đã bỏ",
+	[Key.bangumiFilterGamePlayed]: "Đã chơi",
+	[Key.bangumiFilterGamePlaying]: "Đang chơi",
+	[Key.bangumiFilterGameWish]: "Muốn chơi",
+	[Key.bangumiFilterBookRead]: "Đã đọc",
+	[Key.bangumiFilterBookReading]: "Đang đọc",
+	[Key.bangumiFilterBookWish]: "Muốn đọc",
+	[Key.bangumiFilterMusicListened]: "Đã nghe",
+	[Key.bangumiFilterMusicListening]: "Đang nghe",
+	[Key.bangumiFilterMusicWish]: "Muốn nghe",
+	[Key.bangumiStatusWish]: "Muốn xem",
+	[Key.bangumiStatusWatched]: "Đã xem",
+	[Key.bangumiStatusWatching]: "Đang xem",
+	[Key.bangumiStatusOnHold]: "Tạm dừng",
+	[Key.bangumiStatusDropped]: "Đã bỏ",
+	[Key.bangumiStatusGameWish]: "Muốn chơi",
+	[Key.bangumiStatusGamePlayed]: "Đã chơi",
+	[Key.bangumiStatusGamePlaying]: "Đang chơi",
+	[Key.bangumiStatusBookWish]: "Muốn đọc",
+	[Key.bangumiStatusBookRead]: "Đã đọc",
+	[Key.bangumiStatusBookReading]: "Đang đọc",
+	[Key.bangumiStatusMusicWish]: "Muốn nghe",
+	[Key.bangumiStatusMusicListened]: "Đã nghe",
+	[Key.bangumiStatusMusicListening]: "Đang nghe",
+	[Key.bangumiStatusUnknown]: "Không rõ",
+	[Key.bangumiNoData]: "Không có dữ liệu",
+	[Key.bangumiNoDataDescription]: "Không có mục nào trong danh mục này",
+	[Key.bangumiEmpty]: "Không có dữ liệu",
+	[Key.bangumiEmptyReason]:
+		"Nguyên nhân có thể: tên người dùng không tồn tại, lỗi kết nối mạng hoặc đã chạm giới hạn API",
+	[Key.bangumiFetchError]: "Không tải được dữ liệu Bangumi",
+	[Key.bangumiFetchErrorDesc]:
+		"Không tải được dữ liệu từ API Bangumi trong quá trình build. Trang này tạm thời không khả dụng.",
+	[Key.bangumiUsername]: "Tên người dùng",
+	[Key.bangumiApi]: "API",
+	[Key.bangumiConfigTip]:
+		"Mẹo: Hãy đặt đúng tên người dùng Bangumi trong cấu hình trang",
+	[Key.bangumiPrevPage]: "Trang trước",
+	[Key.bangumiNextPage]: "Trang tiếp theo",
+	[Key.bangumiCurrentPage]: "Trang",
+	[Key.bangumiTotalPages]: "trong",
+	[Key.bangumiPage]: "trang",
+
+	// Bangumi Categories
+	[Key.bangumiCategoryBook]: "Sách",
+	[Key.bangumiCategoryAnime]: "Anime",
+	[Key.bangumiCategoryMusic]: "Âm nhạc",
+	[Key.bangumiCategoryGame]: "Trò chơi",
+	[Key.bangumiCategoryReal]: "Người thật",
+
+	// Bangumi Data Update
+	[Key.bangumiLastUpdated]: "Dữ liệu cập nhật vào",
+	[Key.bangumiUpdatedAt]: "Thời gian build",
+	[Key.bangumiDataStatic]: "Dữ liệu tĩnh",
+
+	// VNDB
+	[Key.vndb]: "VNDB",
+	[Key.vndbSubtitle]: "Danh sách visual novel của tôi từ VNDB",
+	[Key.vndbFilterAll]: "Tất cả",
+	[Key.vndbFilterVoted]: "Đã bình chọn",
+	[Key.vndbFilterUnvoted]: "Chưa bình chọn",
+	[Key.vndbFilterNotes]: "Có ghi chú",
+	[Key.vndbStatusWishlist]: "Danh sách mong muốn",
+	[Key.vndbStatusPlaying]: "Đang chơi",
+	[Key.vndbStatusFinished]: "Đã hoàn thành",
+	[Key.vndbStatusStalled]: "Đang đình trệ",
+	[Key.vndbStatusDropped]: "Đã bỏ",
+	[Key.vndbStatusUnknown]: "Không rõ",
+	[Key.vndbNoData]: "Không có dữ liệu",
+	[Key.vndbNoDataDescription]: "Không có mục nào trong danh mục này",
+	[Key.vndbEmpty]: "Không có dữ liệu",
+	[Key.vndbEmptyReason]:
+		"Nguyên nhân có thể: ID người dùng không tồn tại, danh sách ở chế độ riêng tư, lỗi mạng hoặc đã chạm giới hạn API",
+	[Key.vndbFetchError]: "Không tải được dữ liệu VNDB",
+	[Key.vndbFetchErrorDesc]:
+		"Không tải được dữ liệu từ API VNDB trong quá trình build. Trang này tạm thời không khả dụng.",
+	[Key.vndbNotConfigured]: "Chưa cấu hình ID người dùng VNDB",
+	[Key.vndbNotConfiguredDesc]:
+		"Hãy cấu hình ID người dùng VNDB của bạn trong src/config/siteConfig.ts",
+	[Key.vndbLastUpdated]: "Dữ liệu cập nhật vào",
+	[Key.vndbVotes]: "lượt bình chọn",
+	[Key.vndbLengthVeryShort]: "Rất ngắn",
+	[Key.vndbLengthShort]: "Ngắn",
+	[Key.vndbLengthMedium]: "Trung bình",
+	[Key.vndbLengthLong]: "Dài",
+	[Key.vndbLengthVeryLong]: "Rất dài",
+
+	// Anime Tracking - Bilibili
+	[Key.bilibili]: "Bilibili",
+	[Key.bilibiliSubtitle]:
+		"Danh sách theo dõi Bilibili của tôi (anime + phim truyền hình)",
+	[Key.bilibiliNotConfigured]: "Chưa cấu hình Bilibili",
+	[Key.bilibiliNotConfiguredDesc]:
+		"Hãy cấu hình bilibili.uid trong src/config/siteConfig.ts",
+
+	// Anime Tracking - Shared components
+	[Key.animeTotal]: "Tổng cộng",
+	[Key.animeAverageRating]: "Điểm trung bình",
+	[Key.animeSearch]: "Tìm anime...",
+	[Key.animeAllTypes]: "Tất cả",
+	[Key.animeTV]: "Anime truyền hình",
+	[Key.animeMovie]: "Phim điện ảnh",
+	[Key.animeRatingDesc]: "Điểm cao nhất",
+	[Key.animeRatingAsc]: "Điểm thấp nhất",
+	[Key.animeDateDesc]: "Mới nhất",
+	[Key.animeDateAsc]: "Cũ nhất",
+	[Key.animeNoResults]: "Không tìm thấy anime phù hợp",
+	[Key.animeLastUpdated]: "Dữ liệu cập nhật vào",
+	[Key.animeEpStatus]: "Tiến trình",
+	[Key.animeViewDetails]: "Xem chi tiết",
+	[Key.animeBilibiliAvg]: "Điểm trung bình Bilibili",
+	[Key.animeNoOverview]: "Chưa có tóm tắt",
+	[Key.animeClose]: "Đóng",
+	[Key.animeSynopsis]: "Tóm tắt",
+	[Key.animeWatchNow]: "Xem ngay",
+	[Key.animeAllWithCount]: "Tất cả ({count})",
+	[Key.animeTVWithCount]: "Truyền hình ({count})",
+	[Key.animeMovieWithCount]: "Phim điện ảnh ({count})",
+	[Key.animeTypeAnime]: "Anime",
+	[Key.animeTypeMovie]: "Phim điện ảnh",
+	[Key.animeTypeDocumentary]: "Phim tài liệu",
+	[Key.animeTypeChinese]: "Hoạt hình Trung Quốc",
+	[Key.animeTypeDrama]: "Phim truyền hình",
+	[Key.animeTypeConcert]: "Buổi hòa nhạc",
+
+	// MyAnimeList
+	[Key.mal]: "MyAnimeList",
+	[Key.malSubtitle]: "Danh sách anime và manga của tôi từ MyAnimeList",
+	[Key.malCategoryAnime]: "Anime",
+	[Key.malCategoryManga]: "Manga",
+	[Key.malFilterAll]: "Tất cả",
+	[Key.malStatusWatching]: "Đang xem",
+	[Key.malStatusReading]: "Đang đọc",
+	[Key.malStatusCompleted]: "Đã hoàn thành",
+	[Key.malStatusOnHold]: "Tạm dừng",
+	[Key.malStatusDropped]: "Đã bỏ",
+	[Key.malStatusPlanToWatch]: "Dự định xem",
+	[Key.malStatusPlanToRead]: "Dự định đọc",
+	[Key.malNoData]: "Không có dữ liệu",
+	[Key.malNoDataDescription]: "Không có mục nào trong danh mục này",
+	[Key.malEmpty]: "Không có dữ liệu",
+	[Key.malEmptyReason]:
+		"Nguyên nhân có thể: tên người dùng không tồn tại, danh sách ở chế độ riêng tư, Client ID không hợp lệ hoặc lỗi mạng",
+	[Key.malFetchError]: "Không tải được dữ liệu MyAnimeList",
+	[Key.malFetchErrorDesc]:
+		"Không tải được dữ liệu từ API MyAnimeList trong quá trình build. Hãy kiểm tra tên người dùng và Client ID, đồng thời đảm bảo danh sách đang ở chế độ công khai.",
+	[Key.malNotConfigured]: "Chưa cấu hình MyAnimeList",
+	[Key.malNotConfiguredDesc]:
+		"Hãy cấu hình tên người dùng và Client ID MyAnimeList của bạn trong src/config/siteConfig.ts. Danh sách phải ở chế độ công khai.",
+	[Key.malLastUpdated]: "Dữ liệu cập nhật vào",
+	[Key.malSeasonWinter]: "Mùa đông",
+	[Key.malSeasonSpring]: "Mùa xuân",
+	[Key.malSeasonSummer]: "Mùa hè",
+	[Key.malSeasonFall]: "Mùa thu",
+
+	// Pagination
+	[Key.paginationFirst]: "Trang đầu",
+	[Key.paginationPrev]: "Trang trước",
+	[Key.paginationNext]: "Trang tiếp theo",
+	[Key.paginationLast]: "Trang cuối",
+	[Key.paginationPage]: "Trang",
+	[Key.paginationOf]: "trong",
+	[Key.paginationTotal]: ", tổng số",
+	[Key.paginationRecords]: " mục",
+	[Key.paginationJump]: "Chuyển đến trang",
+
+	// 404 Page
+	[Key.notFound]: "404",
+	[Key.notFoundTitle]: "Không tìm thấy trang",
+	[Key.notFoundDescription]:
+		"Xin lỗi, trang bạn truy cập không tồn tại hoặc đã được chuyển đi.",
+	[Key.backToHome]: "Quay về trang chủ",
+
+	// RSS Page
+	[Key.rss]: "Nguồn cấp RSS",
+	[Key.rssDescription]: "Đăng ký để nhận cập nhật mới nhất",
+	[Key.rssSubtitle]:
+		"Đăng ký qua RSS để nhận bài viết và cập nhật mới nhất ngay lập tức",
+	[Key.rssLink]: "Liên kết RSS",
+	[Key.rssCopyToReader]: "Sao chép liên kết vào trình đọc RSS của bạn",
+	[Key.rssCopyLink]: "Sao chép liên kết",
+	[Key.rssLatestPosts]: "Bài viết mới nhất",
+	[Key.rssWhatIsRSS]: "RSS là gì?",
+	[Key.rssWhatIsRSSDescription]:
+		"RSS (Really Simple Syndication) là định dạng tiêu chuẩn để xuất bản nội dung thường xuyên cập nhật. Với RSS, bạn có thể:",
+	[Key.rssBenefit1]:
+		"Nhận nội dung mới nhất của trang web kịp thời mà không cần truy cập thủ công",
+	[Key.rssBenefit2]: "Quản lý đăng ký nhiều trang web tại một nơi",
+	[Key.rssBenefit3]: "Tránh bỏ lỡ các cập nhật và bài viết quan trọng",
+	[Key.rssBenefit4]: "Tận hưởng trải nghiệm đọc sạch, không quảng cáo",
+	[Key.rssHowToUse]:
+		"Bạn nên dùng Feedly, Inoreader hoặc các trình đọc RSS khác để đăng ký trang này.",
+	[Key.rssCopied]: "Đã sao chép liên kết RSS vào bộ nhớ tạm!",
+	[Key.rssCopyFailed]: "Sao chép thất bại, hãy sao chép liên kết thủ công",
+
+	// Atom Page
+	[Key.atom]: "Nguồn cấp Atom",
+	[Key.atomDescription]: "Đăng ký để nhận cập nhật mới nhất",
+	[Key.atomSubtitle]:
+		"Đăng ký qua Atom để nhận bài viết và cập nhật mới nhất ngay lập tức",
+	[Key.atomLink]: "Liên kết Atom",
+	[Key.atomCopyToReader]: "Sao chép liên kết vào trình đọc Atom của bạn",
+	[Key.atomCopied]: "Đã sao chép liên kết Atom vào bộ nhớ tạm!",
+
+	// Last Modified Time Card
+	[Key.lastModifiedPrefix]: "Cập nhật lần cuối vào ",
+	[Key.lastModifiedOutdated]: "Một số nội dung có thể đã lỗi thời",
+	[Key.lastModifiedDaysAgo]: "{days} ngày trước",
+	[Key.year]: "năm",
+	[Key.month]: "tháng",
+	[Key.day]: "ngày",
+	[Key.hour]: "giờ",
+	[Key.minute]: "phút",
+	[Key.second]: "giây",
+
+	// Page Views Statistics
+	[Key.pageViews]: "Lượt xem",
+	[Key.pageViewsLoading]: "Đang tải...",
+	[Key.pageViewsError]: "Không có số liệu thống kê",
+
+	// Pinned
+	[Key.pinned]: "Đã ghim",
+
+	// Related Posts
+	[Key.relatedPosts]: "Bài viết liên quan",
+	[Key.randomPosts]: "Bài viết ngẫu nhiên",
+	[Key.smartRecommend]: "Thông minh",
+	[Key.randomRecommend]: "Ngẫu nhiên",
+	[Key.noRelatedPosts]: "Không có bài viết liên quan",
+	[Key.noRandomPosts]: "Không có bài viết ngẫu nhiên",
+
+	// Article Series
+	[Key.series]: "Loạt bài",
+	[Key.seriesPartOf]: "Thuộc loạt bài",
+	[Key.seriesPart]: "Phần {n}",
+	[Key.seriesThisArticle]: "Bài viết này",
+	[Key.noSeries]: "Chưa có loạt bài nào",
+
+	// Encrypted
+	[Key.postEncrypted]: "Bài viết này đã được mã hóa",
+
+	// Wallpaper Mode
+	[Key.wallpaperMode]: "Chế độ hình nền",
+	[Key.wallpaperBannerMode]: "Hình nền banner",
+	[Key.wallpaperFullscreenMode]: "Hình nền toàn màn hình",
+	[Key.fullscreenLayout]: "Bố cục toàn màn hình",
+	[Key.fullscreenClassicLayout]: "Cổ điển",
+	[Key.fullscreenHeroLayout]: "Hero",
+	[Key.wallpaperOverlayMode]: "Hình nền phủ",
+	[Key.wallpaperNoneMode]: "Không dùng hình nền",
+
+	// Wallpaper Settings
+	[Key.wallpaperSettings]: "Cài đặt hình nền",
+	[Key.wallpaperTitle]: "Tiêu đề hình nền trang chủ",
+	[Key.wallpaperCarousel]: "Trình chiếu hình nền",
+	[Key.wavesAnimation]: "Hiệu ứng sóng",
+	[Key.gradientTransition]: "Chuyển màu gradient",
+	[Key.sakuraEffect]: "Hiệu ứng hoa anh đào",
+	[Key.effectsSettings]: "Cài đặt hiệu ứng",
+	[Key.overlaySettings]: "Cài đặt độ trong suốt",
+	[Key.overlayOpacity]: "Độ mờ hình nền",
+	[Key.overlayBlur]: "Làm mờ nền",
+	[Key.overlayCardOpacity]: "Độ mờ thẻ",
+
+	// Settings Panel Tabs
+	[Key.settingsTabAppearance]: "Giao diện",
+	[Key.settingsTabWallpaper]: "Hình nền",
+	[Key.settingsTabEffects]: "Hiệu ứng",
+
+	// Card Style
+	[Key.cardSettings]: "Kiểu thẻ",
+	[Key.cardBorder]: "Viền và bóng thẻ",
+	[Key.cardFollowTheme]: "Thẻ theo màu chủ đề",
+
+	// Post List Layout
+	[Key.postListLayout]: "Bố cục danh sách bài viết",
+	[Key.postListLayoutList]: "Danh sách",
+	[Key.postListLayoutGrid]: "Lưới",
+
+	// Sponsor Page
+	[Key.sponsor]: "Tài trợ",
+	[Key.sponsorTitle]: "Ủng hộ tôi",
+	[Key.sponsorDescription]:
+		"Nếu nội dung của tôi hữu ích với bạn, mời bạn tài trợ cho tôi qua các phương thức sau. Sự ủng hộ của bạn là động lực để tôi tiếp tục sáng tạo!",
+	[Key.sponsorMethods]: "Phương thức thanh toán",
+	[Key.sponsorList]: "Nhà tài trợ",
+	[Key.sponsorEmpty]: "Chưa có nhà tài trợ nào",
+	[Key.sponsorAmount]: "Số tiền",
+	[Key.sponsorDate]: "Ngày",
+	[Key.sponsorMessage]: "Lời nhắn",
+	[Key.sponsorAnonymous]: "Ẩn danh",
+	[Key.scanToSponsor]: "Quét để tài trợ",
+	[Key.sponsorGoTo]: "Đến trang tài trợ",
+	[Key.sponsorButton]: "Ủng hộ và chia sẻ",
+	[Key.sponsorButtonText]:
+		"Nếu bài viết này hữu ích với bạn, hãy chia sẻ hoặc ủng hộ nhé!",
+
+	[Key.shareOnSocial]: "Chia sẻ bài viết",
+	[Key.shareOnSocialDescription]:
+		"Nếu bài viết này hữu ích với bạn, hãy chia sẻ với mọi người nhé!",
+
+	// Site Statistics
+	[Key.siteStats]: "Thống kê trang",
+	[Key.siteStatsPostCount]: "Bài viết",
+	[Key.siteStatsDynamicCount]: "Khoảnh khắc",
+	[Key.siteStatsCategoryCount]: "Danh mục",
+	[Key.siteStatsTagCount]: "Thẻ",
+	[Key.siteStatsTotalWords]: "Tổng số từ",
+	[Key.siteStatsRunningDays]: "Số ngày hoạt động",
+	[Key.siteStatsLastUpdate]: "Hoạt động gần nhất",
+	[Key.siteStatsDaysAgo]: "{days} ngày trước",
+	[Key.siteStatsDays]: "{days} ngày",
+	[Key.today]: "Hôm nay",
+
+	// Site Info
+	[Key.siteInfo]: "Thông tin trang",
+	[Key.siteInfoBuildTime]: "Thời gian build",
+	[Key.siteInfoBuildPlatform]: "Nền tảng build",
+	[Key.siteInfoBlogVersion]: "Phiên bản blog",
+	[Key.siteInfoAstroVersion]: "Phiên bản Astro",
+	[Key.siteInfoNodeVersion]: "Phiên bản Node",
+	[Key.siteInfoPnpmVersion]: "Phiên bản pnpm",
+	[Key.siteInfoSystem]: "Hệ thống",
+	[Key.siteInfoExpand]: "Hiện thông tin build",
+	[Key.siteInfoCollapse]: "Ẩn thông tin build",
+	[Key.siteInfoDomain]: "Tên miền",
+	[Key.siteInfoLicense]: "Giấy phép",
+
+	// Calendar Component
+	[Key.calendarSunday]: "CN",
+	[Key.calendarMonday]: "T2",
+	[Key.calendarTuesday]: "T3",
+	[Key.calendarWednesday]: "T4",
+	[Key.calendarThursday]: "T5",
+	[Key.calendarFriday]: "T6",
+	[Key.calendarSaturday]: "T7",
+	[Key.calendarJanuary]: "Thg 1",
+	[Key.calendarFebruary]: "Thg 2",
+	[Key.calendarMarch]: "Thg 3",
+	[Key.calendarApril]: "Thg 4",
+	[Key.calendarMay]: "Thg 5",
+	[Key.calendarJune]: "Thg 6",
+	[Key.calendarJuly]: "Thg 7",
+	[Key.calendarAugust]: "Thg 8",
+	[Key.calendarSeptember]: "Thg 9",
+	[Key.calendarOctober]: "Thg 10",
+	[Key.calendarNovember]: "Thg 11",
+	[Key.calendarDecember]: "Thg 12",
+	[Key.calendar]: "Lịch trang",
+	[Key.calendarHeatmapWeek]: "Tuần {week} của {month}, {count} bài viết",
+	[Key.advertisement]: "Quảng cáo",
+
+	[Key.shareArticle]: "Chia sẻ",
+	[Key.generatingPoster]: "Đang tạo poster...",
+	[Key.copied]: "Đã sao chép",
+	[Key.copyLink]: "Sao chép liên kết",
+	[Key.savePoster]: "Lưu poster",
+	[Key.scanToRead]: "Quét để đọc",
+
+	// Code Block Collapsible Configuration
+	[Key.codeCollapsibleShowMore]: "Hiện thêm",
+	[Key.codeCollapsibleShowLess]: "Hiện ít hơn",
+	[Key.codeCollapsibleExpanded]: "Khối mã đã mở rộng",
+	[Key.codeCollapsibleCollapsed]: "Khối mã đã thu gọn",
+
+	// Gallery Page
+	[Key.gallery]: "Thư viện ảnh",
+	[Key.galleryDescription]: "Ghi lại những khoảnh khắc đẹp trong cuộc sống",
+	[Key.galleryPhotos]: "ảnh",
+	[Key.galleryAlbums]: "album",
+	[Key.galleryNoAlbums]: "Chưa có album nào",
+	[Key.galleryBackToAlbums]: "Quay lại album",
+	[Key.galleryEnterAlbum]: "Vào album",
+	[Key.searchAlbums]: "Tìm album...",
+
+	// Password Protection
+	[Key.passwordProtected]: "Được bảo vệ bằng mật khẩu",
+	[Key.passwordProtectedDesc]:
+		"Nội dung này được bảo vệ bằng mật khẩu. Hãy nhập mật khẩu để xem.",
+	[Key.passwordHint]: "Gợi ý",
+	[Key.passwordPlaceholder]: "Nhập mật khẩu",
+	[Key.passwordSubmit]: "Mở khóa",
+	[Key.passwordError]: "Mật khẩu không đúng, hãy thử lại.",
+	[Key.passwordProtectedRss]:
+		"Bài viết này đã được mã hóa. Hãy truy cập trang web để xem.",
+
+	// Background video player
+	[Key.videoPlay]: "Phát video nền",
+	[Key.videoPause]: "Tạm dừng video nền",
+	[Key.videoPrev]: "Video trước",
+	[Key.videoNext]: "Video tiếp theo",
+	[Key.videoLoadError]: "Không tải được video",
+
+	// Immersive Reading
+	[Key.immersiveReading]: "Đọc nhập tâm",
+	[Key.enterImmersiveReading]: "Vào chế độ đọc nhập tâm",
+	[Key.exitImmersiveReading]: "Thoát chế độ đọc nhập tâm",
+	[Key.tocExpand]: "Mở rộng mục lục",
+	[Key.tocCollapse]: "Thu gọn mục lục",
+};

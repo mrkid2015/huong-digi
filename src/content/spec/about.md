@@ -1,27 +1,29 @@
-# 关于我 / About Me
+# Về tôi
 
-你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
+Xin chào, tôi là **Hướng Nguyễn** — một digital marketer sống và làm việc tại Cần Thơ.
 
-## 🛠️ 关于本站
+Hiện tôi là Marketing Manager tại **ECO AGRO VN** và phụ trách nội dung cho trang **ECO Sầu Riêng**, nơi chúng tôi chia sẻ giải pháp chăm sóc sầu riêng, xử lý cadmium, mã số vùng trồng và kết nối xuất khẩu cho nhà vườn. Công việc của tôi nằm ở giao điểm của ba thứ: marketing, nội dung và công cụ.
 
-这个网站使用 **Astro** 框架构建，采用了 [Firefly](https://github.com/CuteLeaf/Firefly) 模板，Firefly 是基于 [Fuwari](https://github.com/saicaca/fuwari) 的二次开发。
+## Tôi làm gì
 
-**Firefly** 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。
+- **Marketing nông nghiệp:** xây nội dung giúp nhà vườn ra quyết định đúng hơn, với nguyên tắc kỹ thuật đứng trước bán hàng.
+- **Xây kênh nội dung:** vận hành các kênh YouTube và TikTok như Top Bolt Baron, 1 Phút Liên Quân, Hay Ho Marketing, Kể Để Hiểu và In The Past — mỗi kênh một lời hứa hẹp, một công thức lặp lại được.
+- **AI và công cụ:** ứng dụng AI vào quy trình nội dung và tự xây các công cụ phục vụ công việc, từ webapp quản lý vùng trồng, công cụ tra cứu thuốc bảo vệ thực vật đến ứng dụng sơ đồ tư duy My MindMap.
 
+## Nghiên cứu
 
-**🖥️在线预览： [Firefly - Demo site](https://firefly.cuteleaf.cn/)**
+Bên cạnh công việc thực tế, tôi tham gia nghiên cứu học thuật về hành vi người tiêu dùng trên nền tảng số. Tôi là đồng tác giả bài nghiên cứu về ý định mua hàng qua livestream TikTok, đăng trên tạp chí *Review of Marketing Science* năm 2026, tập 24, số 1, trang 137–165 (affiliation: FPT University, Cần Thơ).
 
-**📝Firefly使用文档： [https://docs-firefly.cuteleaf.cn](https://docs-firefly.cuteleaf.cn/)**
+- DOI: [10.1515/roms-2025-0054](https://doi.org/10.1515/roms-2025-0054)
 
-**⭐Firefly开源地址：[https://github.com/CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly)** 
+## CV
 
-**⭐Fuwari开源地址：[https://github.com/saicaca/fuwari](https://github.com/saicaca/fuwari)**
+[Tải CV của tôi (PDF)](/cv-huong-nguyen.pdf)
 
-::github{repo="CuteLeaf/Firefly"}
+## Liên hệ
 
-::github{repo="saicaca/fuwari"}
+- Email: [CẦN ANH CHỐT]
+- Facebook: [CẦN ANH CHỐT]
+- YouTube / TikTok: [CẦN ANH CHỐT]
 
----
-
-*感谢你的来访！希望在这里能找到对你有用的内容！*
-
+*Cảm ơn bạn đã ghé thăm. Nếu bạn quan tâm đến marketing nông nghiệp, xây kênh nội dung hoặc ứng dụng AI vào công việc marketing, rất vui được kết nối.*

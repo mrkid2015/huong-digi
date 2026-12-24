@@ -5,6 +5,7 @@ import { es } from "./languages/es";
 import { ja } from "./languages/ja";
 import { ko } from "./languages/ko";
 import { ru } from "./languages/ru";
+import { vi } from "./languages/vi";
 import { zh_CN } from "./languages/zh_CN";
 import { zh_TW } from "./languages/zh_TW";
 
@@ -12,7 +13,7 @@ export type Translation = {
 	[K in I18nKey]: string;
 };
 
-const defaultTranslation = en;
+const defaultTranslation = vi;
 
 const map: { [key: string]: Translation } = {
 	en: en,
@@ -27,6 +28,8 @@ const map: { [key: string]: Translation } = {
 	ru_ru: ru,
 	ko: ko,
 	ko_kr: ko,
+	vi: vi,
+	vi_vn: vi,
 	es: es,
 	es_es: es,
 };

@@ -22,6 +22,7 @@ function normalizeSiteLang(
 ): SiteConfig["lang"] | undefined {
 	if (!value) return undefined;
 	const v = value.toLowerCase();
+	if (v === "vi" || v === "vi_vn" || v === "vi-vn") return "vi";
 	if (v === "zh_cn" || v === "zh-cn") return "zh_CN";
 	if (v === "zh_tw" || v === "zh-tw") return "zh_TW";
 	if (v === "ja" || v === "ja_jp" || v === "ja-jp") return "ja";
@@ -52,6 +53,9 @@ export function resolveSiteLang(
 // 站点语言已是下划线形式（zh_CN/zh_TW/en/ja/ko/ru/es），仅需为无地区的语言补全区号。
 export function getOgLocale(lang: string): string {
 	switch (lang.toLowerCase().replace("-", "_")) {
+		case "vi":
+		case "vi_vn":
+			return "vi_VN";
 		case "zh_cn":
 			return "zh_CN";
 		case "zh_tw":

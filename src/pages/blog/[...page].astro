@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from "astro";
+import Pagination from "@/components/common/Pagination.astro";
+import PostPage from "@/components/layout/PostPage.astro";
+import { siteConfig } from "@/config";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { getSortedPosts } from "@/utils/content-utils";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const allBlogPosts = await getSortedPosts();
+  return paginate(allBlogPosts, { pageSize: siteConfig.pagination.postsPerPage });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const len = page.data.length;
+const heading = page.currentPage === 1 ? "Blog của Hướng Nguyễn" : `Blog · Trang ${page.currentPage}`;
+---
+<MainGridLayout title="Blog" heading={heading} description="Blog của Hướng Nguyễn về marketing, xây kênh, AI, dữ liệu và nghiên cứu hành vi mua hàng.">
+  <section class="card-base p-6 md:p-8 mb-4 onload-animation">
+    <p class="text-sm font-bold tracking-wide text-(--primary)">BLOG</p>
+    <h2 class="text-3xl font-extrabold mt-2">Ghi lại cách mình làm marketing và xây công cụ</h2>
+    <p class="mt-3 leading-7 opacity-80">Mỗi bài là một URL riêng, tập trung vào trải nghiệm thật: ECO, xây kênh, AI, dữ liệu và TikTok Livestream.</p>
+  </section>
+  <PostPage page={page} />
+  {page.total > page.size && <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${len * 50}ms)`} />}
+</MainGridLayout>

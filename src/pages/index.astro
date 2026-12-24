@@ -1,0 +1,80 @@
+---
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/banner-home.css";
+
+const filters = ["Tất cả", "Kinh nghiệm", "Dự án", "Kênh nội dung", "Học tập & nghiên cứu", "Kỹ năng"];
+const cards = [
+  { group: "Kinh nghiệm", time: "01/2025 — nay", title: "Marketing Manager tại ECO AGRO VN", desc: "Lập kế hoạch và triển khai marketing, tự động hóa quy trình, xây công cụ AI phục vụ công việc tại Cần Thơ.", tags: ["Marketing", "Automation", "AI"], image: "/assets/images/huong/cover-eco-agri-tech.webp", alt: "Minh họa xanh lá cho ECO AGRO VN" },
+  { group: "Học tập & nghiên cứu", time: "2026", title: "Bài báo quốc tế về TikTok Livestream", desc: "Đồng tác giả Tri Huong Nguyen, Review of Marketing Science 2026, 24(1), 137–165. Affiliation: FPT University, Cần Thơ.", tags: ["DOI 10.1515/roms-2025-0054", "Consumer behavior"], image: "/assets/images/huong/cover-ai-marketing.webp", alt: "Minh họa nghiên cứu hành vi mua hàng", href: "https://doi.org/10.1515/roms-2025-0054" },
+  { group: "Dự án", time: "Công cụ ECO", title: "Webapp tra cứu thuốc BVTV", desc: "Công cụ tra cứu dữ liệu thuốc bảo vệ thực vật với 5.968 thuốc, phục vụ tra cứu nhanh và chính xác.", tags: ["BVTV", "Dữ liệu", "Webapp"], image: "/assets/images/huong/cover-eco-agri-tech.webp", alt: "Minh họa công cụ tra cứu thuốc BVTV" },
+  { group: "Dự án", time: "Sản phẩm cá nhân", title: "My MindMap", desc: "Ứng dụng sơ đồ tư duy tối giản, nhiều màu theo nhánh, hướng tới ghi chú và hệ thống hóa ý tưởng.", tags: ["MindMap", "Desktop app", "AI"], image: "/assets/images/huong/cover-ai-marketing.webp", alt: "Minh họa ứng dụng My MindMap" },
+  { group: "Dự án", time: "ECO", title: "ECO Sầu Riêng & công cụ nội bộ", desc: "Nội dung, kênh truyền thông và các công cụ hỗ trợ vận hành marketing cho hệ sinh thái ECO.", tags: ["ECO Sầu Riêng", "Content", "Tools"], image: "/assets/images/huong/cover-eco-agri-tech.webp", alt: "Minh họa vườn sầu riêng ECO" },
+  { group: "Kênh nội dung", time: "Từ 2022", title: "Top Bolt Baron", desc: "Kênh YouTube Liên Quân tập trung vào một tướng Bolt Baron, kịch bản và thumbnail theo hệ thống riêng.", tags: ["YouTube", "Gaming", "Retention"], image: "/assets/images/huong/cover-2.svg", alt: "Minh họa kênh Top Bolt Baron" },
+  { group: "Kênh nội dung", time: "Từ 2022", title: "1 Phút Liên Quân", desc: "Kênh nội dung game ngắn, cô đọng kiến thức và tình huống trong thời lượng ngắn.", tags: ["YouTube", "Short-form"], image: "/assets/images/huong/cover-2.svg", alt: "Minh họa kênh 1 Phút Liên Quân" },
+  { group: "Kênh nội dung", time: "Marketing", title: "Hay Ho Marketing", desc: "Chia sẻ góc nhìn, công cụ và cách ứng dụng AI trong marketing thực tế.", tags: ["TikTok", "Marketing", "AI"], image: "/assets/images/huong/cover-ai-marketing.webp", alt: "Minh họa kênh Hay Ho Marketing" },
+  { group: "Kênh nội dung", time: "EQ", title: "Kể Để Hiểu", desc: "Kênh kể chuyện luyện EQ, dùng câu chuyện để hiểu người và hiểu mình.", tags: ["YouTube", "Storytelling", "EQ"], image: "/assets/images/huong/cover-4.svg", alt: "Minh họa kênh Kể Để Hiểu" },
+  { group: "Kênh nội dung", time: "Lịch sử", title: "In The Past", desc: "Kênh lịch sử hoạt hình, biến sự kiện quá khứ thành câu chuyện trực quan.", tags: ["YouTube", "History", "Animation"], image: "/assets/images/huong/cover-5.svg", alt: "Minh họa kênh In The Past" },
+  { group: "Kinh nghiệm", time: "11/2024 — 02/2025", title: "Marketing Team Leader tại WZ Team", desc: "Dẫn dắt hoạt động marketing theo nhóm, phối hợp nội dung và triển khai chiến dịch.", tags: ["Team Leader", "Campaign"], image: "/assets/images/huong/cover-5.svg", alt: "Minh họa kinh nghiệm WZ Team" },
+  { group: "Kinh nghiệm", time: "08/2023 — 03/2024", title: "Digital Marketer tại LANA Digital", desc: "Triển khai digital marketing, quảng cáo, nội dung và đo lường hiệu quả.", tags: ["Ads", "Content", "Performance"], image: "/assets/images/huong/cover-ai-marketing.webp", alt: "Minh họa kinh nghiệm LANA Digital" },
+  { group: "Kinh nghiệm", time: "01/2022 — 04/2022", title: "Content Writer Collaborator tại FPT University", desc: "Cộng tác viết nội dung trong môi trường đại học, nền tảng cho hành trình content và marketing.", tags: ["Content", "FPT University"], image: "/assets/images/huong/cover-8.svg", alt: "Minh họa kinh nghiệm viết nội dung" },
+  { group: "Kinh nghiệm", time: "Từ 2022", title: "Freelancer & Game YouTuber", desc: "Ads, design, edit video và xây kênh YouTube/TikTok từ năm 2022.", tags: ["Freelance", "Design", "Edit video"], image: "/assets/images/huong/cover-2.svg", alt: "Minh họa freelancer và xây kênh" },
+  { group: "Kỹ năng", time: "Chuyên môn", title: "SEO · Performance · Automation · AI", desc: "SEO Strategy, Performance Marketing, Automation, Design/Edit, AI tools và tư duy hệ thống.", tags: ["SEO", "Performance", "Automation", "AI tools"], image: "/assets/images/huong/cover-ai-marketing.webp", alt: "Minh họa kỹ năng marketing và AI" },
+];
+---
+
+<MainGridLayout heading="Hướng Nguyễn — Marketing Manager tại ECO AGRO VN" description="Trang cá nhân của Hướng Nguyễn: kinh nghiệm marketing, dự án, kênh nội dung, nghiên cứu TikTok Livestream và blog.">
+  <section class="card-base p-6 md:p-8 mb-4 onload-animation">
+    <p class="text-sm font-bold tracking-wide text-(--primary)">HƯỚNG NGUYỄN · SINH 2002 · CẦN THƠ</p>
+    <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Xây kênh. Xây công cụ. Đo bằng kết quả.</h2>
+    <p class="mt-4 leading-7 opacity-80">Mình là Marketing Manager tại ECO AGRO VN từ 01/2025. Cột giữa này là hồ sơ thật: kinh nghiệm, dự án, kênh nội dung, nghiên cứu và kỹ năng. Blog được để riêng để đọc sâu hơn.</p>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <a class="btn-regular px-5 py-2.5 rounded-full font-bold" href="/cv-huong-nguyen.pdf">Tải CV</a>
+      <a class="btn-plain px-5 py-2.5 rounded-full font-bold" href="/blog/">Đọc Blog</a>
+      <a class="btn-plain px-5 py-2.5 rounded-full font-bold" href="/lien-he/">Liên hệ</a>
+    </div>
+  </section>
+
+  <div class="flex flex-wrap gap-2 mb-4" id="profile-filters" aria-label="Lọc thẻ hồ sơ">
+    {filters.map((filter, index) => (
+      <button type="button" data-filter={filter} class:list={["profile-filter btn-regular px-4 py-2 rounded-full text-sm font-bold", index === 0 && "active"]}>{filter}</button>
+    ))}
+  </div>
+
+  <section id="profile-cards" class="flex flex-col gap-4">
+    {cards.map((card, index) => (
+      <article data-group={card.group} class="profile-card card-base overflow-hidden onload-animation" style={`animation-delay: calc(var(--content-delay) + ${index * 45}ms)`}>
+        <div class="grid md:grid-cols-[1fr_280px]">
+          <div class="p-6 md:p-7">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-(--btn-regular-bg) text-(--btn-content)">{card.group}</span>
+              <span class="opacity-60">{card.time}</span>
+            </div>
+            <h3 class="text-2xl font-extrabold mt-3">{card.href ? <a class="hover:text-(--primary)" href={card.href} target="_blank" rel="noopener noreferrer">{card.title}</a> : card.title}</h3>
+            <p class="mt-3 leading-7 opacity-80">{card.desc}</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              {card.tags.map((tag) => <span class="text-xs px-2.5 py-1 rounded-full border border-black/10 dark:border-white/15 opacity-75">{tag}</span>)}
+            </div>
+          </div>
+          <img src={card.image} alt={card.alt} loading={index < 2 ? "eager" : "lazy"} class="w-full h-48 md:h-full object-cover" />
+        </div>
+      </article>
+    ))}
+  </section>
+</MainGridLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".profile-filter");
+  const cards = document.querySelectorAll<HTMLElement>(".profile-card");
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    buttons.forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    const filter = button.dataset.filter;
+    cards.forEach((card) => {
+      card.hidden = filter !== "Tất cả" && card.dataset.group !== filter;
+    });
+  }));
+</script>
+<style>
+  .profile-filter.active { background: var(--primary); color: white; }
+  .profile-card[hidden] { display: none; }
+</style>
