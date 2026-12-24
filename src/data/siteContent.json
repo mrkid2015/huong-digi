@@ -1,0 +1,241 @@
+{
+	"profile": {
+		"avatar": "/assets/images/huong/avatar-huong-nguyen.webp",
+		"name": "Hướng Nguyễn",
+		"bioLines": [
+			"Marketing Manager tại ECO AGRO VN",
+			"Cần Thơ",
+			"Xây kênh. Xây công cụ. Đo bằng kết quả."
+		]
+	},
+	"contact": {
+		"email": "trihuong.bussiness2002@gmail.com",
+		"phone": "0812585535",
+		"zalo": "https://zalo.me/84812585535",
+		"facebook": "https://www.facebook.com/ECOSauRieng",
+		"tiktok": "[CẦN ANH CHỐT_TIKTOK]",
+		"youtube": "https://www.youtube.com/@topboltbaron"
+	},
+	"announcement": {
+		"content": "Marketing Manager tại ECO AGRO VN · Cần Thơ",
+		"linkText": "Tìm hiểu thêm",
+		"linkUrl": "/about/"
+	},
+	"hero": {
+		"eyebrow": "Xin chào,",
+		"heading": "NGUYỄN TRÍ HƯỚNG",
+		"intro": "Mình là Marketing Manager tại ECO AGRO VN từ 01/2025. Cột giữa này là hồ sơ thật: kinh nghiệm, dự án, kênh nội dung, nghiên cứu và kỹ năng. Blog được để riêng để đọc sâu hơn."
+	},
+	"filters": [
+		"Tất cả",
+		"Kinh nghiệm",
+		"Dự án",
+		"Kênh nội dung",
+		"Học tập & nghiên cứu",
+		"Kỹ năng"
+	],
+	"cards": [
+		{
+			"group": "Kinh nghiệm",
+			"year": "2025",
+			"time": "01/2025 — nay",
+			"title": "Marketing Manager tại ECO AGRO VN",
+			"desc": "Lập kế hoạch và triển khai marketing tổng thể; tự động hóa quy trình và xây công cụ AI phục vụ vận hành tại Cần Thơ.",
+			"metrics": [
+				{ "value": "01/2025", "label": "bắt đầu đến nay" },
+				{ "value": "Webapp", "label": "quản lý vùng trồng" },
+				{ "value": "Chatbot AI", "label": "hỗ trợ kỹ sư & nhà vườn" }
+			],
+			"tags": ["Marketing", "Automation", "AI"]
+		},
+		{
+			"group": "Học tập & nghiên cứu",
+			"year": "2026",
+			"time": "2026",
+			"title": "Bài báo quốc tế về TikTok Livestream",
+			"desc": "Đồng tác giả Tri Huong Nguyen, Review of Marketing Science 2026, 24(1), 137–165. Affiliation: FPT University, Cần Thơ.",
+			"metrics": [
+				{ "value": "24(1)", "label": "Review of Marketing Science" },
+				{ "value": "137–165", "label": "trang" },
+				{ "value": "DOI", "label": "10.1515/roms-2025-0054" }
+			],
+			"tags": ["TikTok Livestream", "Consumer behavior", "FPT University"],
+			"href": "https://doi.org/10.1515/roms-2025-0054"
+		},
+		{
+			"group": "Dự án",
+			"year": "2026",
+			"time": "Công cụ nội bộ",
+			"title": "Webapp tra cứu thuốc BVTV",
+			"desc": "Công cụ tra cứu dữ liệu thuốc bảo vệ thực vật phục vụ tra cứu nhanh và chính xác cho kỹ sư và nhà vườn.",
+			"metrics": [
+				{ "value": "5.968", "label": "loại thuốc BVTV" },
+				{ "value": "Tra cứu tức thì", "label": "theo tên & hoạt chất" }
+			],
+			"tags": ["BVTV", "Dữ liệu", "Webapp"]
+		},
+		{
+			"group": "Dự án",
+			"year": "2026",
+			"time": "Sản phẩm cá nhân",
+			"title": "My MindMap",
+			"desc": "Ứng dụng sơ đồ tư duy tối giản, nhiều màu theo nhánh, hướng tới ghi chú và hệ thống hóa ý tưởng.",
+			"metrics": [
+				{ "value": "Đa nhánh", "label": "nhiều màu" },
+				{ "value": "Desktop", "label": "ứng dụng" }
+			],
+			"tags": ["MindMap", "Desktop app", "AI"]
+		},
+		{
+			"group": "Dự án",
+			"year": "2025",
+			"time": "ECO",
+			"title": "ECO Sầu Riêng & công cụ nội bộ",
+			"desc": "Nội dung, kênh truyền thông và các công cụ hỗ trợ vận hành marketing cho hệ sinh thái ECO.",
+			"metrics": [
+				{ "value": "Fanpage", "label": "ECO Sầu Riêng" },
+				{ "value": "Hệ sinh thái", "label": "nội dung + công cụ" }
+			],
+			"tags": ["ECO Sầu Riêng", "Content", "Tools"]
+		},
+		{
+			"group": "Kênh nội dung",
+			"year": "2022",
+			"time": "Từ 2022",
+			"title": "Top Bolt Baron",
+			"desc": "Kênh YouTube Liên Quân tập trung vào một tướng Bolt Baron, kịch bản và thumbnail theo hệ thống riêng.",
+			"metrics": [
+				{ "value": "Từ 2022", "label": "tự vận hành" },
+				{ "value": "100%", "label": "video tự dựng" }
+			],
+			"tags": ["YouTube", "Gaming", "Retention"]
+		},
+		{
+			"group": "Kênh nội dung",
+			"year": "2022",
+			"time": "Từ 2022",
+			"title": "1 Phút Liên Quân",
+			"desc": "Kênh nội dung game ngắn, cô đọng kiến thức và tình huống trong thời lượng ngắn.",
+			"metrics": [
+				{ "value": "Short-form", "label": "Liên Quân Mobile" },
+				{ "value": "Từ 2022", "label": "tự vận hành" }
+			],
+			"tags": ["YouTube", "Short-form", "Gaming"]
+		},
+		{
+			"group": "Kênh nội dung",
+			"year": "2024",
+			"time": "TikTok",
+			"title": "Hay Ho Marketing",
+			"desc": "Chia sẻ góc nhìn, công cụ và cách ứng dụng AI trong marketing thực tế.",
+			"metrics": [
+				{ "value": "TikTok", "label": "kiến thức marketing" },
+				{ "value": "AI", "label": "ứng dụng thực tế" }
+			],
+			"tags": ["TikTok", "Marketing", "AI"]
+		},
+		{
+			"group": "Kênh nội dung",
+			"year": "2024",
+			"time": "YouTube",
+			"title": "Kể Để Hiểu",
+			"desc": "Kênh kể chuyện luyện EQ, dùng câu chuyện để hiểu người và hiểu mình.",
+			"metrics": [
+				{ "value": "EQ", "label": "kể chuyện" },
+				{ "value": "YouTube", "label": "series" }
+			],
+			"tags": ["YouTube", "Storytelling", "EQ"]
+		},
+		{
+			"group": "Kênh nội dung",
+			"year": "2024",
+			"time": "Lịch sử",
+			"title": "In The Past",
+			"desc": "Kênh lịch sử hoạt hình, biến sự kiện quá khứ thành câu chuyện trực quan.",
+			"metrics": [
+				{ "value": "Lịch sử", "label": "hoạt hình" },
+				{ "value": "YouTube", "label": "kể chuyện trực quan" }
+			],
+			"tags": ["YouTube", "History", "Animation"]
+		},
+		{
+			"group": "Kinh nghiệm",
+			"year": "2024",
+			"time": "11/2024 — 02/2025",
+			"title": "Marketing Team Leader tại WZ Team",
+			"desc": "Dẫn dắt hoạt động marketing theo nhóm, phối hợp nội dung và triển khai chiến dịch.",
+			"metrics": [
+				{ "value": "Team Leader", "label": "marketing" },
+				{ "value": "Freelance", "label": "điều phối job cho khách" }
+			],
+			"tags": ["Team Leader", "Campaign", "WZ Team"]
+		},
+		{
+			"group": "Kinh nghiệm",
+			"year": "2023",
+			"time": "08/2023 — 03/2024",
+			"title": "Digital Marketer tại LANA Digital",
+			"desc": "Triển khai digital marketing, quảng cáo, nội dung và đo lường hiệu quả.",
+			"metrics": [
+				{ "value": "Facebook & Google", "label": "Ads" },
+				{ "value": "TikTok", "label": "leader build kênh" }
+			],
+			"tags": ["Ads", "Content", "Performance"]
+		},
+		{
+			"group": "Kinh nghiệm",
+			"year": "2022",
+			"time": "01/2022 — 04/2022",
+			"title": "Content Writer Collaborator tại FPT University",
+			"desc": "Cộng tác viết nội dung trong môi trường đại học, nền tảng cho hành trình content và marketing.",
+			"metrics": [
+				{ "value": "SEO Content", "label": "Đại học FPT Cần Thơ" },
+				{ "value": "2022", "label": "content collaborator" }
+			],
+			"tags": ["Content", "SEO", "FPT University"]
+		},
+		{
+			"group": "Kinh nghiệm",
+			"year": "2022",
+			"time": "Từ 2022",
+			"title": "Freelancer & Game YouTuber",
+			"desc": "Ads, design, edit video và xây kênh YouTube/TikTok từ năm 2022.",
+			"metrics": [
+				{ "value": "4+ năm", "label": "tự xây kênh" },
+				{ "value": "100%", "label": "video tự dựng" },
+				{ "value": "2 kênh", "label": "YouTube gaming" }
+			],
+			"tags": ["Freelance", "Design", "Edit video"]
+		},
+		{
+			"group": "Kỹ năng",
+			"year": "2026",
+			"time": "Chuyên môn",
+			"title": "SEO · Performance · Automation · AI",
+			"desc": "SEO Strategy, Performance Marketing, Automation, Design/Edit, AI tools và tư duy hệ thống.",
+			"metrics": [
+				{ "value": "6 nhóm", "label": "kỹ năng chính" },
+				{ "value": "AI & Automation", "label": "ứng dụng hằng ngày" }
+			],
+			"tags": ["SEO", "Performance", "Automation", "AI tools"]
+		}
+	],
+	"background": {
+		"mode": "banner",
+		"desktop": "/assets/images/huong/banner-desktop.webp",
+		"mobile": "/assets/images/huong/banner-mobile.webp",
+		"position": "0% 20%",
+		"fullscreenPosition": "center",
+		"dimOpacity": 0.2
+	},
+	"banner": {
+		"title": "Hướng Nguyễn",
+		"subtitles": [
+			"Xây kênh. Xây công cụ. Đo bằng kết quả.",
+			"Marketing Manager tại ECO AGRO VN",
+			"Biến dữ liệu thành quyết định marketing",
+			"Nghiên cứu hành vi mua hàng trên TikTok Livestream"
+		],
+		"carousel": false
+	}
+}

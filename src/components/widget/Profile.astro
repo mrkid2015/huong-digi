@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import { profileConfig } from "@/config/profileConfig";
+import { readyContactEntries } from "@/config/contactConfig";
 import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "@/utils/email-utils";
 import { url } from "@/utils/url-utils";
 
@@ -11,13 +12,22 @@ interface Props {
 }
 const { style } = Astro.props;
 const className = Astro.props.class;
+// Mỗi ý trong bio nằm trên một dòng riêng, canh trái dưới ảnh đại diện.
+const bioLines = (profileConfig.bio ?? "")
+	.split(" · ")
+	.map((line) => line.trim())
+	.filter(Boolean);
+// Hàng nút hành động ngắn gọn (Tải CV, RSS); các kênh liên hệ được hiển thị riêng bên dưới.
+const actionLinks = profileConfig.links.filter(
+	(item) => item.name === "Tải CV" || item.name === "RSS",
+);
 ---
 
 <div class:list={["card-base", "p-3", className]} style={style}>
   <a
     aria-label="Go to About Page"
     href={url("/about/")}
-    class="group block relative mx-auto mt-1 lg:mx-0 lg:mt-0 mb-3
+    class="group block relative mx-auto lg:mx-0 lg:mt-0 mb-3
        max-w-48 lg:max-w-none overflow-hidden rounded-xl active:scale-95"
   >
     <div
@@ -31,7 +41,7 @@ const className = Astro.props.class;
     </div>
     <ImageWrapper
       src={profileConfig.avatar || ""}
-      alt="Profile Image of the Author"
+      alt={`Ảnh đại diện ${profileConfig.name}`}
       class="profile-avatar-image mx-auto lg:w-full h-full lg:mt-0"
       loading="eager"
       fetchpriority="high"
@@ -39,58 +49,99 @@ const className = Astro.props.class;
       sizes="350px"
     />
   </a>
-  <div class="px-2">
-    <div
-      class="font-bold text-xl text-center mb-1 dark:text-neutral-50 transition"
-    >
+  <div class="px-2 text-left">
+    <div class="font-bold text-xl mb-1 text-left dark:text-neutral-50 transition">
       {profileConfig.name}
     </div>
-    <div
-      class="h-1 w-5 bg-(--primary) mx-auto rounded-full mb-2 transition"
-    >
+    <div class="h-1 w-5 bg-(--primary) rounded-full mb-2 transition"></div>
+    <div class="text-neutral-500 dark:text-neutral-400 text-sm leading-6 mb-3 text-left transition">
+      {bioLines.map((line) => <div>{line}</div>)}
     </div>
-    <div class="text-center text-neutral-400 mb-2.5 transition">
-      {profileConfig.bio}
-    </div>
-        <div class="flex flex-wrap gap-2 justify-center mb-1">
-            {profileConfig.links.length > 1 && profileConfig.links.map(item =>
-                    {
-                    const showName = item.showName;
-                    const className = showName 
-                        ? "btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95" 
-                        : "btn-regular rounded-lg h-10 w-10 active:scale-90";
 
-                    if (item.url.startsWith("mailto:")) {
-                        const encodedEmail = encodeMailto(item.url);
-                        return <a rel="me" aria-label={item.name} href="#" data-encoded-email={encodedEmail} onclick={MAILTO_ONCLICK_SCRIPT},
-                                    class={className}>
-                            <Icon name={item.icon} class="text-[1.5rem]"></Icon>
-                            {showName && item.name}
-                        </a>
-                    } else {
-                        return <a rel="me" aria-label={item.name} href={item.url} target="_blank" class={className}>
-                            <Icon name={item.icon} class="text-[1.5rem]"></Icon>
-                            {showName && item.name}
-                        </a>
-                    }
-                    }
-            )}
-            {profileConfig.links.length == 1 && (function(item){
-                if (item.url.startsWith("mailto:")) {
-                        const encodedEmail = encodeMailto(item.url);
-                        return <a rel="me" aria-label={item.name} href="#" data-encoded-email={encodedEmail} onclick={MAILTO_ONCLICK_SCRIPT},
-                                    class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
-                            <Icon name={item.icon} class="text-[1.5rem]"></Icon>
-                            {item.name}
-                        </a>
-                    } else {
-                        return <a rel="me" aria-label={item.name} href={item.url} target="_blank"
-                                            class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
-                                <Icon name={item.icon} class="text-[1.5rem]"></Icon>
-                                {item.name}
-                            </a>
-                    }
-            })(profileConfig.links[0])}
-        </div>
+    {readyContactEntries.length > 0 && (
+      <div class="flex flex-col gap-1 mb-3 text-left" aria-label="Thông tin liên hệ">
+        {readyContactEntries.map((entry) => {
+          const isExternal = entry.key !== "email" && entry.key !== "phone";
+          return (
+            <a
+              rel={isExternal ? "me noopener noreferrer" : "me"}
+              aria-label={`${entry.label}: ${entry.displayValue}`}
+              href={entry.url as string}
+              target={isExternal ? "_blank" : undefined}
+              class="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-(--btn-regular-bg) transition-colors"
+            >
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-(--btn-regular-bg) text-(--primary)">
+                <Icon name={entry.icon} class="text-sm" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-[11px] font-bold uppercase tracking-wide opacity-55">
+                  {entry.label}
+                </span>
+                <span class="block text-xs leading-4 opacity-85 break-all">
+                  {entry.displayValue}
+                </span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    )}
+
+    <div class="flex flex-wrap gap-2 justify-start mb-1">
+      {actionLinks.length > 1 &&
+        actionLinks.map((item) => {
+          const showName = item.showName;
+          const btnClass = showName
+            ? "btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95"
+            : "btn-regular rounded-lg h-10 w-10 active:scale-90";
+
+          if (item.url.startsWith("mailto:")) {
+            const encodedEmail = encodeMailto(item.url);
+            return (
+              <a
+                rel="me"
+                aria-label={item.name}
+                title={item.name}
+                href="#"
+                data-encoded-email={encodedEmail}
+                onclick={MAILTO_ONCLICK_SCRIPT}
+                class={btnClass}
+              >
+                <Icon name={item.icon} class="text-[1.5rem]" />
+                {showName && item.name}
+              </a>
+            );
+          }
+          return (
+            <a
+              rel="me"
+              aria-label={item.name}
+              title={item.name}
+              href={item.url}
+              target="_blank"
+              class={btnClass}
+            >
+              <Icon name={item.icon} class="text-[1.5rem]" />
+              {showName && item.name}
+            </a>
+          );
+        })}
+      {actionLinks.length === 1 && (() => {
+        const item = actionLinks[0];
+        return (
+          <a
+            rel="me"
+            aria-label={item.name}
+            title={item.name}
+            href={item.url}
+            target="_blank"
+            class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95"
+          >
+            <Icon name={item.icon} class="text-[1.5rem]" />
+            {item.name}
+          </a>
+        );
+      })()}
+    </div>
   </div>
 </div>

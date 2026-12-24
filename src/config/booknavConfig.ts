@@ -1,4 +1,4 @@
-import type { BooknavGroup, BooknavPageConfig } from "../types/booknavConfig";
+﻿import type { BooknavGroup, BooknavPageConfig } from "../types/booknavConfig";
 
 // 书签导航页面配置
 export const booknavPageConfig: BooknavPageConfig = {
@@ -142,7 +142,7 @@ export const booknavConfig: BooknavGroup[] = [
 				title: "Firefly Docs",
 				url: "https://huong-digi.io.vn",
 				desc: "Firefly 主题模板文档",
-				icon: "/assets/images/huong/logo.svg",
+				icon: "/assets/images/huong/logo.png",
 				weight: 10,
 			},
 			{

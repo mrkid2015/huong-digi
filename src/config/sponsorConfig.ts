@@ -1,4 +1,4 @@
-import type { SponsorConfig } from "../types/sponsorConfig";
+﻿import type { SponsorConfig } from "../types/sponsorConfig";
 
 export const sponsorConfig: SponsorConfig = {
 	// 页面标题，如果留空则使用 i18n 中的翻译
@@ -26,7 +26,7 @@ export const sponsorConfig: SponsorConfig = {
 			name: "",
 			icon: "fa7-brands:alipay",
 			// 收款码图片路径（需要放在 public 目录下）
-			qrCode: "/assets/images/huong/logo.svg",
+			qrCode: "/assets/images/huong/logo.png",
 			link: "",
 			description: "使用  扫码打赏",
 			enabled: true,
@@ -34,7 +34,7 @@ export const sponsorConfig: SponsorConfig = {
 		{
 			name: "",
 			icon: "fa7-brands:weixin",
-			qrCode: "/assets/images/huong/logo.svg",
+			qrCode: "/assets/images/huong/logo.png",
 			link: "",
 			description: "使用  扫码打赏",
 			enabled: true,

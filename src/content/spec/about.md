@@ -22,8 +22,10 @@ Bên cạnh công việc thực tế, tôi tham gia nghiên cứu học thuật 
 
 ## Liên hệ
 
-- Email: [CẦN ANH CHỐT]
-- Facebook: [CẦN ANH CHỐT]
-- YouTube / TikTok: [CẦN ANH CHỐT]
+- Email: [trihuong.bussiness2002@gmail.com](mailto:trihuong.bussiness2002@gmail.com)
+- Điện thoại / Zalo: [0812 585 535](https://zalo.me/84812585535)
+- Facebook: [ECO Sầu Riêng](https://www.facebook.com/ECOSauRieng)
+- YouTube: [Top Bolt Baron](https://www.youtube.com/@topboltbaron)
+- Trang liên hệ đầy đủ: [Liên hệ](/lien-he/)
 
 *Cảm ơn bạn đã ghé thăm. Nếu bạn quan tâm đến marketing nông nghiệp, xây kênh nội dung hoặc ứng dụng AI vào công việc marketing, rất vui được kết nối.*

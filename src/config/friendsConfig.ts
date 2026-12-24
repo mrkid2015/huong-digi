@@ -1,4 +1,4 @@
-import type { FriendLink, FriendsPageConfig } from "../types/friendsConfig";
+﻿import type { FriendLink, FriendsPageConfig } from "../types/friendsConfig";
 
 // 可以在src/content/spec/friends.md中编写友链页面下方的自定义内容
 
@@ -34,7 +34,7 @@ export const friendsConfig: FriendLink[] = [
 	},
 	{
 		title: "Firefly Docs",
-		imgurl: "/assets/images/huong/logo.svg",
+		imgurl: "/assets/images/huong/logo.png",
 		desc: "Firefly主题模板文档",
 		siteurl: "https://huong-digi.io.vn",
 		tags: ["Docs"],

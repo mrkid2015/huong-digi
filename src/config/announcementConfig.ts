@@ -1,3 +1,4 @@
+import siteContent from "@/data/siteContent.json";
 import type { AnnouncementConfig } from "../types/announcementConfig";
 
 export const announcementConfig: AnnouncementConfig = {
@@ -5,7 +6,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "",
 
 	// 公告内容
-	content: "Marketing Manager tại ECO AGRO VN · Cần Thơ",
+	content: siteContent.announcement.content,
 
 	// 是否允许用户关闭公告
 	closable: true,
@@ -14,9 +15,9 @@ export const announcementConfig: AnnouncementConfig = {
 		// 启用链接
 		enable: true,
 		// 链接文本
-		text: "了解更多",
+		text: siteContent.announcement.linkText,
 		// 链接 URL
-		url: "/about/",
+		url: siteContent.announcement.linkUrl,
 		// 内部链接
 		external: false,
 	},

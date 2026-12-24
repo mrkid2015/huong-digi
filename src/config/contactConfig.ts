@@ -1,13 +1,13 @@
 /**
  * ============================================================
- * THÔNG TIN LIÊN HỆ — ANH TỰ NHẬP TẠI FILE NÀY
+ * THÔNG TIN LIÊN HỆ — ĐỌC TỪ src/data/siteContent.json
  * ============================================================
- * Chỉ cần thay các placeholder bên dưới bằng thông tin thật.
- * Không cần sửa bất kỳ file nào khác: nút ở cột profile, banner,
- * trang Giới thiệu/Liên hệ và SEO sameAs đều đọc từ file này.
+ * Có thể sửa trực tiếp trong src/data/siteContent.json hoặc
+ * vào trang /admin/ để cập nhật qua GitHub (không cần đụng code).
  *
  * ĐỊNH DẠNG BẮT BUỘC:
  * - email:    email thuần, ví dụ "ten@example.com" (không ghi mailto:)
+ * - phone:    số 10 chữ số bắt đầu bằng 0, ví dụ "0812585535"
  * - zalo:     link đầy đủ dạng "https://zalo.me/84901234567"
  *             (84 + số điện thoại bỏ số 0 đầu, không khoảng trắng)
  * - facebook: link đầy đủ, ví dụ "https://www.facebook.com/ten.cua.anh"
@@ -15,16 +15,27 @@
  * - youtube:  link đầy đủ, ví dụ "https://www.youtube.com/@tenkenh"
  *
  * Khi còn placeholder [CẦN ANH CHỐT...], website tự ẩn nút bấm
- * và chỉ hiện nhãn [CẦN ANH CHỐT] không bấm được ở trang liên hệ.
- * Không tạo mailto/link hỏng từ placeholder.
+ * và chỉ hiện nhãn chờ ở trang liên hệ. Không tạo link hỏng.
  */
-export const contactConfig = {
-	email: "[CẦN ANH CHỐT_EMAIL]",
-	zalo: "[CẦN ANH CHỐT_ZALO]",
-	facebook: "[CẦN ANH CHỐT_FACEBOOK]",
-	tiktok: "[CẦN ANH CHỐT_TIKTOK]",
-	youtube: "[CẦN ANH CHỐT_YOUTUBE]",
-} as const;
+import siteContent from "@/data/siteContent.json";
+
+type ContactConfig = {
+	email: string;
+	phone: string;
+	zalo: string;
+	facebook: string;
+	tiktok: string;
+	youtube: string;
+};
+
+export const contactConfig: ContactConfig = {
+	email: siteContent.contact.email,
+	phone: siteContent.contact.phone,
+	zalo: siteContent.contact.zalo,
+	facebook: siteContent.contact.facebook,
+	tiktok: siteContent.contact.tiktok,
+	youtube: siteContent.contact.youtube,
+};
 
 export type ContactKey = keyof typeof contactConfig;
 
@@ -36,6 +47,10 @@ function isPlaceholder(value: string): boolean {
 
 function isValidEmail(value: string): boolean {
 	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
+function isValidPhone(value: string): boolean {
+	return /^0\d{9}$/.test(value.replace(/[\s.-]/g, ""));
 }
 
 function isValidHttpsUrl(value: string): boolean {
@@ -50,12 +65,31 @@ function isValidZalo(value: string): boolean {
 	return /^https:\/\/zalo\.me\/84\d{9}$/.test(value.trim());
 }
 
+function formatDisplayValue(key: ContactKey, value: string): string {
+	const v = value.trim();
+	if (key === "phone") {
+		const digits = v.replace(/[\s.-]/g, "");
+		return digits.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+	}
+	if (key === "email") return v;
+	if (key === "zalo") {
+		const id = v.split("/").pop() ?? v;
+		return `Zalo · ${id}`;
+	}
+	return v
+		.replace(/^https?:\/\//, "")
+		.replace(/^www\./, "")
+		.replace(/\/$/, "");
+}
+
 export interface ContactEntry {
 	key: ContactKey;
 	label: string;
 	icon: string;
-	/** Giá trị anh đã nhập trong contactConfig (có thể là placeholder). */
+	/** Giá trị đã nhập trong siteContent.json (có thể là placeholder). */
 	rawValue: string;
+	/** Giá trị hiển thị thân thiện trên giao diện. */
+	displayValue: string;
 	/** true khi đã nhập đúng định dạng và dùng được làm link. */
 	isReady: boolean;
 	/** URL bấm được; null khi còn placeholder hoặc sai định dạng. */
@@ -66,6 +100,7 @@ export interface ContactEntry {
 
 const CONTACT_META: Record<ContactKey, { label: string; icon: string }> = {
 	email: { label: "Email", icon: "fa7-solid:envelope" },
+	phone: { label: "Điện thoại", icon: "fa7-solid:phone" },
 	zalo: { label: "Zalo", icon: "fa7-solid:comment-dots" },
 	facebook: { label: "Facebook", icon: "fa7-brands:facebook" },
 	tiktok: { label: "TikTok", icon: "fa7-brands:tiktok" },
@@ -79,6 +114,9 @@ function resolveContact(key: ContactKey): ContactEntry {
 
 	if (!isPlaceholder(value)) {
 		if (key === "email" && isValidEmail(value)) url = `mailto:${value}`;
+		if (key === "phone" && isValidPhone(value)) {
+			url = `tel:${value.replace(/[\s.-]/g, "")}`;
+		}
 		if (key === "zalo" && isValidZalo(value)) url = value;
 		if (
 			(key === "facebook" || key === "tiktok" || key === "youtube") &&
@@ -93,9 +131,12 @@ function resolveContact(key: ContactKey): ContactEntry {
 		label: CONTACT_META[key].label,
 		icon: CONTACT_META[key].icon,
 		rawValue,
+		displayValue: isPlaceholder(value)
+			? "Đang cập nhật"
+			: formatDisplayValue(key, value),
 		isReady: url !== null,
 		url,
-		placeholderLabel: "[CẦN ANH CHỐT]",
+		placeholderLabel: "Đang cập nhật",
 	};
 }
 
@@ -105,31 +146,42 @@ export const contactEntries: ContactEntry[] = (
 ).map(resolveContact);
 
 /** Chỉ các kênh đã nhập đúng định dạng — dùng cho nút bấm. */
-export const readyContactEntries = contactEntries.filter(
+export const readyContactEntries: ContactEntry[] = contactEntries.filter(
 	(entry) => entry.isReady && entry.url,
 );
 
+export interface ContactLink {
+	name: string;
+	icon: string;
+	url: string;
+	showName: boolean;
+}
+
 /** Link cho cột profile; placeholder bị loại nên không có link hỏng. */
-export const contactProfileLinks = readyContactEntries.map((entry) => ({
-	name: entry.label,
-	icon: entry.icon,
-	url: entry.url as string,
-	showName: false,
-}));
+export const contactProfileLinks: ContactLink[] = readyContactEntries.map(
+	(entry) => ({
+		name: entry.label,
+		icon: entry.icon,
+		url: entry.url as string,
+		showName: false,
+	}),
+);
 
 /** Link cho hàng nút kính mờ dưới banner; placeholder bị loại. */
-export const contactBannerLinks = readyContactEntries.map((entry) => ({
-	name: entry.label,
-	icon: entry.icon,
-	url: entry.url as string,
-	showName: true,
-}));
+export const contactBannerLinks: ContactLink[] = readyContactEntries.map(
+	(entry) => ({
+		name: entry.label,
+		icon: entry.icon,
+		url: entry.url as string,
+		showName: false,
+	}),
+);
 
 /**
  * URL dùng cho JSON-LD Person.sameAs.
- * Chỉ lấy link https công khai; email/Zalo không đưa vào sameAs.
+ * Chỉ lấy link https công khai; email/phone/Zalo không đưa vào sameAs.
  */
-export const contactSameAs = contactEntries
+export const contactSameAs: string[] = contactEntries
 	.filter(
 		(entry) =>
 			entry.isReady &&

@@ -1,4 +1,4 @@
-import type { MusicPlayerConfig } from "../types/musicConfig";
+﻿import type { MusicPlayerConfig } from "../types/musicConfig";
 
 // 音乐播放器配置
 export const musicPlayerConfig: MusicPlayerConfig = {
@@ -54,7 +54,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 				name: "使一颗心免于哀伤",
 				artist: "知更鸟 / HOYO-MiX / Chevy",
 				url: "",
-				cover: "/assets/images/huong/logo.svg",
+				cover: "/assets/images/huong/logo.png",
 				lrc: "",
 			},
 		],

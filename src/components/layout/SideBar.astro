@@ -24,6 +24,12 @@ interface Props {
 	headings?: MarkdownHeading[];
 	encrypted?: boolean;
 	side?: "left" | "right" | "bottom";
+	/** Ghi đè id của container (tránh trùng id khi render 2 sidebar mobile). */
+	sidebarId?: string;
+	/** Chỉ render các loại widget trong danh sách này. */
+	only?: string[];
+	/** Bỏ qua các loại widget trong danh sách này. */
+	exclude?: string[];
 }
 
 // 侧边栏位置常量
@@ -153,7 +159,12 @@ const getComponentProps = (
 
 // 获取所有需要渲染的组件
 const allComponents = getComponents();
-const filteredComponents = filterAndSortComponents(allComponents);
+const filteredComponents = filterAndSortComponents(allComponents).filter(
+	(comp) =>
+		(!Astro.props.only || Astro.props.only.includes(comp.type)) &&
+		(!Astro.props.exclude || !Astro.props.exclude.includes(comp.type)),
+);
+const sidebarId = Astro.props.sidebarId || `${side}-sidebar`;
 
 // 对于移动端底部组件，直接使用所有组件，不进行position分组
 const isMobileBottom = side === SIDEBAR_SIDE.BOTTOM;
@@ -168,7 +179,7 @@ const hasInitiallyVisibleTopComponents = topComponents.some(
 
 {
 	(topComponents.length > 0 || stickyComponents.length > 0 || bottomComponents.length > 0) && (
-		<div id={`${side}-sidebar`} class:list={[className, "flex flex-col w-full pt-0"]}>
+		<div id={sidebarId} class:list={[className, "flex flex-col w-full pt-0"]}>
 			{/* Mobile bottom components - 直接渲染所有组件，不分组 */}
 			{isMobileBottom ? (
 				<div class="flex flex-col w-full gap-4">

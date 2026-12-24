@@ -1,11 +1,12 @@
+import siteContent from "@/data/siteContent.json";
 import type { ProfileConfig } from "../types/profileConfig";
 import { contactProfileLinks } from "./contactConfig";
 
 export const profileConfig: ProfileConfig = {
-	// [CẦN ANH CHỐT: ẢNH CHÂN DUNG] Thay file này bằng ảnh thật khi anh sẵn sàng.
-	avatar: "/assets/images/huong/avatar-huong-nguyen.webp",
-	name: "Hướng Nguyễn",
-	bio: "Marketing Manager tại ECO AGRO VN · Cần Thơ · Xây kênh. Xây công cụ. Đo bằng kết quả.",
+	// Ảnh đại diện cho trang cá nhân (đổi trong src/data/siteContent.json hoặc /admin/).
+	avatar: siteContent.profile.avatar,
+	name: siteContent.profile.name,
+	bio: siteContent.profile.bioLines.join(" · "),
 	links: [
 		...contactProfileLinks,
 		{

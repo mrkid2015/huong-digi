@@ -1,3 +1,4 @@
+import siteContent from "@/data/siteContent.json";
 import type { SiteConfig } from "@/types/siteConfig";
 import { resolvePageToggles } from "../utils/page-toggle-utils";
 import { resolveSiteLang } from "../utils/site-config-utils";
@@ -42,7 +43,7 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Hướng Nguyễn",
+	title: siteContent.profile.name,
 
 	// 站点副标题
 	subtitle: "Marketing Manager · Xây kênh · AI & công cụ",
@@ -109,7 +110,7 @@ export const siteConfig: SiteConfig = {
 			alt: "Hướng Nguyễn",
 		},
 		// 导航栏标题
-		title: "Hướng Nguyễn",
+		title: siteContent.profile.name,
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中

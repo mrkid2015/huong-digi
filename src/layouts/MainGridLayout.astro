@@ -82,6 +82,8 @@ const banner = getBannerVisibilityState({
 const sidebar = getEffectiveSidebarState({ isPostPage });
 
 const { hasWallpaper } = banner;
+// Trang chủ mobile: đưa hồ sơ + thông báo lên trước nội dung chính để thứ tự đọc tự nhiên hơn.
+const mobileTopWidgetTypes = isHomePageCheck ? ["profile", "announcement"] : [];
 const {
 	hideSidebarOnPostPage,
 	hasLeftComponents,
@@ -128,6 +130,12 @@ const {
             <div id="content-column" class={staticBarClass}>
                 {/* 分类导航栏 - 全站渲染并显示 */}
                 {shouldRenderCategoryBar && <div id="category-bar-wrapper"><CategoryBar currentPostCategory={postCategory} /></div>}
+                {/* Trang chủ mobile: hồ sơ + thông báo hiển thị trước nội dung chính */}
+                {mobileTopWidgetTypes.length > 0 && (
+                    <div id="mobile-top-sidebar" class="block md:hidden mb-4">
+                        <SideBar side="bottom" sidebarId="bottom-top-sidebar" only={mobileTopWidgetTypes} headings={headings} encrypted={encrypted} />
+                    </div>
+                )}
                 {/* 主内容区 - 始终渲染，确保 Swup 容器存在 */}
                 <main
                     id="swup-container"
@@ -144,7 +152,7 @@ const {
                 {/* 移动端底部组件：<768px 时 #main-grid 是 display:block，必须排在页脚之前 */}
                 {sidebarLayoutConfig.mobileBottomComponents && sidebarLayoutConfig.mobileBottomComponents.length > 0 && (
                     <div id="mobile-bottom-sidebar" class="block md:hidden mt-4">
-                        <SideBar side="bottom" headings={headings} encrypted={encrypted}></SideBar>
+                        <SideBar side="bottom" exclude={mobileTopWidgetTypes} headings={headings} encrypted={encrypted}></SideBar>
                     </div>
                 )}
             </div>

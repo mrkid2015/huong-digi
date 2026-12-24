@@ -1,0 +1,727 @@
+---
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Quản trị nội dung · Hướng Nguyễn</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6f4;
+        --panel: #ffffff;
+        --text: #17201a;
+        --muted: #627066;
+        --border: #dbe3dc;
+        --primary: #15803d;
+        --primary-soft: #e7f5ec;
+        --danger: #b91c1c;
+        --danger-soft: #fee2e2;
+        --warn: #92400e;
+        --warn-soft: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1511;
+          --panel: #17201a;
+          --text: #e8f0ea;
+          --muted: #9eb0a3;
+          --border: #2c3a30;
+          --primary: #4ade80;
+          --primary-soft: #12301f;
+          --danger: #fca5a5;
+          --danger-soft: #3b1414;
+          --warn: #fcd34d;
+          --warn-soft: #3a2a07;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+      }
+      a { color: var(--primary); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+      header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+      header.top h1 { font-size: 1.55rem; margin: 0; }
+      header.top p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+      .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn:hover { border-color: var(--primary); }
+      .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #08120b; } }
+      .btn-danger { color: var(--danger); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .grid { display: grid; gap: 16px; }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .panel h2 { margin: 0 0 4px; font-size: 1.1rem; }
+      .panel .hint { margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; }
+      .fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+      .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+      input[type="text"], input[type="password"], input[type="url"], input[type="email"], textarea, select {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 11px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+      }
+      textarea { min-height: 86px; resize: vertical; }
+      #cards-json { min-height: 260px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.5; }
+      .inline-check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; color: var(--text); }
+      .upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .upload-row input[type="file"] { max-width: 100%; font-size: 0.82rem; }
+      .preview { margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); max-height: 190px; display: flex; align-items: center; justify-content: center; }
+      .preview img { display: block; max-width: 100%; max-height: 190px; object-fit: cover; }
+      .status {
+        position: sticky;
+        bottom: 10px;
+        z-index: 10;
+        border-radius: 12px;
+        padding: 11px 14px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--muted);
+        margin-top: 14px;
+        white-space: pre-wrap;
+      }
+      .status.ok { background: var(--primary-soft); color: var(--primary); border-color: currentColor; }
+      .status.error { background: var(--danger-soft); color: var(--danger); border-color: currentColor; }
+      .status.warn { background: var(--warn-soft); color: var(--warn); border-color: currentColor; }
+      .save-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+      code { font-size: 0.85em; }
+      details { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
+      summary { cursor: pointer; font-weight: 700; }
+      @media (max-width: 640px) {
+        .wrap { padding: 16px 12px 48px; }
+        .panel { padding: 14px; }
+      }
+    </style>
+  </head>
+  <body data-pagefind-ignore="all">
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <h1>Quản trị nội dung</h1>
+          <p>Trang riêng để sửa hồ sơ, thẻ nội dung, nền &amp; bìa. Lưu xong sẽ commit lên GitHub và Cloudflare tự deploy.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn" type="button" id="load-remote">Tải lại từ GitHub</button>
+          <a class="btn" href="/" target="_blank" rel="noopener">Xem trang chủ ↗</a>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>1. Kết nối GitHub</h2>
+          <p class="hint">
+            Cần GitHub Personal Access Token (fine-grained) chỉ cấp quyền <strong>Contents: Read and write</strong> cho repo
+            <code>mrkid2015/huong-digi</code>. Token chỉ lưu trong trình duyệt của bạn (localStorage), không nằm trong mã nguồn.
+          </p>
+          <div class="fields">
+            <div class="field full">
+              <label for="gh-token">GitHub token</label>
+              <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_..." />
+            </div>
+          </div>
+          <div class="save-bar">
+            <button class="btn" type="button" id="save-token">Lưu token vào trình duyệt</button>
+            <button class="btn btn-danger" type="button" id="clear-token">Xoá token</button>
+            <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo token ↗</a>
+          </div>
+          <details>
+            <summary>Hướng dẫn tạo token nhanh</summary>
+            <ol>
+              <li>Vào <em>Fine-grained tokens</em> → <em>Generate new token</em>.</li>
+              <li>Repository access: <strong>Only select repositories</strong> → chọn <code>mrkid2015/huong-digi</code>.</li>
+              <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong> (Metadata sẽ tự có Read-only).</li>
+              <li>Tạo token, copy dán vào ô trên rồi bấm “Lưu token vào trình duyệt”.</li>
+            </ol>
+          </details>
+        </section>
+
+        <section class="panel">
+          <h2>2. Hồ sơ &amp; liên hệ</h2>
+          <p class="hint">Thông tin này hiển thị ở thẻ hồ sơ, footer, trang liên hệ, banner và SEO.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="f-name">Tên hiển thị</label>
+              <input id="f-name" type="text" data-bind="profile.name" />
+            </div>
+            <div class="field">
+              <label for="f-avatar">Đường dẫn ảnh đại diện</label>
+              <input id="f-avatar" type="text" data-bind="profile.avatar" placeholder="/assets/images/huong/avatar-huong-nguyen.webp" />
+            </div>
+            <div class="field full">
+              <label for="f-bio">Giới thiệu (mỗi dòng là một ý, hiển thị canh trái dưới ảnh)</label>
+              <textarea id="f-bio" data-bind="profile.bioLines" data-type="lines"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" data-bind="contact.email" />
+            </div>
+            <div class="field">
+              <label for="f-phone">Điện thoại (10 số, bắt đầu bằng 0)</label>
+              <input id="f-phone" type="text" data-bind="contact.phone" />
+            </div>
+            <div class="field">
+              <label for="f-zalo">Zalo (https://zalo.me/84...)</label>
+              <input id="f-zalo" type="url" data-bind="contact.zalo" />
+            </div>
+            <div class="field">
+              <label for="f-facebook">Facebook</label>
+              <input id="f-facebook" type="url" data-bind="contact.facebook" />
+            </div>
+            <div class="field">
+              <label for="f-tiktok">TikTok</label>
+              <input id="f-tiktok" type="url" data-bind="contact.tiktok" />
+            </div>
+            <div class="field">
+              <label for="f-youtube">YouTube</label>
+              <input id="f-youtube" type="url" data-bind="contact.youtube" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>3. Trang chủ</h2>
+          <p class="hint">Lời chào, tiêu đề lớn, đoạn giới thiệu, thông báo và các nhóm lọc thẻ.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="f-hero-eyebrow">Lời chào nhỏ</label>
+              <input id="f-hero-eyebrow" type="text" data-bind="hero.eyebrow" />
+            </div>
+            <div class="field">
+              <label for="f-hero-heading">Tiêu đề lớn</label>
+              <input id="f-hero-heading" type="text" data-bind="hero.heading" />
+            </div>
+            <div class="field full">
+              <label for="f-hero-intro">Đoạn giới thiệu</label>
+              <textarea id="f-hero-intro" data-bind="hero.intro"></textarea>
+            </div>
+            <div class="field full">
+              <label for="f-announcement">Nội dung thông báo (sidebar)</label>
+              <input id="f-announcement" type="text" data-bind="announcement.content" />
+            </div>
+            <div class="field">
+              <label for="f-announcement-text">Chữ nút thông báo</label>
+              <input id="f-announcement-text" type="text" data-bind="announcement.linkText" />
+            </div>
+            <div class="field">
+              <label for="f-announcement-url">Link nút thông báo</label>
+              <input id="f-announcement-url" type="text" data-bind="announcement.linkUrl" />
+            </div>
+            <div class="field full">
+              <label for="f-filters">Các nhóm lọc (mỗi dòng một nhóm, nhóm đầu là “Tất cả”)</label>
+              <textarea id="f-filters" data-bind="filters" data-type="lines"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>4. Thẻ nội dung (kinh nghiệm, dự án, kênh, nghiên cứu, kỹ năng)</h2>
+          <p class="hint">
+            Mỗi thẻ gồm: <code>group</code> (nhóm), <code>year</code>, <code>time</code>, <code>title</code>, <code>desc</code>,
+            <code>metrics</code> (mảng <code>&#123; "value", "label" &#125;</code>), <code>tags</code> (mảng chuỗi), <code>href</code> (không bắt buộc).
+          </p>
+          <div class="fields">
+            <div class="field full">
+              <label for="cards-json">Danh sách thẻ (JSON)</label>
+              <textarea id="cards-json" spellcheck="false"></textarea>
+            </div>
+          </div>
+          <div class="save-bar">
+            <button class="btn" type="button" id="format-cards">Định dạng JSON</button>
+            <span id="cards-state" class="hint" style="margin:0"></span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>5. Nền &amp; bìa</h2>
+          <p class="hint">Tải ảnh mới lên (tự nén sang WebP) hoặc dán đường dẫn ảnh có sẵn. Ảnh sẽ được đẩy vào repo khi bấm Lưu.</p>
+          <div class="fields">
+            <div class="field">
+              <label>Ảnh bìa desktop</label>
+              <div class="upload-row">
+                <input id="bg-desktop-file" type="file" accept="image/*" />
+              </div>
+              <input id="f-bg-desktop" type="text" data-bind="background.desktop" placeholder="/assets/images/huong/banner-desktop.webp" />
+              <div class="preview"><img id="desktop-preview" alt="Xem trước ảnh bìa desktop" /></div>
+            </div>
+            <div class="field">
+              <label>Ảnh bìa mobile</label>
+              <div class="upload-row">
+                <input id="bg-mobile-file" type="file" accept="image/*" />
+              </div>
+              <input id="f-bg-mobile" type="text" data-bind="background.mobile" placeholder="/assets/images/huong/banner-mobile.webp" />
+              <div class="preview"><img id="mobile-preview" alt="Xem trước ảnh bìa mobile" /></div>
+            </div>
+            <div class="field">
+              <label for="f-bg-mode">Chế độ nền mặc định</label>
+              <select id="f-bg-mode" data-bind="background.mode">
+                <option value="banner">Banner (thanh bìa đầu trang)</option>
+                <option value="fullscreen">Fullscreen (nền toàn màn hình)</option>
+                <option value="overlay">Overlay (nền mờ sau thẻ)</option>
+                <option value="none">None (nền màu đơn giản)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-bg-position">Vị trí ảnh (object-position)</label>
+              <input id="f-bg-position" type="text" data-bind="background.position" placeholder="0% 20%" />
+            </div>
+            <div class="field">
+              <label for="f-bg-fullscreen-position">Vị trí ảnh fullscreen</label>
+              <input id="f-bg-fullscreen-position" type="text" data-bind="background.fullscreenPosition" placeholder="center" />
+            </div>
+            <div class="field">
+              <label for="f-bg-dim">Độ tối phủ lên ảnh (0 - 0.8)</label>
+              <input id="f-bg-dim" type="number" min="0" max="0.8" step="0.05" data-bind="background.dimOpacity" data-type="number" />
+            </div>
+            <div class="field">
+              <label for="f-banner-title">Tiêu đề trên bìa</label>
+              <input id="f-banner-title" type="text" data-bind="banner.title" />
+            </div>
+            <div class="field full">
+              <label for="f-banner-subtitles">Các dòng phụ đề trên bìa (mỗi dòng một câu, chạy luân phiên)</label>
+              <textarea id="f-banner-subtitles" data-bind="banner.subtitles" data-type="lines"></textarea>
+            </div>
+            <div class="field full">
+              <label class="inline-check">
+                <input id="f-banner-carousel" type="checkbox" data-bind="banner.carousel" data-type="bool" />
+                Bật luân chuyển ảnh nếu có nhiều ảnh nền
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>6. Lưu thay đổi</h2>
+          <p class="hint">Sau khi lưu, GitHub nhận 1 commit mới và Cloudflare sẽ tự build &amp; deploy (thường 1–3 phút).</p>
+          <div class="save-bar">
+            <button class="btn btn-primary" type="button" id="save-all">Lưu lên GitHub &amp; triển khai</button>
+            <button class="btn" type="button" id="reset-form">Khôi phục về dữ liệu đang mở</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="status" class="status">Sẵn sàng.</div>
+    </div>
+
+    <script>
+      import seedContent from "@/data/siteContent.json";
+
+      type SiteData = {
+        profile: { avatar: string; name: string; bioLines: string[] };
+        contact: Record<string, string>;
+        announcement: { content: string; linkText: string; linkUrl: string };
+        hero: { eyebrow: string; heading: string; intro: string };
+        filters: string[];
+        cards: unknown[];
+        background: {
+          mode: string;
+          desktop: string;
+          mobile: string;
+          position: string;
+          fullscreenPosition: string;
+          dimOpacity: number;
+        };
+        banner: { title: string; subtitles: string[]; carousel: boolean };
+      };
+
+      const OWNER = "mrkid2015";
+      const REPO = "huong-digi";
+      const BRANCH = "master";
+      const JSON_PATH = "src/data/siteContent.json";
+      const TOKEN_KEY = "huong-admin-gh-token";
+      const UPLOAD_DIR = "public/assets/images/huong/uploads";
+
+      const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+      const seed = seedContent as unknown as SiteData;
+      let state: SiteData = clone(seed);
+      let pendingDesktop: File | null = null;
+      let pendingMobile: File | null = null;
+      let desktopObjectUrl = "";
+      let mobileObjectUrl = "";
+      let saving = false;
+
+      const $ = <T extends HTMLElement>(id: string): T => {
+        const el = document.getElementById(id);
+        if (!el) throw new Error(`Không tìm thấy #${id}`);
+        return el as T;
+      };
+
+      const statusEl = $("status");
+      const setStatus = (message: string, kind: "" | "ok" | "error" | "warn" = "") => {
+        statusEl.textContent = message;
+        statusEl.className = `status ${kind}`.trim();
+      };
+
+      const getAt = (path: string): unknown =>
+        path.split(".").reduce<unknown>((obj, key) => {
+          if (obj && typeof obj === "object") return (obj as Record<string, unknown>)[key];
+          return undefined;
+        }, state);
+
+      const setAt = (path: string, value: unknown) => {
+        const keys = path.split(".");
+        let obj: Record<string, unknown> = state as unknown as Record<string, unknown>;
+        keys.slice(0, -1).forEach((key) => {
+          obj = obj[key] as Record<string, unknown>;
+        });
+        obj[keys[keys.length - 1]] = value;
+      };
+
+      const bindables = () =>
+        Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[data-bind]"));
+
+      const renderFields = () => {
+        bindables().forEach((el) => {
+          const value = getAt(el.dataset.bind || "");
+          if (el.dataset.type === "lines") {
+            (el as HTMLTextAreaElement).value = Array.isArray(value) ? value.join("\n") : "";
+          } else if (el.type === "checkbox") {
+            (el as HTMLInputElement).checked = Boolean(value);
+          } else {
+            el.value = value === undefined || value === null ? "" : String(value);
+          }
+        });
+        $<HTMLTextAreaElement>("cards-json").value = JSON.stringify(state.cards, null, 2);
+        $<HTMLElement>("cards-state").textContent = "";
+        updatePreviews();
+      };
+
+      const readFields = () => {
+        bindables().forEach((el) => {
+          const path = el.dataset.bind || "";
+          let value: unknown;
+          if (el.dataset.type === "lines") {
+            value = el.value.split("\n").map((line) => line.trim()).filter(Boolean);
+          } else if (el.type === "checkbox") {
+            value = (el as HTMLInputElement).checked;
+          } else if (el.dataset.type === "number") {
+            value = Number(el.value);
+          } else {
+            value = el.value.trim();
+          }
+          setAt(path, value);
+        });
+      };
+
+      const updatePreviews = () => {
+        const desktopPreview = $<HTMLImageElement>("desktop-preview");
+        const mobilePreview = $<HTMLImageElement>("mobile-preview");
+        desktopPreview.src = desktopObjectUrl || state.background.desktop;
+        mobilePreview.src = mobileObjectUrl || state.background.mobile;
+      };
+
+      // Cập nhật state ngay khi gõ để tránh mất dữ liệu nếu bấm Lưu.
+      bindables().forEach((el) => {
+        const handler = () => {
+          readFields();
+          if (el.dataset.bind?.startsWith("background.")) updatePreviews();
+        };
+        el.addEventListener("input", handler);
+        el.addEventListener("change", handler);
+      });
+
+      const cardsTextarea = $<HTMLTextAreaElement>("cards-json");
+      const cardsState = $<HTMLElement>("cards-state");
+      const parseCards = (): boolean => {
+        try {
+          const parsed = JSON.parse(cardsTextarea.value);
+          if (!Array.isArray(parsed)) throw new Error("phải là một mảng JSON");
+          state.cards = parsed;
+          cardsState.textContent = `✓ Hợp lệ (${parsed.length} thẻ)`;
+          cardsState.className = "hint";
+          return true;
+        } catch (error) {
+          cardsState.textContent = `✗ Lỗi JSON: ${error instanceof Error ? error.message : String(error)}`;
+          cardsState.className = "hint";
+          return false;
+        }
+      };
+      cardsTextarea.addEventListener("input", () => {
+        cardsState.textContent = "Đang kiểm tra...";
+        parseCards();
+      });
+      $("format-cards").addEventListener("click", () => {
+        if (!parseCards()) {
+          setStatus("JSON thẻ nội dung chưa hợp lệ, hãy sửa trước khi định dạng.", "error");
+          return;
+        }
+        cardsTextarea.value = JSON.stringify(state.cards, null, 2);
+        cardsState.textContent = `✓ Đã định dạng (${state.cards.length} thẻ)`;
+      });
+
+      const bindFileInput = (
+        inputId: string,
+        kind: "desktop" | "mobile",
+      ) => {
+        const input = $<HTMLInputElement>(inputId);
+        input.addEventListener("change", () => {
+          const file = input.files?.[0] ?? null;
+          if (kind === "desktop") {
+            pendingDesktop = file;
+            if (desktopObjectUrl) URL.revokeObjectURL(desktopObjectUrl);
+            desktopObjectUrl = file ? URL.createObjectURL(file) : "";
+          } else {
+            pendingMobile = file;
+            if (mobileObjectUrl) URL.revokeObjectURL(mobileObjectUrl);
+            mobileObjectUrl = file ? URL.createObjectURL(file) : "";
+          }
+          updatePreviews();
+          if (file) setStatus(`Đã chọn ảnh ${kind}: ${file.name}. Bấm “Lưu lên GitHub & triển khai” để tải lên.`, "warn");
+        });
+      };
+      bindFileInput("bg-desktop-file", "desktop");
+      bindFileInput("bg-mobile-file", "mobile");
+
+      // Token
+      const tokenInput = $<HTMLInputElement>("gh-token");
+      try {
+        tokenInput.value = localStorage.getItem(TOKEN_KEY) || "";
+      } catch {
+        // localStorage có thể bị chặn
+      }
+      $("save-token").addEventListener("click", () => {
+        try {
+          localStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
+          setStatus(tokenInput.value.trim() ? "Đã lưu token vào trình duyệt." : "Token trống.", tokenInput.value.trim() ? "ok" : "warn");
+        } catch {
+          setStatus("Trình duyệt không cho lưu localStorage. Token vẫn dùng được trong phiên này.", "warn");
+        }
+      });
+      $("clear-token").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(TOKEN_KEY);
+        } catch {
+          // ignore
+        }
+        tokenInput.value = "";
+        setStatus("Đã xoá token khỏi trình duyệt.", "ok");
+      });
+
+      // Tải lại dữ liệu mới nhất từ GitHub
+      $("load-remote").addEventListener("click", async () => {
+        setStatus("Đang tải dữ liệu mới nhất từ GitHub...");
+        try {
+          const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const remote = (await res.json()) as SiteData;
+          state = remote;
+          pendingDesktop = null;
+          pendingMobile = null;
+          $<HTMLInputElement>("bg-desktop-file").value = "";
+          $<HTMLInputElement>("bg-mobile-file").value = "";
+          renderFields();
+          setStatus("Đã tải dữ liệu mới nhất từ GitHub.", "ok");
+        } catch (error) {
+          setStatus(`Không tải được từ GitHub: ${error instanceof Error ? error.message : String(error)}`, "error");
+        }
+      });
+
+      $("reset-form").addEventListener("click", () => {
+        state = clone(seed);
+        pendingDesktop = null;
+        pendingMobile = null;
+        $<HTMLInputElement>("bg-desktop-file").value = "";
+        $<HTMLInputElement>("bg-mobile-file").value = "";
+        desktopObjectUrl = "";
+        mobileObjectUrl = "";
+        renderFields();
+        setStatus("Đã khôi phục về dữ liệu lúc mở trang.", "ok");
+      });
+
+      const bytesToBase64 = (bytes: Uint8Array): string => {
+        let binary = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      };
+
+      const compressImage = async (file: File, maxWidth: number): Promise<Uint8Array> => {
+        let bitmap: ImageBitmap;
+        try {
+          bitmap = await createImageBitmap(file);
+        } catch {
+          throw new Error(`Không đọc được ảnh ${file.name}. Hãy thử JPG/PNG/WebP.`);
+        }
+        const scale = Math.min(1, maxWidth / bitmap.width);
+        const width = Math.max(1, Math.round(bitmap.width * scale));
+        const height = Math.max(1, Math.round(bitmap.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Trình duyệt không hỗ trợ xử lý ảnh.");
+        ctx.drawImage(bitmap, 0, 0, width, height);
+        bitmap.close();
+        const blob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob((result) => (result ? resolve(result) : reject(new Error("Không nén được ảnh."))), "image/webp", 0.86);
+        });
+        return new Uint8Array(await blob.arrayBuffer());
+      };
+
+      const ghApi = async (method: string, apiPath: string, token: string, body?: unknown): Promise<any> => {
+        const res = await fetch(`https://api.github.com${apiPath}`, {
+          method,
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            ...(body ? { "Content-Type": "application/json" } : {}),
+          },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          let detail = text;
+          try {
+            const json = JSON.parse(text) as { message?: string };
+            detail = json.message || text;
+          } catch {
+            // keep text
+          }
+          throw new Error(`GitHub API ${res.status}: ${detail}`);
+        }
+        return res.json();
+      };
+
+      const commitFiles = async (
+        files: { path: string; bytes: Uint8Array }[],
+        message: string,
+        token: string,
+      ): Promise<string> => {
+        const repoPath = `/repos/${OWNER}/${REPO}`;
+        const refData = await ghApi("GET", `${repoPath}/git/ref/heads/${BRANCH}`, token);
+        const parentSha = refData.object.sha as string;
+        const parentCommit = await ghApi("GET", `${repoPath}/git/commits/${parentSha}`, token);
+        const baseTree = parentCommit.tree.sha as string;
+        const treeEntries: { path: string; mode: string; type: string; sha: string }[] = [];
+        for (const file of files) {
+          const blob = await ghApi("POST", `${repoPath}/git/blobs`, token, {
+            content: bytesToBase64(file.bytes),
+            encoding: "base64",
+          });
+          treeEntries.push({ path: file.path, mode: "100644", type: "blob", sha: blob.sha as string });
+        }
+        const newTree = await ghApi("POST", `${repoPath}/git/trees`, token, {
+          base_tree: baseTree,
+          tree: treeEntries,
+        });
+        const newCommit = await ghApi("POST", `${repoPath}/git/commits`, token, {
+          message,
+          tree: newTree.sha,
+          parents: [parentSha],
+        });
+        await ghApi("PATCH", `${repoPath}/git/refs/heads/${BRANCH}`, token, {
+          sha: newCommit.sha,
+          force: false,
+        });
+        return newCommit.sha as string;
+      };
+
+      $("save-all").addEventListener("click", async () => {
+        if (saving) return;
+        if (!parseCards()) {
+          setStatus("JSON thẻ nội dung chưa hợp lệ, hãy sửa trước khi lưu.", "error");
+          return;
+        }
+        readFields();
+        // Đọc lại lần cuối từ textarea để chắc chắn state.cards khớp.
+        state.cards = JSON.parse(cardsTextarea.value);
+
+        const token = tokenInput.value.trim();
+        if (!token) {
+          setStatus("Bạn chưa nhập GitHub token. Nhập token ở mục 1 rồi thử lại.", "error");
+          return;
+        }
+        if (!Array.isArray(state.filters) || state.filters.length === 0) {
+          setStatus("Cần ít nhất một nhóm lọc (mục 3).", "error");
+          return;
+        }
+
+        saving = true;
+        const saveBtn = $<HTMLButtonElement>("save-all");
+        saveBtn.disabled = true;
+        try {
+          const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+          const uploads: { path: string; file: File; maxWidth: number }[] = [];
+          if (pendingDesktop) {
+            const repoPath = `${UPLOAD_DIR}/banner-desktop-${stamp}.webp`;
+            state.background.desktop = `/${repoPath.replace(/^public\//, "")}`;
+            uploads.push({ path: repoPath, file: pendingDesktop, maxWidth: 2400 });
+          }
+          if (pendingMobile) {
+            const repoPath = `${UPLOAD_DIR}/banner-mobile-${stamp}.webp`;
+            state.background.mobile = `/${repoPath.replace(/^public\//, "")}`;
+            uploads.push({ path: repoPath, file: pendingMobile, maxWidth: 1400 });
+          }
+
+          const files: { path: string; bytes: Uint8Array }[] = [];
+          for (const upload of uploads) {
+            setStatus(`Đang nén ảnh ${upload.file.name}...`);
+            const bytes = await compressImage(upload.file, upload.maxWidth);
+            files.push({ path: upload.path, bytes });
+          }
+          const jsonText = `${JSON.stringify(state, null, 2)}\n`;
+          files.push({ path: JSON_PATH, bytes: new TextEncoder().encode(jsonText) });
+
+          setStatus("Đang tạo commit trên GitHub...");
+          const commitSha = await commitFiles(files, "feat(content): cập nhật nội dung từ trang quản trị", token);
+
+          pendingDesktop = null;
+          pendingMobile = null;
+          desktopObjectUrl = "";
+          mobileObjectUrl = "";
+          $<HTMLInputElement>("bg-desktop-file").value = "";
+          $<HTMLInputElement>("bg-mobile-file").value = "";
+          renderFields();
+          setStatus(
+            `Đã lưu lên GitHub (commit ${commitSha.slice(0, 7)}). Cloudflare sẽ tự build và deploy trong 1–3 phút.`,
+            "ok",
+          );
+        } catch (error) {
+          setStatus(`Lưu thất bại: ${error instanceof Error ? error.message : String(error)}`, "error");
+        } finally {
+          saving = false;
+          saveBtn.disabled = false;
+        }
+      });
+
+      renderFields();
+    </script>
+  </body>
+</html>
