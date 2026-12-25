@@ -18,6 +18,7 @@
     }
   })();
 </script>
+<meta name="robots" content="noindex, follow" />
 <title>Gộp / Tách PDF &amp; Ảnh · Hướng Nguyễn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,32 +160,39 @@
   .progress.show{display:block}
   .backlink{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;color:var(--accent);font-size:14px;font-weight:700;text-decoration:none}
   .backlink:hover{text-decoration:underline}
-  html.embed .wrap>h1,html.embed .wrap>.lead,html.embed .backlink{display:none}
-  html.embed .wrap{padding-top:14px}
+  details.panel{padding:0}
+  details.panel>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  details.panel>summary::-webkit-details-marker{display:none}
+  details.panel>summary::after{content:"▾";color:var(--muted);transition:transform .15s}
+  details.panel[open]>summary::after{transform:rotate(180deg)}
+  details.panel>.settings{padding:0 16px 16px}
+  #dragHint{display:none!important}
+  html.embed .wrap>h1,html.embed .wrap>.lead,html.embed .backlink,html.embed .dropzone .small{display:none}
+  html.embed .wrap{padding-top:12px}
+  @media(max-width:640px){details.panel>summary{padding:10px 12px}details.panel>.settings{padding:0 12px 12px}}
   progress{width:100%;height:10px;accent-color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="scrollarea" id="scrollarea">
 <div class="wrap">
-  <a class="backlink" href="/projects/">← Về trang Dự án</a>
+  <a class="backlink" href="/tools/gop-anh-thanh-pdf/">← Về trang công cụ</a>
   <h1>Gộp / tách PDF &amp; ảnh</h1>
-  <p class="lead">Thêm <strong>ảnh và file PDF</strong> vào cùng một danh sách: mỗi file PDF sẽ tách ra thành từng trang riêng. Từ đó anh <strong>gộp nhiều PDF lại</strong>, <strong>tách lấy vài trang</strong> (xoá các trang không cần rồi xuất), trộn trang PDF với ảnh, <strong>kéo thả đổi thứ tự</strong>, xoay trang và xuất thành <strong>một file PDF</strong> duy nhất. Trang PDF được giữ nguyên chất lượng gốc khi gộp/tách/xoay. Mọi xử lý diễn ra ngay trên máy của bạn — file không được tải lên máy chủ nào.</p>
+  <p class="lead">Gộp ảnh và PDF, tách trang, xoay, cắt và đổi thứ tự — xử lý ngay trên trình duyệt, file không được tải lên máy chủ.</p>
 
   <div class="dropzone" id="dropzone">
     <div class="dz-icon" aria-hidden="true">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
     </div>
-    <p class="big">Kéo thả ảnh hoặc file PDF vào đây</p>
-    <p class="small">Hỗ trợ ảnh JPG, PNG, WebP, GIF, BMP và file PDF — chọn nhiều file cùng lúc, trộn cả ảnh lẫn PDF cũng được. Mỗi ảnh thành 1 trang; mỗi file PDF tách thành từng trang riêng. Thứ tự thêm vào là thứ tự trang ban đầu.</p>
-    <button class="btn primary" id="pickBtn" type="button">＋ Chọn ảnh / PDF từ máy</button>
-    <button class="btn" id="pickFolderBtn" type="button" style="margin-left:6px">Chụp / chọn trên điện thoại</button>
+    <p class="big">Kéo thả ảnh hoặc PDF</p>
+    <p class="small">JPG, PNG, WebP, PDF · xử lý ngay trên trình duyệt</p>
+    <button class="btn primary" id="pickBtn" type="button">＋ Chọn ảnh / PDF</button>
+    <button class="btn" id="pickFolderBtn" type="button" style="margin-left:6px">Chọn trên điện thoại</button>
     <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple hidden>
   </div>
 
-  <div class="panel" aria-label="Cài đặt PDF">
-    <h2>Cài đặt file PDF xuất ra</h2>
-    <p class="hint" style="margin:0 0 12px">Các cài đặt khổ trang / lề / chất lượng dưới đây áp dụng cho <strong>trang tạo từ ảnh</strong>. Trang lấy từ file PDF có sẵn giữ nguyên khổ và chất lượng gốc.</p>
+  <details class="panel" aria-label="Cài đặt PDF">
+    <summary>Cài đặt PDF</summary>
     <div class="settings">
       <div class="field">
         <label for="pageSize">Khổ trang</label>
@@ -192,58 +200,58 @@
           <option value="a4" selected>A4 (210 × 297 mm)</option>
           <option value="a5">A5 (148 × 210 mm)</option>
           <option value="letter">Letter (216 × 279 mm)</option>
-          <option value="fit">Vừa theo ảnh (không viền thừa)</option>
+          <option value="fit">Vừa theo ảnh</option>
         </select>
       </div>
       <div class="field">
         <label for="orientation">Hướng trang</label>
         <select id="orientation">
-          <option value="auto" selected>Tự động theo ảnh</option>
+          <option value="auto" selected>Tự động</option>
           <option value="portrait">Dọc</option>
           <option value="landscape">Ngang</option>
         </select>
       </div>
       <div class="field">
-        <label for="margin">Lề trang: <span id="marginVal">10</span> mm</label>
+        <label for="margin">Lề: <span id="marginVal">10</span> mm</label>
         <input type="range" id="margin" min="0" max="30" step="1" value="10">
       </div>
       <div class="field">
-        <label for="quality">Chất lượng ảnh trong PDF</label>
+        <label for="quality">Chất lượng ảnh</label>
         <select id="quality">
-          <option value="0.92" selected>Cao (file nặng hơn)</option>
+          <option value="0.92" selected>Cao</option>
           <option value="0.8">Vừa</option>
-          <option value="0.6">Nhẹ (gửi nhanh)</option>
+          <option value="0.6">Nhẹ</option>
         </select>
       </div>
       <div class="field" style="grid-column:span 2">
-        <label for="fileName">Tên file PDF khi tải xuống</label>
-        <input type="text" id="fileName" value="anh-gop" placeholder="Ví dụ: ho-so-xin-viec">
+        <label for="fileName">Tên file PDF</label>
+        <input type="text" id="fileName" value="anh-gop" placeholder="anh-gop">
       </div>
       <div class="field">
-        <label for="fitMode">Cách đặt ảnh vào trang</label>
+        <label for="fitMode">Cách đặt ảnh</label>
         <select id="fitMode">
-          <option value="contain" selected>Vừa trang (giữ tỉ lệ)</option>
-          <option value="cover">Lấp đầy trang (có thể cắt mép)</option>
+          <option value="contain" selected>Vừa trang</option>
+          <option value="cover">Lấp đầy trang</option>
         </select>
       </div>
     </div>
-  </div>
+  </details>
 
   <div class="toolbar">
     <div class="left">
-      <span class="stat" id="statText">Chưa có trang nào</span>
+      <span class="stat" id="statText">Chưa có trang</span>
     </div>
     <div class="right">
-      <button class="btn sm" id="addMoreBtn" type="button">＋ Thêm ảnh / PDF</button>
+      <button class="btn sm" id="addMoreBtn" type="button">＋ Thêm</button>
       <button class="btn sm" id="sortNameBtn" type="button">Sắp xếp theo tên</button>
-      <button class="btn sm" id="reverseBtn" type="button">Đảo ngược thứ tự</button>
-      <button class="btn sm danger" id="clearBtn" type="button">Xoá tất cả</button>
+      <button class="btn sm" id="reverseBtn" type="button">Đảo ngược</button>
+      <button class="btn sm danger" id="clearBtn" type="button">Xoá hết</button>
     </div>
   </div>
 
   <div class="grid" id="grid"></div>
-  <div class="empty" id="emptyState">Chưa có trang nào. Thêm ảnh hoặc file PDF ở phía trên để bắt đầu — mỗi ảnh thành 1 trang, mỗi file PDF tách thành từng trang riêng.</div>
-  <p class="hint" id="dragHint" style="display:none">Mẹo: kéo thả thẻ trang để đổi thứ tự trên máy tính; trên điện thoại dùng nút ◀ ▶ ở mỗi thẻ. <strong>Gộp:</strong> thêm nhiều file rồi xuất 1 file. <strong>Tách:</strong> xoá các trang không cần, giữ lại trang muốn lấy rồi xuất — được file PDF chỉ gồm các trang đó. Bấm ✎ để chỉnh sửa: ảnh thì xoay/lật/cắt/chỉnh sáng; trang PDF thì xoay (giữ nguyên chất lượng gốc).</p>
+  <div class="empty" id="emptyState">Chưa có trang nào.</div>
+  <p class="hint" id="dragHint"></p>
 
   <div class="progress" id="progressBox"><span id="progressText">Đang tạo PDF…</span><br><progress id="progressBar" value="0" max="100"></progress></div>
 </div>
@@ -251,8 +259,8 @@
 
 <div class="exportbar">
   <div class="inner">
-    <div class="info" id="exportInfo">Thêm ảnh / PDF để xuất file</div>
-    <button class="btn primary export" id="exportBtn" type="button" disabled>⬇ Xuất file PDF</button>
+    <div class="info" id="exportInfo">Chưa có trang</div>
+    <button class="btn primary export" id="exportBtn" type="button" disabled>⬇ Xuất PDF</button>
   </div>
 </div>
 
@@ -269,7 +277,7 @@
         <div class="cropbox" id="cropbox"><div class="handle" id="cropHandle"></div></div>
       </div>
     </div>
-    <div class="pdf-note" id="pdfNote">Đây là trang lấy từ file PDF gốc — khi xuất, trang được sao chép nguyên bản (giữ nguyên chữ, vector và chất lượng), chỉ áp dụng góc xoay. Các công cụ lật / cắt / chỉnh sáng chỉ dùng cho ảnh.</div>
+    <div class="pdf-note" id="pdfNote">Trang PDF gốc được giữ nguyên khi xuất; chỉ áp dụng góc xoay.</div>
     <div class="ctl-grid">
       <div class="ctl-group">
         <h4>Xoay &amp; lật</h4>
@@ -285,7 +293,7 @@
           <button class="btn sm" id="cropToggle" type="button">✂ Bật khung cắt</button>
           <button class="btn sm" id="cropReset" type="button">Bỏ cắt</button>
         </div>
-        <p class="hint">Khi bật khung cắt: kéo khung để di chuyển, kéo chấm tròn ở góc dưới-phải để đổi kích thước. Phần ngoài khung sẽ bị cắt bỏ khi xuất PDF.</p>
+        <p class="hint">Kéo khung để di chuyển, kéo chấm góc để đổi kích thước.</p>
         </div>
       </div>
       <div class="ctl-group" id="colorGroup">
@@ -475,16 +483,14 @@ function render(){
   var total = pages.reduce(function(s,p){ return s + p.size; }, 0);
   var nImg = pages.filter(function(p){ return p.kind !== "pdf"; }).length;
   var nPdf = pages.length - nImg;
-  var breakdown = pages.length ? " (" + nImg + " ảnh" + (nPdf ? " + " + nPdf + " trang PDF" : "") + ")" : "";
   statText.innerHTML = pages.length
-    ? "<strong>" + pages.length + "</strong> trang" + breakdown + " • Tổng dung lượng gốc: <strong>" + fmtSize(total) + "</strong>"
-    : "Chưa có trang nào";
+    ? "<strong>" + pages.length + "</strong> trang • " + fmtSize(total)
+    : "Chưa có trang";
   emptyState.style.display = pages.length ? "none" : "block";
-  dragHint.style.display = pages.length ? "block" : "none";
   exportBtn.disabled = pages.length === 0;
   exportInfo.innerHTML = pages.length
-    ? "Sẵn sàng xuất: <strong>" + pages.length + " trang</strong>"
-    : "Thêm ảnh / PDF để xuất file";
+    ? "Sẵn sàng: <strong>" + pages.length + " trang</strong>"
+    : "Chưa có trang";
 }
 
 function move(i, dir){
@@ -885,7 +891,7 @@ exportBtn.addEventListener("click", function(){
     if(!hasPdf && window.jspdf && window.jspdf.jsPDF && window.PDFLib){
       return exportWithJsPdf(name, opts).then(function(){
         bar.value = 100; ptext.textContent = "Hoàn tất! File " + name + " đang được tải xuống.";
-        toast("Đã xuất PDF " + pages.length + " trang.");
+        toast("Đã xuất PDF (" + pages.length + " trang).");
       });
     }
     throw err;

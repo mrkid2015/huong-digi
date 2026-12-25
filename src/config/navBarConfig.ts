@@ -26,9 +26,8 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				},
 				{
 					name: "Tool",
-					url: "/projects/tool/",
+					url: "/tools/",
 					icon: "material-symbols:build-rounded",
-					pageKey: "projects",
 				},
 			],
 		},

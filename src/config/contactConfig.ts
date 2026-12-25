@@ -72,8 +72,8 @@ function formatDisplayValue(key: ContactKey, value: string): string {
 		return digits.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
 	}
 	if (key === "email") return v;
-	// Zalo chỉ hiển thị dạng biểu tượng, không lộ số điện thoại trên giao diện.
-	if (key === "zalo") return "";
+	// Zalo không hiển thị số điện thoại; chỉ hiện lời mời kết nối.
+	if (key === "zalo") return "Kết nối với tôi";
 	return v
 		.replace(/^https?:\/\//, "")
 		.replace(/^www\./, "")
@@ -139,9 +139,15 @@ function resolveContact(key: ContactKey): ContactEntry {
 }
 
 /** Toàn bộ kênh liên hệ, gồm cả placeholder để trang liên hệ hiện nhãn chờ. */
-export const contactEntries: ContactEntry[] = (
-	Object.keys(contactConfig) as ContactKey[]
-).map(resolveContact);
+const CONTACT_ORDER: ContactKey[] = [
+	"zalo",
+	"email",
+	"phone",
+	"facebook",
+	"youtube",
+	"tiktok",
+];
+export const contactEntries: ContactEntry[] = CONTACT_ORDER.map(resolveContact);
 
 /** Chỉ các kênh đã nhập đúng định dạng — dùng cho nút bấm. */
 export const readyContactEntries: ContactEntry[] = contactEntries.filter(

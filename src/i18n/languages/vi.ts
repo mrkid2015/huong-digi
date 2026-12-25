@@ -95,7 +95,7 @@ export const vi: Translation = {
 
 	// Project showcase
 	[Key.projects]: "Tổng hợp dự án & kênh",
-	[Key.projectsDescription]: "Tổng hợp dự án, kênh nội dung và công cụ tôi đã xây dựng",
+	[Key.projectsDescription]: "Tổng hợp dự án và kênh nội dung tôi đã xây dựng",
 	[Key.projectDetails]: "Xem chi tiết",
 	[Key.projectBack]: "Quay lại dự án",
 	[Key.projectEmpty]: "Chưa có dự án nào",

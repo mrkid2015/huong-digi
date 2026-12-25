@@ -8,413 +8,1588 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Quản trị nội dung · Hướng Nguyễn</title>
-    <style>
+    <style is:global>
       :root {
-        color-scheme: light dark;
-        --bg: #f4f6f4;
-        --panel: #ffffff;
-        --text: #17201a;
-        --muted: #627066;
-        --border: #dbe3dc;
-        --primary: #15803d;
-        --primary-soft: #e7f5ec;
-        --danger: #b91c1c;
-        --danger-soft: #fee2e2;
-        --warn: #92400e;
-        --warn-soft: #fef3c7;
+        color-scheme: light;
+        --wp-bg: #f0f0f1;
+        --wp-panel: #ffffff;
+        --wp-text: #1d2327;
+        --wp-muted: #646970;
+        --wp-border: #c3c4c7;
+        --wp-border-soft: #dcdcde;
+        --wp-line: #f0f0f1;
+        --wp-sidebar: #1d2327;
+        --wp-sidebar-text: #c3c4c7;
+        --wp-sidebar-hover: #2c3338;
+        --wp-blue: #2271b1;
+        --wp-blue-dark: #135e96;
+        --wp-blue-soft: #f0f6fc;
+        --wp-green: #00a32a;
+        --wp-green-soft: #edfaef;
+        --wp-red: #d63638;
+        --wp-red-soft: #fcf0f1;
+        --wp-yellow: #dba617;
+        --wp-yellow-soft: #fcf9e8;
+        --wp-radius: 4px;
+        --wp-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0f1511;
-          --panel: #17201a;
-          --text: #e8f0ea;
-          --muted: #9eb0a3;
-          --border: #2c3a30;
-          --primary: #4ade80;
-          --primary-soft: #12301f;
-          --danger: #fca5a5;
-          --danger-soft: #3b1414;
-          --warn: #fcd34d;
-          --warn-soft: #3a2a07;
-        }
+      * {
+        box-sizing: border-box;
       }
-      * { box-sizing: border-box; }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--wp-bg);
+        color: var(--wp-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+        font-size: 13px;
         line-height: 1.55;
       }
-      a { color: var(--primary); }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
-      header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-      header.top h1 { font-size: 1.55rem; margin: 0; }
-      header.top p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
-      .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-      .btn {
-        border: 1px solid var(--border);
-        background: var(--panel);
-        color: var(--text);
-        border-radius: 10px;
-        padding: 9px 14px;
-        font-weight: 700;
-        font-size: 0.9rem;
-        cursor: pointer;
+      a {
+        color: var(--wp-blue);
         text-decoration: none;
+      }
+      a:hover {
+        color: var(--wp-blue-dark);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      code {
+        font-size: 0.92em;
+        background: #f6f7f7;
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      /* Admin bar */
+      #wpadminbar {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 32px;
+        padding: 0 10px;
+        background: #1d2327;
+        color: #c3c4c7;
+        font-size: 12px;
+      }
+      #wpadminbar .ab-brand {
         display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #f0f0f1;
+        font-weight: 600;
+        padding: 0 8px;
+        height: 32px;
+      }
+      #wpadminbar .ab-brand:hover {
+        color: #72aee6;
+      }
+      #wpadminbar .ab-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--wp-blue);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      #wpadminbar .ab-spacer {
+        flex: 1;
+      }
+      #wpadminbar .ab-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 32px;
+        padding: 0 9px;
+        color: #c3c4c7;
+        background: transparent;
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #wpadminbar .ab-item:hover {
+        color: #72aee6;
+        background: #2c3338;
+      }
+      #wpadminbar .ab-save {
+        color: #7ad03a;
+      }
+      #wpadminbar .ab-site {
+        color: #f0f0f1;
+        font-weight: 600;
+      }
+
+      /* Sidebar */
+      #adminmenu {
+        position: fixed;
+        top: 32px;
+        bottom: 0;
+        left: 0;
+        z-index: 9990;
+        width: 170px;
+        overflow-y: auto;
+        background: var(--wp-sidebar);
+        padding: 8px 0 16px;
+      }
+      #adminmenu a {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 14px;
+        color: var(--wp-sidebar-text);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.3;
+        border-left: 4px solid transparent;
+      }
+      #adminmenu a svg {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        opacity: 0.85;
+      }
+      #adminmenu a:hover {
+        color: #72aee6;
+        background: var(--wp-sidebar-hover);
+      }
+      #adminmenu a.current {
+        color: #fff;
+        background: var(--wp-blue);
+        border-left-color: #72aee6;
+        font-weight: 600;
+      }
+      #adminmenu a.current svg {
+        opacity: 1;
+      }
+      #adminmenu .menu-sep {
+        height: 1px;
+        margin: 8px 12px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      #adminmenu .menu-caption {
+        padding: 8px 14px 4px;
+        color: #8c8f94;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* Main */
+      #wpbody {
+        margin-left: 170px;
+        padding-top: 32px;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 20px 22px 84px;
+      }
+      .page-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .page-title h1 {
+        margin: 0;
+        font-size: 23px;
+        font-weight: 400;
+        line-height: 1.3;
+        color: var(--wp-text);
+      }
+      .page-title .title-note {
+        margin: 2px 0 0;
+        color: var(--wp-muted);
+        font-size: 12px;
+      }
+
+      /* Panels */
+      .panel {
+        background: var(--wp-panel);
+        border: 1px solid var(--wp-border);
+        border-radius: var(--wp-radius);
+        box-shadow: var(--wp-shadow);
+        margin-bottom: 18px;
+        min-width: 0;
+      }
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--wp-border);
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .panel-head .head-actions {
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 6px;
       }
-      .btn:hover { border-color: var(--primary); }
-      .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-      @media (prefers-color-scheme: dark) { .btn-primary { color: #08120b; } }
-      .btn-danger { color: var(--danger); }
-      .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-      .grid { display: grid; gap: 16px; }
-      .panel {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 18px;
+      .panel-body {
+        padding: 16px;
       }
-      .panel h2 { margin: 0 0 4px; font-size: 1.1rem; }
-      .panel .hint { margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; }
-      .fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-      .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-      .field.full { grid-column: 1 / -1; }
-      label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-      input[type="text"], input[type="password"], input[type="url"], input[type="email"], input[type="date"], textarea, select {
-        width: 100%;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 9px 11px;
-        background: var(--bg);
-        color: var(--text);
+      .panel-body > :first-child {
+        margin-top: 0;
+      }
+      .panel-body > :last-child {
+        margin-bottom: 0;
+      }
+      .hint {
+        margin: 0 0 12px;
+        color: var(--wp-muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .sub-panel {
+        border-top: 1px solid var(--wp-line);
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+      .sub-panel:first-child {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+      }
+      .sub-panel h3 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 30px;
+        padding: 0 11px;
+        border: 1px solid var(--wp-blue);
+        border-radius: 3px;
+        background: #f6f7f7;
+        color: var(--wp-blue);
         font: inherit;
-        font-size: 0.9rem;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
       }
-      textarea { min-height: 86px; resize: vertical; }
-      #cards-json { min-height: 260px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.5; }
-      .inline-check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; color: var(--text); }
-      .upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-      .upload-row input[type="file"] { max-width: 100%; font-size: 0.82rem; }
-      .preview { margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); max-height: 190px; display: flex; align-items: center; justify-content: center; }
-      .preview img { display: block; max-width: 100%; max-height: 190px; object-fit: cover; }
+      .btn:hover {
+        background: #f0f0f1;
+        border-color: var(--wp-blue-dark);
+        color: var(--wp-blue-dark);
+      }
+      .btn-primary {
+        background: var(--wp-blue);
+        border-color: var(--wp-blue);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--wp-blue-dark);
+        border-color: var(--wp-blue-dark);
+        color: #fff;
+      }
+      .btn-danger {
+        border-color: var(--wp-red);
+        color: var(--wp-red);
+        background: #f6f7f7;
+      }
+      .btn-danger:hover {
+        background: var(--wp-red-soft);
+        border-color: var(--wp-red);
+        color: var(--wp-red);
+      }
+      .btn-link {
+        border-color: transparent;
+        background: transparent;
+        padding: 0 4px;
+        min-height: 26px;
+        color: var(--wp-blue);
+      }
+      .btn-link:hover {
+        border-color: transparent;
+        background: transparent;
+        text-decoration: underline;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .save-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .save-bar:first-child {
+        margin-top: 0;
+      }
+
+      /* Forms */
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+      }
+      .field.full {
+        grid-column: 1 / -1;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--wp-text);
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="url"],
+      input[type="email"],
+      input[type="date"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        min-height: 32px;
+        padding: 5px 9px;
+        border: 1px solid #8c8f94;
+        border-radius: 3px;
+        background: #fff;
+        color: var(--wp-text);
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.5;
+        transition: border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--wp-blue);
+        box-shadow: 0 0 0 1px var(--wp-blue);
+      }
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      input[type="file"] {
+        max-width: 100%;
+        font-size: 12px;
+      }
+      #cards-json {
+        min-height: 300px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .inline-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.45;
+        cursor: pointer;
+      }
+      .inline-check input {
+        margin-top: 2px;
+      }
+      .inline-check small {
+        display: block;
+        color: var(--wp-muted);
+        font-weight: 400;
+        font-size: 11.5px;
+      }
+      .upload-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .preview {
+        margin-top: 8px;
+        border: 1px dashed var(--wp-border);
+        border-radius: 3px;
+        background: #f6f7f7;
+        max-height: 190px;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .preview:empty {
+        display: none;
+      }
+      .preview img {
+        display: block;
+        max-width: 100%;
+        max-height: 190px;
+        object-fit: contain;
+      }
+      details {
+        margin-top: 10px;
+        color: var(--wp-muted);
+        font-size: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--wp-blue);
+      }
+
+      /* Pills */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f0f0f1;
+        color: var(--wp-muted);
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #8c8f94;
+      }
+      .pill.on {
+        background: var(--wp-green-soft);
+        color: #007017;
+      }
+      .pill.on::before {
+        background: var(--wp-green);
+      }
+      .pill.off {
+        background: #f0f0f1;
+        color: var(--wp-muted);
+      }
+      .pill.warn {
+        background: var(--wp-yellow-soft);
+        color: #8a5700;
+      }
+      .pill.warn::before {
+        background: var(--wp-yellow);
+      }
+
+      /* Dashboard */
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 16px;
+        background: var(--wp-panel);
+        border: 1px solid var(--wp-border);
+        border-radius: var(--wp-radius);
+        box-shadow: var(--wp-shadow);
+      }
+      .stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--wp-blue-soft);
+        color: var(--wp-blue);
+      }
+      .stat-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .stat-value {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--wp-text);
+      }
+      .stat-value.is-small {
+        font-size: 15px;
+        line-height: 1.3;
+      }
+      .stat-label {
+        margin-top: 1px;
+        color: var(--wp-muted);
+        font-size: 12px;
+      }
+      .dashboard-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .dashboard-columns > * {
+        min-width: 0;
+      }
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .quick-card {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 12px 13px;
+        border: 1px solid var(--wp-border);
+        border-radius: var(--wp-radius);
+        background: #f6f7f7;
+        color: var(--wp-text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.12s ease, background 0.12s ease;
+      }
+      .quick-card:hover {
+        border-color: var(--wp-blue);
+        background: var(--wp-blue-soft);
+      }
+      .quick-card strong {
+        font-size: 13px;
+        color: var(--wp-blue);
+      }
+      .quick-card span {
+        color: var(--wp-muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .check-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12.5px;
+      }
+      .check-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        margin-top: 5px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #8c8f94;
+      }
+      .dot.ok {
+        background: var(--wp-green);
+      }
+      .measurement-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .measurement-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+      .measurement-row strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .measurement-row small {
+        color: var(--wp-muted);
+        font-size: 11.5px;
+      }
+
+      /* Tables */
+      .list-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .list-table th {
+        padding: 9px 14px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--wp-text);
+        background: #f6f7f7;
+        border-bottom: 1px solid var(--wp-border);
+        white-space: nowrap;
+      }
+      .list-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--wp-line);
+        vertical-align: middle;
+        min-width: 0;
+      }
+      .list-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .list-table tbody tr:hover td {
+        background: #f6f7f7;
+      }
+      .list-table .empty-row {
+        padding: 22px 14px;
+        text-align: center;
+        color: var(--wp-muted);
+      }
+      .row-title {
+        display: block;
+        font-weight: 600;
+        color: var(--wp-text);
+        word-break: break-word;
+      }
+      .row-sub {
+        display: block;
+        margin-top: 1px;
+        color: var(--wp-muted);
+        font-size: 11.5px;
+      }
+      .row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      /* Posts */
+      .posts-table .col-status {
+        width: 130px;
+      }
+      .posts-table .col-date {
+        width: 110px;
+      }
+      .posts-table .col-actions {
+        width: 90px;
+      }
+      .post-editor {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+        align-items: start;
+      }
+      .post-editor > * {
+        min-width: 0;
+      }
+      .post-editor-side .panel {
+        margin-bottom: 18px;
+      }
+      .input-title {
+        font-size: 18px !important;
+        font-weight: 600;
+        padding: 7px 10px !important;
+      }
+      .post-body-input {
+        min-height: 420px !important;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px !important;
+        line-height: 1.6;
+      }
+      .check-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .post-state {
+        min-height: 18px;
+        margin: 10px 0 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--wp-muted);
+        word-break: break-word;
+      }
+
+      /* Notices & status */
+      .notice {
+        margin-bottom: 16px;
+        padding: 10px 13px;
+        border: 1px solid var(--wp-border);
+        border-left: 4px solid var(--wp-blue);
+        border-radius: 2px;
+        background: #fff;
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+      .notice strong {
+        font-weight: 600;
+      }
       .status {
         position: sticky;
         bottom: 10px;
-        z-index: 10;
-        border-radius: 12px;
-        padding: 11px 14px;
-        font-size: 0.88rem;
-        font-weight: 600;
-        border: 1px solid var(--border);
-        background: var(--panel);
-        color: var(--muted);
-        margin-top: 14px;
+        z-index: 50;
+        margin-top: 18px;
+        padding: 10px 13px;
+        border: 1px solid var(--wp-border);
+        border-left: 4px solid var(--wp-blue);
+        border-radius: 2px;
+        background: #fff;
+        color: var(--wp-text);
+        font-size: 12.5px;
+        font-weight: 500;
         white-space: pre-wrap;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       }
-      .status.ok { background: var(--primary-soft); color: var(--primary); border-color: currentColor; }
-      .status.error { background: var(--danger-soft); color: var(--danger); border-color: currentColor; }
-      .status.warn { background: var(--warn-soft); color: var(--warn); border-color: currentColor; }
-      .save-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
-      code { font-size: 0.85em; }
-      details { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
-      summary { cursor: pointer; font-weight: 700; }
-      @media (max-width: 640px) {
-        .wrap { padding: 16px 12px 48px; }
-        .panel { padding: 14px; }
+      .status.ok {
+        border-left-color: var(--wp-green);
+        background: var(--wp-green-soft);
+        color: #005c17;
+      }
+      .status.error {
+        border-left-color: var(--wp-red);
+        background: var(--wp-red-soft);
+        color: #8a1a1c;
+      }
+      .status.warn {
+        border-left-color: var(--wp-yellow);
+        background: var(--wp-yellow-soft);
+        color: #6d4500;
+      }
+
+      /* Analytics */
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .analytics-grid .panel {
+        margin-bottom: 0;
+      }
+      .analytics-card .panel-body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .analytics-card .hint {
+        margin: 0;
+      }
+      .card-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 2px;
+      }
+      .danger-zone {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--wp-line);
+      }
+      .danger-zone .hint {
+        margin: 0;
+      }
+
+      @media (max-width: 960px) {
+        .dashboard-columns,
+        .post-editor {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 782px) {
+        #wpadminbar .ab-hide-mobile {
+          display: none;
+        }
+        #wpadminbar {
+          padding: 0 4px;
+        }
+        #wpadminbar .ab-item {
+          padding: 0 7px;
+        }
+        #adminmenu {
+          top: 32px;
+          right: 0;
+          bottom: auto;
+          width: auto;
+          display: flex;
+          align-items: stretch;
+          overflow-x: auto;
+          overflow-y: hidden;
+          padding: 0;
+          border-bottom: 1px solid #2c3338;
+        }
+        #adminmenu a {
+          flex-direction: column;
+          gap: 3px;
+          padding: 7px 11px 6px;
+          border-left: 0;
+          border-bottom: 3px solid transparent;
+          font-size: 11px;
+          white-space: nowrap;
+        }
+        #adminmenu a.current {
+          border-left-color: transparent;
+          border-bottom-color: #72aee6;
+        }
+        #adminmenu a svg {
+          width: 17px;
+          height: 17px;
+        }
+        #adminmenu .menu-sep,
+        #adminmenu .menu-caption {
+          display: none;
+        }
+        #wpbody {
+          margin-left: 0;
+          padding-top: 90px;
+        }
+        .wrap {
+          padding: 14px 12px 72px;
+        }
+        .page-title h1 {
+          font-size: 20px;
+        }
+        .analytics-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body data-pagefind-ignore="all">
-    <div class="wrap">
-      <header class="top">
-        <div>
-          <h1>Quản trị nội dung</h1>
-          <p>Trang riêng để sửa hồ sơ, logo, ảnh đại diện, thẻ nội dung, nền &amp; bìa và viết/sửa bài Blog. Lưu xong sẽ commit lên GitHub và Cloudflare tự deploy.</p>
-        </div>
-        <div class="top-actions">
-          <button class="btn" type="button" id="load-remote">Tải lại từ GitHub</button>
-          <a class="btn" href="/" target="_blank" rel="noopener">Xem trang chủ ↗</a>
-        </div>
-      </header>
+    <header id="wpadminbar">
+      <a class="ab-brand" href="#dashboard" data-goto="dashboard" aria-label="Về bảng điều khiển">
+        <span class="ab-logo">H</span>
+        <span>Hướng Nguyễn</span>
+      </a>
+      <span class="ab-spacer"></span>
+      <a class="ab-item ab-hide-mobile" href="#posts" data-goto="posts" data-new-post>＋ Viết bài mới</a>
+      <a class="ab-item ab-hide-mobile" href="#analytics" data-goto="analytics">Đo lường</a>
+      <a class="ab-item ab-hide-mobile" href="/" target="_blank" rel="noopener">Xem trang ↗</a>
+      <button class="ab-item ab-save js-save-all" type="button" data-trigger-save title="Lưu nội dung &amp; đo lường lên GitHub">Lưu thay đổi</button>
+    </header>
 
-      <div class="grid">
-        <section class="panel">
-          <h2>1. Kết nối GitHub</h2>
-          <p class="hint">
-            Cần GitHub Personal Access Token (fine-grained) chỉ cấp quyền <strong>Contents: Read and write</strong> cho repo
-            <code>mrkid2015/huong-digi</code>. Token chỉ lưu trong trình duyệt của bạn (localStorage), không nằm trong mã nguồn.
-          </p>
-          <div class="fields">
-            <div class="field full">
-              <label for="gh-token">GitHub token</label>
-              <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_..." />
-            </div>
-          </div>
-          <div class="save-bar">
-            <button class="btn" type="button" id="save-token">Lưu token vào trình duyệt</button>
-            <button class="btn btn-danger" type="button" id="clear-token">Xoá token</button>
-            <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo token ↗</a>
-          </div>
-          <details>
-            <summary>Hướng dẫn tạo token nhanh</summary>
-            <ol>
-              <li>Vào <em>Fine-grained tokens</em> → <em>Generate new token</em>.</li>
-              <li>Repository access: <strong>Only select repositories</strong> → chọn <code>mrkid2015/huong-digi</code>.</li>
-              <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong> (Metadata sẽ tự có Read-only).</li>
-              <li>Tạo token, copy dán vào ô trên rồi bấm “Lưu token vào trình duyệt”.</li>
-            </ol>
-          </details>
-        </section>
+    <nav id="adminmenu" aria-label="Menu quản trị">
+      <a href="#dashboard" data-goto="dashboard" class="current" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" /></svg>
+        <span>Bảng điều khiển</span>
+      </a>
+      <a href="#posts" data-goto="posts">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z" /></svg>
+        <span>Bài viết</span>
+      </a>
+      <a href="#content" data-goto="content">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>
+        <span>Nội dung trang</span>
+      </a>
+      <a href="#analytics" data-goto="analytics">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" /></svg>
+        <span>Đo lường</span>
+      </a>
+      <div class="menu-sep" role="separator"></div>
+      <a href="#settings" data-goto="settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.42.34.68.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.26.12.54.02.68-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" /></svg>
+        <span>Cài đặt &amp; kết nối</span>
+      </a>
+      <div class="menu-sep" role="separator"></div>
+      <div class="menu-caption">Site</div>
+      <a href="/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.82 7.82 0 0 1 0-4h3.38a16.4 16.4 0 0 0 0 4H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8zM12 19.96A14.9 14.9 0 0 1 10.09 16h3.82A14.9 14.9 0 0 1 12 19.96zM14.34 14H9.66a14.5 14.5 0 0 1 0-4h4.68a14.5 14.5 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.4 16.4 0 0 0 0-4h3.38a7.82 7.82 0 0 1 0 4h-3.38z" /></svg>
+        <span>Xem site ↗</span>
+      </a>
+      <a href="/admin/" data-goto="dashboard">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z" /></svg>
+        <span>Trang quản trị</span>
+      </a>
+    </nav>
 
-        <section class="panel">
-          <h2>2. Hồ sơ &amp; liên hệ</h2>
-          <p class="hint">Thông tin này hiển thị ở thẻ hồ sơ, footer, trang liên hệ, banner và SEO.</p>
-          <div class="fields">
-            <div class="field">
-              <label for="f-name">Tên hiển thị</label>
-              <input id="f-name" type="text" data-bind="profile.name" />
+    <main id="wpbody">
+      <div class="wrap">
+        <!-- ── Dashboard ─────────────────────────────────────────────── -->
+        <section id="section-dashboard" class="admin-section">
+          <div class="page-title">
+            <div>
+              <h1>Bảng điều khiển</h1>
+              <p class="title-note">Sửa nội dung, đăng bài và theo dõi đo lường cho huong-digi.</p>
             </div>
-            <div class="field full">
-              <label for="f-avatar">Ảnh đại diện (đường dẫn)</label>
-              <input id="f-avatar" type="text" data-bind="profile.avatar" placeholder="/assets/images/huong/avatar-huong-nguyen.webp" />
-              <div class="upload-row" style="margin-top:8px">
-                <label for="avatar-file" style="margin:0">Hoặc tải ảnh đại diện mới lên (tự nén WebP)</label>
-                <input id="avatar-file" type="file" accept="image/*" />
+            <a class="btn" href="/" target="_blank" rel="noopener">Xem trang chủ ↗</a>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z" /></svg>
+              </span>
+              <div>
+                <div class="stat-value" id="dash-cards">0</div>
+                <div class="stat-label">Thẻ nội dung</div>
               </div>
-              <div class="preview" style="max-height:160px"><img id="avatar-preview" alt="Xem trước ảnh đại diện" /></div>
             </div>
-            <div class="field full">
-              <label for="f-bio">Giới thiệu (mỗi dòng là một ý, hiển thị canh trái dưới ảnh)</label>
-              <textarea id="f-bio" data-bind="profile.bioLines" data-type="lines"></textarea>
-            </div>
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input id="f-email" type="email" data-bind="contact.email" />
-            </div>
-            <div class="field">
-              <label for="f-phone">Điện thoại (10 số, bắt đầu bằng 0)</label>
-              <input id="f-phone" type="text" data-bind="contact.phone" />
-            </div>
-            <div class="field">
-              <label for="f-zalo">Zalo (https://zalo.me/84...)</label>
-              <input id="f-zalo" type="url" data-bind="contact.zalo" />
-            </div>
-            <div class="field">
-              <label for="f-facebook">Facebook</label>
-              <input id="f-facebook" type="url" data-bind="contact.facebook" />
-            </div>
-            <div class="field">
-              <label for="f-tiktok">TikTok</label>
-              <input id="f-tiktok" type="url" data-bind="contact.tiktok" />
-            </div>
-            <div class="field">
-              <label for="f-youtube">YouTube</label>
-              <input id="f-youtube" type="url" data-bind="contact.youtube" />
-            </div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>3. Trang chủ</h2>
-          <p class="hint">Lời chào, tiêu đề lớn, đoạn giới thiệu, thông báo và các nhóm lọc thẻ.</p>
-          <div class="fields">
-            <div class="field">
-              <label for="f-hero-eyebrow">Lời chào nhỏ</label>
-              <input id="f-hero-eyebrow" type="text" data-bind="hero.eyebrow" />
-            </div>
-            <div class="field">
-              <label for="f-hero-heading">Tiêu đề lớn</label>
-              <input id="f-hero-heading" type="text" data-bind="hero.heading" />
-            </div>
-            <div class="field full">
-              <label for="f-hero-intro">Đoạn giới thiệu</label>
-              <textarea id="f-hero-intro" data-bind="hero.intro"></textarea>
-            </div>
-            <div class="field full">
-              <label for="f-announcement">Nội dung thông báo (sidebar)</label>
-              <input id="f-announcement" type="text" data-bind="announcement.content" />
-            </div>
-            <div class="field">
-              <label for="f-announcement-text">Chữ nút thông báo</label>
-              <input id="f-announcement-text" type="text" data-bind="announcement.linkText" />
-            </div>
-            <div class="field">
-              <label for="f-announcement-url">Link nút thông báo</label>
-              <input id="f-announcement-url" type="text" data-bind="announcement.linkUrl" />
-            </div>
-            <div class="field full">
-              <label for="f-filters">Các nhóm lọc (mỗi dòng một nhóm, nhóm đầu là “Tất cả”)</label>
-              <textarea id="f-filters" data-bind="filters" data-type="lines"></textarea>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>4. Thẻ nội dung (kinh nghiệm, dự án, kênh, nghiên cứu, kỹ năng)</h2>
-          <p class="hint">
-            Mỗi thẻ gồm: <code>group</code> (nhóm), <code>year</code>, <code>time</code>, <code>title</code>, <code>desc</code>,
-            <code>metrics</code> (mảng <code>&#123; "value", "label" &#125;</code>), <code>tags</code> (mảng chuỗi), <code>href</code> (không bắt buộc).
-          </p>
-          <div class="fields">
-            <div class="field full">
-              <label for="cards-json">Danh sách thẻ (JSON)</label>
-              <textarea id="cards-json" spellcheck="false"></textarea>
-            </div>
-          </div>
-          <div class="save-bar">
-            <button class="btn" type="button" id="format-cards">Định dạng JSON</button>
-            <span id="cards-state" class="hint" style="margin:0"></span>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>5. Thương hiệu, nền &amp; bìa</h2>
-          <p class="hint">Tải ảnh mới lên (tự nén sang WebP) hoặc dán đường dẫn ảnh có sẵn. Ảnh sẽ được đẩy vào repo khi bấm Lưu.</p>
-          <div class="fields">
-            <div class="field">
-              <label for="f-logo">Logo thương hiệu (góc trên navbar)</label>
-              <div class="upload-row">
-                <input id="logo-file" type="file" accept="image/*" />
+            <div class="stat-card">
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z" /></svg>
+              </span>
+              <div>
+                <div class="stat-value" id="dash-posts">–</div>
+                <div class="stat-label">Bài viết trên GitHub</div>
               </div>
-              <input id="f-logo" type="text" data-bind="branding.logo" placeholder="/assets/images/huong/logo.png" />
-              <div class="preview" style="max-height:120px"><img id="logo-preview" alt="Xem trước logo thương hiệu" style="max-height:120px" /></div>
             </div>
-            <div class="field">
-              <label>Ảnh bìa desktop</label>
-              <div class="upload-row">
-                <input id="bg-desktop-file" type="file" accept="image/*" />
+            <div class="stat-card">
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a1.5 1.5 0 0 0-3 0V5H6a2 2 0 0 0-2 2v4H2.5a1.5 1.5 0 0 0 0 3H4v4a2 2 0 0 0 2 2h4v-1.5a1.5 1.5 0 0 1 3 0V20h4a2 2 0 0 0 2-2v-4h1.5a1.5 1.5 0 0 0 0-3z" /></svg>
+              </span>
+              <div>
+                <div class="stat-value is-small" id="dash-token">Chưa kết nối</div>
+                <div class="stat-label">GitHub token</div>
               </div>
-              <input id="f-bg-desktop" type="text" data-bind="background.desktop" placeholder="/assets/images/huong/banner-desktop.webp" />
-              <div class="preview"><img id="desktop-preview" alt="Xem trước ảnh bìa desktop" /></div>
             </div>
-            <div class="field">
-              <label>Ảnh bìa mobile</label>
-              <div class="upload-row">
-                <input id="bg-mobile-file" type="file" accept="image/*" />
+            <div class="stat-card">
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" /></svg>
+              </span>
+              <div>
+                <div class="stat-value" id="dash-analytics">0/4</div>
+                <div class="stat-label">Kênh đo lường đang bật</div>
               </div>
-              <input id="f-bg-mobile" type="text" data-bind="background.mobile" placeholder="/assets/images/huong/banner-mobile.webp" />
-              <div class="preview"><img id="mobile-preview" alt="Xem trước ảnh bìa mobile" /></div>
             </div>
-            <div class="field">
-              <label for="f-bg-mode">Chế độ nền mặc định</label>
-              <select id="f-bg-mode" data-bind="background.mode">
-                <option value="banner">Banner (thanh bìa đầu trang)</option>
-                <option value="fullscreen">Fullscreen (nền toàn màn hình)</option>
-                <option value="overlay">Overlay (nền mờ sau thẻ)</option>
-                <option value="none">None (nền màu đơn giản)</option>
-              </select>
+          </div>
+
+          <div class="dashboard-columns">
+            <div>
+              <div class="panel">
+                <div class="panel-head"><h2>Thao tác nhanh</h2></div>
+                <div class="panel-body">
+                  <p class="hint">
+                    Mọi thay đổi được ghi thành 1 commit lên GitHub (<code>master</code>), Cloudflare sẽ tự build &amp; deploy
+                    trong 1–3 phút. Token GitHub chỉ lưu trong trình duyệt của bạn.
+                  </p>
+                  <div class="quick-grid">
+                    <button class="quick-card" type="button" data-goto="posts" data-new-post>
+                      <strong>Viết bài mới</strong>
+                      <span>Mở trình soạn Markdown, đăng ngay hoặc lưu nháp</span>
+                    </button>
+                    <button class="quick-card" type="button" data-goto="content">
+                      <strong>Sửa nội dung trang</strong>
+                      <span>Hồ sơ, liên hệ, hero, thẻ nội dung, banner</span>
+                    </button>
+                    <button class="quick-card" type="button" data-goto="analytics">
+                      <strong>Đo lường &amp; Analytics</strong>
+                      <span>GA4, Clarity, Cloudflare Web Analytics, Umami</span>
+                    </button>
+                    <button class="quick-card" type="button" data-goto="settings">
+                      <strong>Kết nối GitHub</strong>
+                      <span>Lưu token, tải lại dữ liệu và xem hướng dẫn</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Bài viết gần đây</h2>
+                  <button class="btn btn-link" type="button" data-goto="posts">Tất cả bài viết →</button>
+                </div>
+                <div class="table-scroll">
+                  <table class="list-table">
+                    <thead>
+                      <tr>
+                        <th>Bài viết</th>
+                        <th style="width: 96px">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-post-list">
+                      <tr><td colspan="2" class="empty-row">Chưa tải danh sách bài viết.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label for="f-bg-position">Vị trí ảnh (object-position)</label>
-              <input id="f-bg-position" type="text" data-bind="background.position" placeholder="0% 20%" />
-            </div>
-            <div class="field">
-              <label for="f-bg-fullscreen-position">Vị trí ảnh fullscreen</label>
-              <input id="f-bg-fullscreen-position" type="text" data-bind="background.fullscreenPosition" placeholder="center" />
-            </div>
-            <div class="field">
-              <label for="f-bg-dim">Độ tối phủ lên ảnh (0 - 0.8)</label>
-              <input id="f-bg-dim" type="number" min="0" max="0.8" step="0.05" data-bind="background.dimOpacity" data-type="number" />
-            </div>
-            <div class="field">
-              <label for="f-banner-title">Tiêu đề trên bìa</label>
-              <input id="f-banner-title" type="text" data-bind="banner.title" />
-            </div>
-            <div class="field full">
-              <label for="f-banner-subtitles">Các dòng phụ đề trên bìa (mỗi dòng một câu, chạy luân phiên)</label>
-              <textarea id="f-banner-subtitles" data-bind="banner.subtitles" data-type="lines"></textarea>
-            </div>
-            <div class="field full">
-              <label class="inline-check">
-                <input id="f-banner-carousel" type="checkbox" data-bind="banner.carousel" data-type="bool" />
-                Bật luân chuyển ảnh nếu có nhiều ảnh nền
-              </label>
+
+            <div>
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Đo lường</h2>
+                  <button class="btn btn-link" type="button" data-goto="analytics">Cấu hình →</button>
+                </div>
+                <div class="panel-body">
+                  <div class="measurement-list" id="dash-analytics-list"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><h2>Tình trạng site</h2></div>
+                <div class="panel-body">
+                  <ul class="check-list">
+                    <li><span class="dot ok"></span><span>Trang chủ, Blog, Dự án, Liên hệ</span></li>
+                    <li><span class="dot ok"></span><span><a href="/tools/" target="_blank" rel="noopener">/tools/</a> — danh sách công cụ có trang SEO riêng</span></li>
+                    <li><span class="dot ok"></span><span><a href="/rss.xml" target="_blank" rel="noopener">RSS</a> &amp; <a href="/sitemap-index.xml" target="_blank" rel="noopener">sitemap</a> đã bật</span></li>
+                    <li><span class="dot ok"></span><span><code>/admin/</code> chạy trực tiếp trên site live, đã noindex &amp; loại khỏi sitemap</span></li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="panel" id="post-panel">
-          <h2>6. Bài viết Blog</h2>
-          <p class="hint">
-            Tạo bài mới hoặc chọn bài có sẵn trong <code>src/content/posts</code> để sửa. Nội dung Markdown + frontmatter
-            được commit trực tiếp lên GitHub; ảnh bìa tải lên sẽ tự nén sang WebP và đẩy vào repo.
-          </p>
-          <div class="save-bar" style="margin-top:0">
-            <button class="btn" type="button" id="post-new">+ Bài mới</button>
-            <button class="btn" type="button" id="post-reload">Tải danh sách bài từ GitHub</button>
-            <select id="post-select" style="max-width:360px;flex:1 1 220px">
-              <option value="">— Chọn bài để sửa —</option>
-            </select>
+        <!-- ── Posts ─────────────────────────────────────────────────── -->
+        <section id="section-posts" class="admin-section" hidden>
+          <div class="page-title">
+            <div>
+              <h1>Bài viết</h1>
+              <p class="title-note">Tạo bài mới hoặc chọn bài trong <code>src/content/posts</code> để sửa.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-new-post data-goto="posts">＋ Thêm bài mới</button>
           </div>
-          <div class="fields" style="margin-top:14px">
-            <div class="field">
-              <label for="post-slug">Tên file (slug, không dấu)</label>
-              <input id="post-slug" type="text" placeholder="ten-bai-viet" />
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Danh sách bài viết trên GitHub</h2>
+              <div class="head-actions">
+                <select id="post-select" aria-label="Chọn bài để sửa" style="width: auto; min-width: 190px; max-width: 280px">
+                  <option value="">— Chọn bài để sửa —</option>
+                </select>
+                <button class="btn" type="button" id="post-reload">Tải lại</button>
+                <button class="btn" type="button" id="post-new">＋ Bài mới</button>
+              </div>
             </div>
-            <div class="field">
-              <label for="post-title">Tiêu đề</label>
-              <input id="post-title" type="text" placeholder="Tiêu đề bài viết" />
-            </div>
-            <div class="field">
-              <label for="post-published">Ngày đăng</label>
-              <input id="post-published" type="date" />
-            </div>
-            <div class="field">
-              <label for="post-category">Chuyên mục</label>
-              <input id="post-category" type="text" placeholder="Marketing, AI & công cụ…" />
-            </div>
-            <div class="field">
-              <label for="post-tags">Thẻ (phân tách bằng dấu phẩy)</label>
-              <input id="post-tags" type="text" placeholder="AI, Marketing, Công cụ" />
-            </div>
-            <div class="field">
-              <label for="post-image">Ảnh bìa (đường dẫn)</label>
-              <input id="post-image" type="text" placeholder="/assets/images/huong/cover-ai-marketing.webp" />
-            </div>
-            <div class="field">
-              <label for="post-image-file">Hoặc tải ảnh bìa mới lên</label>
-              <input id="post-image-file" type="file" accept="image/*" />
-            </div>
-            <div class="field full">
-              <label for="post-description">Mô tả ngắn (hiển thị trên thẻ bài viết &amp; SEO)</label>
-              <textarea id="post-description"></textarea>
-            </div>
-            <div class="field full">
-              <label for="post-body">Nội dung bài viết (Markdown)</label>
-              <textarea id="post-body" style="min-height:320px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.82rem;line-height:1.55"></textarea>
-            </div>
-            <div class="field">
-              <label class="inline-check"><input id="post-draft" type="checkbox" /> Bản nháp (draft)</label>
-            </div>
-            <div class="field">
-              <label class="inline-check"><input id="post-pinned" type="checkbox" /> Ghim lên đầu (pinned)</label>
-            </div>
-            <div class="field full">
-              <div class="preview" style="max-height:220px"><img id="post-image-preview" alt="Xem trước ảnh bìa bài viết" /></div>
+            <div class="table-scroll">
+              <table class="list-table posts-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu đề / tên file</th>
+                    <th class="col-status">Trạng thái</th>
+                    <th class="col-date">Ngày đăng</th>
+                    <th class="col-actions">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="post-list-body">
+                  <tr><td colspan="4" class="empty-row">Nhập GitHub token ở mục Cài đặt để tải danh sách bài viết.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <div class="save-bar">
-            <button class="btn btn-primary" type="button" id="save-post">Lưu bài viết lên GitHub</button>
-            <span id="post-state" class="hint" style="margin:0"></span>
+
+          <div id="post-panel" class="post-editor">
+            <div>
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 id="post-editor-title">Thêm bài viết mới</h2>
+                  <span class="pill off" id="post-mode-badge">Bài mới</span>
+                </div>
+                <div class="panel-body">
+                  <div class="field">
+                    <label for="post-title">Tiêu đề</label>
+                    <input id="post-title" class="input-title" type="text" placeholder="Nhập tiêu đề bài viết…" />
+                  </div>
+                  <div class="fields" style="margin-top: 14px">
+                    <div class="field">
+                      <label for="post-slug">Slug (tên file)</label>
+                      <input id="post-slug" type="text" placeholder="ten-bai-viet" />
+                      <span class="hint" style="margin: 0">Lưu tại <code>src/content/posts/&lt;slug&gt;.md</code></span>
+                    </div>
+                    <div class="field">
+                      <label for="post-category">Chuyên mục</label>
+                      <input id="post-category" type="text" placeholder="Marketing, AI & công cụ…" />
+                    </div>
+                    <div class="field full">
+                      <label for="post-tags">Thẻ (phân tách bằng dấu phẩy)</label>
+                      <input id="post-tags" type="text" placeholder="AI, Marketing, Công cụ" />
+                    </div>
+                  </div>
+                  <div class="field" style="margin-top: 14px">
+                    <label for="post-body">Nội dung bài viết (Markdown)</label>
+                    <textarea id="post-body" class="post-body-input" spellcheck="false" placeholder="Bắt đầu viết…"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><h2>Mô tả &amp; SEO</h2></div>
+                <div class="panel-body">
+                  <div class="field">
+                    <label for="post-description">Mô tả ngắn (hiển thị trên thẻ bài viết &amp; meta description)</label>
+                    <textarea id="post-description" placeholder="Tóm tắt nội dung bài viết trong 1–2 câu…"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="post-editor-side">
+              <div class="panel">
+                <div class="panel-head"><h2>Đăng bài</h2></div>
+                <div class="panel-body">
+                  <div class="field">
+                    <label for="post-published">Ngày đăng</label>
+                    <input id="post-published" type="date" />
+                  </div>
+                  <div class="check-stack">
+                    <label class="inline-check">
+                      <input id="post-draft" type="checkbox" />
+                      <span>Lưu dạng nháp (draft)<small>Bài nháp không hiển thị công khai.</small></span>
+                    </label>
+                    <label class="inline-check">
+                      <input id="post-pinned" type="checkbox" />
+                      <span>Ghim lên đầu (pinned)</span>
+                    </label>
+                  </div>
+                  <div class="save-bar">
+                    <button class="btn btn-primary" type="button" id="save-post">Lưu bài viết lên GitHub</button>
+                  </div>
+                  <p id="post-state" class="post-state"></p>
+                  <p class="hint" style="margin: 8px 0 0">
+                    Nội dung Markdown + frontmatter được commit trực tiếp lên GitHub. Cloudflare tự build sau 1–3 phút.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><h2>Ảnh bìa</h2></div>
+                <div class="panel-body">
+                  <div class="field">
+                    <label for="post-image">Đường dẫn ảnh</label>
+                    <input id="post-image" type="text" placeholder="/assets/images/huong/cover-ai-marketing.webp" />
+                  </div>
+                  <div class="field" style="margin-top: 10px">
+                    <label for="post-image-file">Hoặc tải ảnh bìa mới lên (tự nén WebP)</label>
+                    <input id="post-image-file" type="file" accept="image/*" />
+                  </div>
+                  <div class="preview"><img id="post-image-preview" alt="Xem trước ảnh bìa bài viết" /></div>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 
-        <section class="panel">
-          <h2>7. Lưu thay đổi</h2>
-          <p class="hint">Sau khi lưu, GitHub nhận 1 commit mới và Cloudflare sẽ tự build &amp; deploy (thường 1–3 phút).</p>
-          <div class="save-bar">
-            <button class="btn btn-primary" type="button" id="save-all">Lưu lên GitHub &amp; triển khai</button>
-            <button class="btn" type="button" id="reset-form">Khôi phục về dữ liệu đang mở</button>
+        <!-- ── Content ───────────────────────────────────────────────── -->
+        <section id="section-content" class="admin-section" hidden>
+          <div class="page-title">
+            <div>
+              <h1>Nội dung trang</h1>
+              <p class="title-note">Thông tin này hiển thị ở thẻ hồ sơ, trang liên hệ, hero, thẻ nội dung, banner và SEO.</p>
+            </div>
+            <div class="save-bar" style="margin: 0">
+              <button class="btn js-save-all" type="button" data-trigger-save>Lưu lên GitHub &amp; triển khai</button>
+              <button class="btn" type="button" data-trigger-load>Tải lại từ GitHub</button>
+            </div>
+          </div>
+
+          <div class="panel" id="content-profile">
+            <div class="panel-head"><h2>Hồ sơ &amp; liên hệ</h2></div>
+            <div class="panel-body">
+              <div class="fields">
+                <div class="field">
+                  <label for="f-name">Tên hiển thị</label>
+                  <input id="f-name" type="text" data-bind="profile.name" />
+                </div>
+                <div class="field full">
+                  <label for="f-avatar">Ảnh đại diện (đường dẫn)</label>
+                  <input id="f-avatar" type="text" data-bind="profile.avatar" placeholder="/assets/images/huong/avatar-huong-nguyen.webp" />
+                  <div class="upload-row" style="margin-top: 8px">
+                    <label for="avatar-file" style="margin: 0">Hoặc tải ảnh đại diện mới lên (tự nén WebP)</label>
+                    <input id="avatar-file" type="file" accept="image/*" />
+                  </div>
+                  <div class="preview" style="max-height: 160px"><img id="avatar-preview" alt="Xem trước ảnh đại diện" /></div>
+                </div>
+                <div class="field full">
+                  <label for="f-bio">Giới thiệu (mỗi dòng là một ý, hiển thị canh trái dưới ảnh)</label>
+                  <textarea id="f-bio" data-bind="profile.bioLines" data-type="lines"></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-email">Email</label>
+                  <input id="f-email" type="email" data-bind="contact.email" />
+                </div>
+                <div class="field">
+                  <label for="f-phone">Điện thoại (10 số, bắt đầu bằng 0)</label>
+                  <input id="f-phone" type="text" data-bind="contact.phone" />
+                </div>
+                <div class="field">
+                  <label for="f-zalo">Zalo (https://zalo.me/84... — không hiển thị số trên giao diện)</label>
+                  <input id="f-zalo" type="url" data-bind="contact.zalo" />
+                </div>
+                <div class="field">
+                  <label for="f-facebook">Facebook</label>
+                  <input id="f-facebook" type="url" data-bind="contact.facebook" />
+                </div>
+                <div class="field">
+                  <label for="f-tiktok">TikTok</label>
+                  <input id="f-tiktok" type="url" data-bind="contact.tiktok" />
+                </div>
+                <div class="field">
+                  <label for="f-youtube">YouTube</label>
+                  <input id="f-youtube" type="url" data-bind="contact.youtube" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="content-home">
+            <div class="panel-head"><h2>Trang chủ</h2></div>
+            <div class="panel-body">
+              <p class="hint">Lời chào, tiêu đề lớn, đoạn giới thiệu, thông báo sidebar và các nhóm lọc thẻ.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="f-hero-eyebrow">Lời chào nhỏ</label>
+                  <input id="f-hero-eyebrow" type="text" data-bind="hero.eyebrow" />
+                </div>
+                <div class="field">
+                  <label for="f-hero-heading">Tiêu đề lớn</label>
+                  <input id="f-hero-heading" type="text" data-bind="hero.heading" />
+                </div>
+                <div class="field full">
+                  <label for="f-hero-intro">Đoạn giới thiệu</label>
+                  <textarea id="f-hero-intro" data-bind="hero.intro"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="f-announcement">Nội dung thông báo (sidebar)</label>
+                  <input id="f-announcement" type="text" data-bind="announcement.content" />
+                </div>
+                <div class="field">
+                  <label for="f-announcement-text">Chữ nút thông báo</label>
+                  <input id="f-announcement-text" type="text" data-bind="announcement.linkText" />
+                </div>
+                <div class="field">
+                  <label for="f-announcement-url">Link nút thông báo</label>
+                  <input id="f-announcement-url" type="text" data-bind="announcement.linkUrl" />
+                </div>
+                <div class="field full">
+                  <label for="f-filters">Các nhóm lọc (mỗi dòng một nhóm, nhóm đầu là “Tất cả”)</label>
+                  <textarea id="f-filters" data-bind="filters" data-type="lines"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Thẻ nội dung (kinh nghiệm, dự án, kênh, nghiên cứu, kỹ năng)</h2></div>
+            <div class="panel-body">
+              <p class="hint">
+                Mỗi thẻ gồm: <code>group</code> (nhóm), <code>year</code>, <code>time</code>, <code>title</code>, <code>desc</code>,
+                <code>metrics</code> (mảng <code>&#123; "value", "label" &#125;</code>), <code>tags</code> (mảng chuỗi),
+                <code>href</code> (không bắt buộc).
+              </p>
+              <div class="field full">
+                <label for="cards-json">Danh sách thẻ (JSON)</label>
+                <textarea id="cards-json" spellcheck="false"></textarea>
+              </div>
+              <div class="save-bar">
+                <button class="btn" type="button" id="format-cards">Định dạng JSON</button>
+                <span id="cards-state" class="hint" style="margin: 0"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="content-branding">
+            <div class="panel-head"><h2>Thương hiệu, nền &amp; bìa</h2></div>
+            <div class="panel-body">
+              <p class="hint">Tải ảnh mới lên (tự nén sang WebP) hoặc dán đường dẫn ảnh có sẵn. Ảnh sẽ được đẩy vào repo khi bấm Lưu.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="f-logo">Logo thương hiệu (góc trên navbar)</label>
+                  <div class="upload-row">
+                    <input id="logo-file" type="file" accept="image/*" />
+                  </div>
+                  <input id="f-logo" type="text" data-bind="branding.logo" placeholder="/assets/images/huong/logo.png" />
+                  <div class="preview" style="max-height: 120px"><img id="logo-preview" alt="Xem trước logo thương hiệu" style="max-height: 120px" /></div>
+                </div>
+                <div class="field">
+                  <label for="f-bg-desktop">Ảnh bìa desktop</label>
+                  <div class="upload-row">
+                    <input id="bg-desktop-file" type="file" accept="image/*" />
+                  </div>
+                  <input id="f-bg-desktop" type="text" data-bind="background.desktop" placeholder="/assets/images/huong/banner-desktop.webp" />
+                  <div class="preview"><img id="desktop-preview" alt="Xem trước ảnh bìa desktop" /></div>
+                </div>
+                <div class="field">
+                  <label for="f-bg-mobile">Ảnh bìa mobile</label>
+                  <div class="upload-row">
+                    <input id="bg-mobile-file" type="file" accept="image/*" />
+                  </div>
+                  <input id="f-bg-mobile" type="text" data-bind="background.mobile" placeholder="/assets/images/huong/banner-mobile.webp" />
+                  <div class="preview"><img id="mobile-preview" alt="Xem trước ảnh bìa mobile" /></div>
+                </div>
+                <div class="field">
+                  <label for="f-bg-mode">Chế độ nền mặc định</label>
+                  <select id="f-bg-mode" data-bind="background.mode">
+                    <option value="banner">Banner (thanh bìa đầu trang)</option>
+                    <option value="fullscreen">Fullscreen (nền toàn màn hình)</option>
+                    <option value="overlay">Overlay (nền mờ sau thẻ)</option>
+                    <option value="none">None (nền màu đơn giản)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-bg-position">Vị trí ảnh (object-position)</label>
+                  <input id="f-bg-position" type="text" data-bind="background.position" placeholder="0% 20%" />
+                </div>
+                <div class="field">
+                  <label for="f-bg-fullscreen-position">Vị trí ảnh fullscreen</label>
+                  <input id="f-bg-fullscreen-position" type="text" data-bind="background.fullscreenPosition" placeholder="center" />
+                </div>
+                <div class="field">
+                  <label for="f-bg-dim">Độ tối phủ lên ảnh (0 - 0.8)</label>
+                  <input id="f-bg-dim" type="number" min="0" max="0.8" step="0.05" data-bind="background.dimOpacity" data-type="number" />
+                </div>
+                <div class="field">
+                  <label for="f-banner-title">Tiêu đề trên bìa</label>
+                  <input id="f-banner-title" type="text" data-bind="banner.title" />
+                </div>
+                <div class="field full">
+                  <label for="f-banner-subtitles">Các dòng phụ đề trên bìa (mỗi dòng một câu, chạy luân phiên)</label>
+                  <textarea id="f-banner-subtitles" data-bind="banner.subtitles" data-type="lines"></textarea>
+                </div>
+                <div class="field full">
+                  <label class="inline-check">
+                    <input id="f-banner-carousel" type="checkbox" data-bind="banner.carousel" data-type="bool" />
+                    <span>Bật luân chuyển ảnh nếu có nhiều ảnh nền</span>
+                  </label>
+                </div>
+              </div>
+              <div class="save-bar">
+                <button class="btn btn-primary js-save-all" type="button" id="save-all" data-trigger-save>Lưu lên GitHub &amp; triển khai</button>
+                <button class="btn" type="button" id="reset-form">Khôi phục về dữ liệu đang mở</button>
+              </div>
+            </div>
           </div>
         </section>
+
+        <!-- ── Analytics ─────────────────────────────────────────────── -->
+        <section id="section-analytics" class="admin-section" hidden>
+          <div class="page-title">
+            <div>
+              <h1>Đo lường &amp; Analytics</h1>
+              <p class="title-note">Bật/tắt mã đo lường bằng cách điền ID rồi lưu lên GitHub.</p>
+            </div>
+            <button class="btn btn-primary js-save-all" type="button" data-trigger-save>Lưu &amp; triển khai</button>
+          </div>
+
+          <div class="notice">
+            <strong>Cách hoạt động:</strong> các ID dưới đây được lưu trong <code>src/data/siteContent.json</code> và nhúng vào mọi trang khi
+            build. Để trống một ô nghĩa là tắt kênh đó. Sau khi bấm lưu, chờ Cloudflare deploy 1–3 phút rồi mở báo cáo để kiểm tra lượt truy cập.
+          </div>
+
+          <div class="analytics-grid">
+            <div class="panel analytics-card">
+              <div class="panel-head">
+                <h2>Google Analytics 4</h2>
+                <span class="pill off" data-analytics-badge="ga">Chưa bật</span>
+              </div>
+              <div class="panel-body">
+                <p class="hint">Đo lượt truy cập, nguồn traffic, hành vi đọc bài và chuyển đổi.</p>
+                <div class="field">
+                  <label for="f-ga-id">Measurement ID</label>
+                  <input id="f-ga-id" type="text" data-bind="analytics.googleAnalyticsId" placeholder="G-XXXXXXXXXX" spellcheck="false" />
+                </div>
+                <div class="card-links">
+                  <a class="btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Mở Analytics ↗</a>
+                  <a class="btn btn-link" href="https://support.google.com/analytics/answer/9304153" target="_blank" rel="noopener">Cách lấy ID</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel analytics-card">
+              <div class="panel-head">
+                <h2>Microsoft Clarity</h2>
+                <span class="pill off" data-analytics-badge="clarity">Chưa bật</span>
+              </div>
+              <div class="panel-body">
+                <p class="hint">Bản đồ nhiệt, ghi lại thao tác cuộn/click để biết người đọc dừng ở đâu.</p>
+                <div class="field">
+                  <label for="f-clarity-id">Project ID</label>
+                  <input id="f-clarity-id" type="text" data-bind="analytics.microsoftClarityId" placeholder="abcdefghij" spellcheck="false" />
+                </div>
+                <div class="card-links">
+                  <a class="btn" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Mở Clarity ↗</a>
+                  <a class="btn btn-link" href="https://learn.microsoft.com/clarity/setup-and-installation/clarity-id" target="_blank" rel="noopener">Cách lấy ID</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel analytics-card">
+              <div class="panel-head">
+                <h2>Cloudflare Web Analytics</h2>
+                <span class="pill off" data-analytics-badge="cf">Chưa bật</span>
+              </div>
+              <div class="panel-body">
+                <p class="hint">Đếm lượt xem và Core Web Vitals nhẹ, không dùng cookie — phù hợp để đo cơ bản.</p>
+                <div class="field">
+                  <label for="f-cf-token">Beacon token</label>
+                  <input id="f-cf-token" type="text" data-bind="analytics.cloudflareWebAnalyticsToken" placeholder="token trong đoạn beacon..." spellcheck="false" />
+                </div>
+                <div class="card-links">
+                  <a class="btn" href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Mở Cloudflare ↗</a>
+                  <a class="btn btn-link" href="https://developers.cloudflare.com/web-analytics/get-started/" target="_blank" rel="noopener">Cách lấy token</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel analytics-card">
+              <div class="panel-head">
+                <h2>Umami</h2>
+                <span class="pill off" data-analytics-badge="umami">Chưa bật</span>
+              </div>
+              <div class="panel-body">
+                <p class="hint">Analytics mã nguồn mở, gọn nhẹ; dùng cloud.umami.is hoặc server tự dựng.</p>
+                <div class="field">
+                  <label for="f-umami-website-id">Website ID</label>
+                  <input id="f-umami-website-id" type="text" data-bind="analytics.umamiWebsiteId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="f-umami-script-url">Script URL</label>
+                  <input id="f-umami-script-url" type="url" data-bind="analytics.umamiScriptUrl" placeholder="https://cloud.umami.is/script.js" spellcheck="false" />
+                </div>
+                <div class="card-links">
+                  <a class="btn" href="https://cloud.umami.is/" target="_blank" rel="noopener">Mở Umami ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Tổng quan đo lường</h2></div>
+            <div class="table-scroll">
+              <table class="list-table">
+                <thead>
+                  <tr>
+                    <th>Kênh</th>
+                    <th style="width: 130px">Trạng thái</th>
+                    <th>Vị trí nhúng</th>
+                    <th style="width: 140px">Báo cáo</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-overview-body">
+                  <tr><td colspan="4" class="empty-row">Đang tải…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Lưu cấu hình đo lường</h2></div>
+            <div class="panel-body">
+              <p class="hint">
+                Cấu hình được lưu cùng nội dung trang trong một commit. Nếu chưa có GitHub token, hãy vào
+                <button class="btn btn-link" type="button" data-goto="settings">Cài đặt &amp; kết nối</button> để nhập token.
+              </p>
+              <div class="save-bar" style="margin-top: 0">
+                <button class="btn btn-primary js-save-all" type="button" data-trigger-save>Lưu nội dung &amp; đo lường lên GitHub</button>
+                <span class="hint" style="margin: 0">Cloudflare tự build &amp; deploy sau 1–3 phút.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Settings ──────────────────────────────────────────────── -->
+        <section id="section-settings" class="admin-section" hidden>
+          <div class="page-title">
+            <div>
+              <h1>Cài đặt &amp; kết nối GitHub</h1>
+              <p class="title-note">Token chỉ lưu trong trình duyệt của bạn, không nằm trong mã nguồn.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-columns">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Kết nối GitHub</h2>
+                <span class="pill off" id="token-badge">Chưa lưu token</span>
+              </div>
+              <div class="panel-body">
+                <p class="hint">
+                  Cần GitHub Personal Access Token (fine-grained) chỉ cấp quyền <strong>Contents: Read and write</strong> cho repo
+                  <code>mrkid2015/huong-digi</code>. Token chỉ lưu trong trình duyệt của bạn (localStorage), không nằm trong mã nguồn.
+                </p>
+                <div class="field">
+                  <label for="gh-token">GitHub token</label>
+                  <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_..." />
+                </div>
+                <div class="save-bar">
+                  <button class="btn btn-primary" type="button" id="save-token">Lưu token vào trình duyệt</button>
+                  <button class="btn btn-danger" type="button" id="clear-token">Xoá token</button>
+                  <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo token ↗</a>
+                </div>
+                <details>
+                  <summary>Hướng dẫn tạo token nhanh</summary>
+                  <ol>
+                    <li>Vào <em>Fine-grained tokens</em> → <em>Generate new token</em>.</li>
+                    <li>Repository access: <strong>Only select repositories</strong> → chọn <code>mrkid2015/huong-digi</code>.</li>
+                    <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong> (Metadata sẽ tự có Read-only).</li>
+                    <li>Tạo token, copy dán vào ô trên rồi bấm “Lưu token vào trình duyệt”.</li>
+                  </ol>
+                </details>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel">
+                <div class="panel-head"><h2>Đồng bộ &amp; triển khai</h2></div>
+                <div class="panel-body">
+                  <p class="hint">Mỗi lần lưu, trang tạo 1 commit lên <code>master</code> qua GitHub API. Cloudflare tự build &amp; deploy sau 1–3 phút.</p>
+                  <div class="save-bar" style="margin-top: 0">
+                    <button class="btn" type="button" id="load-remote">Tải lại nội dung từ GitHub</button>
+                    <a class="btn" href="https://github.com/mrkid2015/huong-digi/commits/master" target="_blank" rel="noopener">Lịch sử commit ↗</a>
+                  </div>
+                  <p class="hint" style="margin: 0">
+                    Muốn đặt lại form mà không xoá gì trên GitHub? Bấm “Khôi phục về dữ liệu đang mở” ở cuối mục
+                    <button class="btn btn-link" type="button" data-goto="content" style="min-height: 0; padding: 0 2px">Nội dung trang</button>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><h2>Chạy trên site live?</h2></div>
+                <div class="panel-body">
+                  <p class="hint" style="margin: 0">
+                    <strong>Có.</strong> <code>/admin/</code> là trang tĩnh được build cùng site và gọi trực tiếp GitHub API từ trình duyệt bằng token bạn lưu.
+                    Không cần backend hay chạy local; nội dung sửa xong sẽ commit lên GitHub và Cloudflare tự deploy. Trang được
+                    <code>noindex, nofollow</code> và loại khỏi sitemap.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="status" class="status" role="status" aria-live="polite">Sẵn sàng.</div>
       </div>
-
-      <div id="status" class="status">Sẵn sàng.</div>
-    </div>
+    </main>
 
     <script>
       import seedContent from "@/data/siteContent.json";
@@ -435,7 +1610,22 @@
           fullscreenPosition: string;
           dimOpacity: number;
         };
+        analytics?: {
+          googleAnalyticsId?: string;
+          microsoftClarityId?: string;
+          cloudflareWebAnalyticsToken?: string;
+          umamiWebsiteId?: string;
+          umamiScriptUrl?: string;
+        };
         banner: { title: string; subtitles: string[]; carousel: boolean };
+      };
+
+      type AnalyticsState = {
+        googleAnalyticsId: string;
+        microsoftClarityId: string;
+        cloudflareWebAnalyticsToken: string;
+        umamiWebsiteId: string;
+        umamiScriptUrl: string;
       };
 
       const OWNER = "mrkid2015";
@@ -446,7 +1636,15 @@
       const UPLOAD_DIR = "public/assets/images/huong/uploads";
 
       const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+      const defaultAnalytics: AnalyticsState = {
+        googleAnalyticsId: "",
+        microsoftClarityId: "",
+        cloudflareWebAnalyticsToken: "",
+        umamiWebsiteId: "",
+        umamiScriptUrl: "https://cloud.umami.is/script.js",
+      };
       const seed = seedContent as unknown as SiteData;
+      seed.analytics = { ...defaultAnalytics, ...(seed.analytics || {}) };
       let state: SiteData = clone(seed);
       let pendingDesktop: File | null = null;
       let pendingMobile: File | null = null;
@@ -502,6 +1700,8 @@
         $<HTMLTextAreaElement>("cards-json").value = JSON.stringify(state.cards, null, 2);
         $<HTMLElement>("cards-state").textContent = "";
         updatePreviews();
+        updateAnalyticsUI();
+        updateDashboards();
       };
 
       const readFields = () => {
@@ -532,11 +1732,126 @@
         logoPreview.src = logoObjectUrl || state.branding.logo;
       };
 
+      const ANALYTICS_CHANNELS = [
+        {
+          key: "ga",
+          field: "googleAnalyticsId",
+          name: "Google Analytics 4",
+          where: "Mọi trang · gtag.js",
+          href: "https://analytics.google.com/",
+        },
+        {
+          key: "clarity",
+          field: "microsoftClarityId",
+          name: "Microsoft Clarity",
+          where: "Mọi trang · clarity.ms",
+          href: "https://clarity.microsoft.com/",
+        },
+        {
+          key: "cf",
+          field: "cloudflareWebAnalyticsToken",
+          name: "Cloudflare Web Analytics",
+          where: "Mọi trang · beacon.min.js",
+          href: "https://dash.cloudflare.com/?to=/:account/web-analytics",
+        },
+        {
+          key: "umami",
+          field: "umamiWebsiteId",
+          name: "Umami",
+          where: "Mọi trang · script.js",
+          href: "https://cloud.umami.is/",
+        },
+      ] as const;
+
+      const getAnalyticsState = (): AnalyticsState => ({
+        ...defaultAnalytics,
+        ...(state.analytics || {}),
+      });
+
+      const makePill = (enabled: boolean): HTMLSpanElement => {
+        const pill = document.createElement("span");
+        pill.className = `pill ${enabled ? "on" : "off"}`;
+        pill.textContent = enabled ? "Đang bật" : "Chưa bật";
+        return pill;
+      };
+
+      const updateAnalyticsUI = () => {
+        const analytics = getAnalyticsState();
+        const activeKeys: string[] = [];
+        ANALYTICS_CHANNELS.forEach((channel) => {
+          const enabled = Boolean(analytics[channel.field as keyof AnalyticsState]?.trim());
+          if (enabled) activeKeys.push(channel.key);
+          document.querySelectorAll<HTMLElement>(`[data-analytics-badge="${channel.key}"]`).forEach((badge) => {
+            badge.textContent = enabled ? "Đang bật" : "Chưa bật";
+            badge.className = `pill ${enabled ? "on" : "off"}`;
+          });
+        });
+        const dashCount = document.getElementById("dash-analytics");
+        if (dashCount) dashCount.textContent = `${activeKeys.length}/${ANALYTICS_CHANNELS.length}`;
+
+        const dashList = document.getElementById("dash-analytics-list");
+        if (dashList) {
+          dashList.replaceChildren();
+          ANALYTICS_CHANNELS.forEach((channel) => {
+            const enabled = activeKeys.includes(channel.key);
+            const row = document.createElement("div");
+            row.className = "measurement-row";
+            const info = document.createElement("div");
+            const strong = document.createElement("strong");
+            strong.textContent = channel.name;
+            const small = document.createElement("small");
+            small.textContent = channel.where;
+            info.append(strong, small);
+            row.append(info, makePill(enabled));
+            dashList.appendChild(row);
+          });
+        }
+
+        const overview = document.getElementById("analytics-overview-body");
+        if (overview) {
+          overview.replaceChildren();
+          ANALYTICS_CHANNELS.forEach((channel) => {
+            const enabled = activeKeys.includes(channel.key);
+            const tr = document.createElement("tr");
+            const tdName = document.createElement("td");
+            tdName.textContent = channel.name;
+            const tdStatus = document.createElement("td");
+            tdStatus.appendChild(makePill(enabled));
+            const tdWhere = document.createElement("td");
+            tdWhere.textContent = channel.where;
+            const tdLink = document.createElement("td");
+            const link = document.createElement("a");
+            link.href = channel.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Mở báo cáo ↗";
+            tdLink.appendChild(link);
+            tr.append(tdName, tdStatus, tdWhere, tdLink);
+            overview.appendChild(tr);
+          });
+        }
+      };
+
+      const updateDashboards = () => {
+        const cardsEl = document.getElementById("dash-cards");
+        if (cardsEl) cardsEl.textContent = String(state.cards.length);
+        const tokenEl = document.getElementById("gh-token") as HTMLInputElement | null;
+        const hasToken = Boolean(tokenEl?.value.trim());
+        const dashToken = document.getElementById("dash-token");
+        if (dashToken) dashToken.textContent = hasToken ? "Đã kết nối" : "Chưa kết nối";
+        const tokenBadge = document.getElementById("token-badge");
+        if (tokenBadge) {
+          tokenBadge.textContent = hasToken ? "Đã có token trong trình duyệt" : "Chưa lưu token";
+          tokenBadge.className = `pill ${hasToken ? "on" : "off"}`;
+        }
+      };
+
       // Cập nhật state ngay khi gõ để tránh mất dữ liệu nếu bấm Lưu.
       bindables().forEach((el) => {
         const handler = () => {
           readFields();
           if (el.dataset.bind?.startsWith("background.")) updatePreviews();
+          if (el.dataset.bind?.startsWith("analytics.")) updateAnalyticsUI();
         };
         el.addEventListener("input", handler);
         el.addEventListener("change", handler);
@@ -621,6 +1936,7 @@
       } catch {
         // localStorage có thể bị chặn
       }
+      tokenInput.addEventListener("input", updateDashboards);
       $("save-token").addEventListener("click", () => {
         try {
           localStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
@@ -628,6 +1944,7 @@
         } catch {
           setStatus("Trình duyệt không cho lưu localStorage. Token vẫn dùng được trong phiên này.", "warn");
         }
+        updateDashboards();
       });
       $("clear-token").addEventListener("click", () => {
         try {
@@ -636,6 +1953,7 @@
           // ignore
         }
         tokenInput.value = "";
+        updateDashboards();
         setStatus("Đã xoá token khỏi trình duyệt.", "ok");
       });
 
@@ -649,6 +1967,7 @@
           state = {
             ...remote,
             branding: remote.branding ?? clone(seed.branding),
+            analytics: { ...defaultAnalytics, ...(remote.analytics || seed.analytics || {}) },
           };
           pendingDesktop = null;
           pendingMobile = null;
@@ -788,7 +2107,9 @@
 
         const token = tokenInput.value.trim();
         if (!token) {
-          setStatus("Bạn chưa nhập GitHub token. Nhập token ở mục 1 rồi thử lại.", "error");
+          setStatus("Bạn chưa nhập GitHub token. Nhập token ở mục Cài đặt & kết nối rồi thử lại.", "error");
+          goToSection("settings");
+          tokenInput.focus();
           return;
         }
         if (!Array.isArray(state.filters) || state.filters.length === 0) {
@@ -797,8 +2118,10 @@
         }
 
         saving = true;
-        const saveBtn = $<HTMLButtonElement>("save-all");
-        saveBtn.disabled = true;
+        const saveBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".js-save-all"));
+        saveBtns.forEach((btn) => {
+          btn.disabled = true;
+        });
         try {
           const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
           const uploads: { path: string; file: File; maxWidth: number }[] = [];
@@ -856,7 +2179,9 @@
           setStatus(`Lưu thất bại: ${error instanceof Error ? error.message : String(error)}`, "error");
         } finally {
           saving = false;
-          saveBtn.disabled = false;
+          saveBtns.forEach((btn) => {
+            btn.disabled = false;
+          });
         }
       });
 
@@ -942,6 +2267,13 @@
         postDraft.checked = false;
         postPinned.checked = false;
         updatePostImagePreview();
+        const editorTitle = document.getElementById("post-editor-title");
+        if (editorTitle) editorTitle.textContent = "Thêm bài viết mới";
+        const modeBadge = document.getElementById("post-mode-badge");
+        if (modeBadge) {
+          modeBadge.textContent = "Bài mới";
+          modeBadge.className = "pill off";
+        }
       };
 
       const parsePostFile = (raw: string) => {
@@ -1016,10 +2348,89 @@
         return new TextDecoder().decode(bytes);
       };
 
+      const renderPostTable = () => {
+        const body = document.getElementById("post-list-body");
+        const dashBody = document.getElementById("dash-post-list");
+        const head = document.querySelector<HTMLTableSectionElement>(".posts-table thead");
+        if (head) head.hidden = availablePosts.length === 0;
+        if (body) body.replaceChildren();
+        if (dashBody) dashBody.replaceChildren();
+        if (!availablePosts.length) {
+          if (body) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 4;
+            td.className = "empty-row";
+            td.textContent = postSelect.dataset.loaded === "1" ? "Chưa có bài viết nào trong src/content/posts." : "Chưa tải danh sách bài viết.";
+            tr.appendChild(td);
+            body.appendChild(tr);
+          }
+          if (dashBody) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 2;
+            td.className = "empty-row";
+            td.textContent = "Chưa có bài viết.";
+            tr.appendChild(td);
+            dashBody.appendChild(tr);
+          }
+          return;
+        }
+        availablePosts.forEach((name) => {
+          if (body) {
+            const tr = document.createElement("tr");
+            const tdTitle = document.createElement("td");
+            const title = document.createElement("span");
+            title.className = "row-title";
+            title.textContent = name.replace(/\.(md|mdx)$/i, "");
+            const sub = document.createElement("span");
+            sub.className = "row-sub";
+            sub.textContent = `${POSTS_DIR}/${name}`;
+            tdTitle.append(title, sub);
+            const tdStatus = document.createElement("td");
+            const pill = document.createElement("span");
+            pill.className = "pill";
+            pill.textContent = "Trên GitHub";
+            tdStatus.appendChild(pill);
+            const tdDate = document.createElement("td");
+            tdDate.textContent = "—";
+            const tdActions = document.createElement("td");
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "btn btn-link";
+            edit.dataset.editPost = name;
+            edit.textContent = "Sửa";
+            tdActions.appendChild(edit);
+            tr.append(tdTitle, tdStatus, tdDate, tdActions);
+            body.appendChild(tr);
+          }
+          if (dashBody) {
+            const tr = document.createElement("tr");
+            const tdTitle = document.createElement("td");
+            const title = document.createElement("span");
+            title.className = "row-title";
+            title.textContent = name.replace(/\.(md|mdx)$/i, "");
+            tdTitle.appendChild(title);
+            const tdActions = document.createElement("td");
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "btn btn-link";
+            edit.dataset.editPost = name;
+            edit.textContent = "Sửa";
+            tdActions.appendChild(edit);
+            tr.append(tdTitle, tdActions);
+            dashBody.appendChild(tr);
+          }
+        });
+      };
+
       const refreshPostList = async (): Promise<void> => {
         const token = tokenInput.value.trim();
+        const dashPosts = document.getElementById("dash-posts");
         if (!token) {
-          setPostState("Cần GitHub token ở mục 1 để tải/sửa bài viết.", "warn");
+          setPostState("Cần GitHub token ở mục Cài đặt để tải/sửa bài viết.", "warn");
+          if (dashPosts) dashPosts.textContent = "–";
+          renderPostTable();
           return;
         }
         setPostState("Đang tải danh sách bài viết từ GitHub...");
@@ -1048,8 +2459,12 @@
             postSelect.appendChild(option);
           });
           if (current && availablePosts.includes(current)) postSelect.value = current;
+          postSelect.dataset.loaded = "1";
+          renderPostTable();
+          if (dashPosts) dashPosts.textContent = String(availablePosts.length);
           setPostState(`Đã tải ${availablePosts.length} bài viết.`, "ok");
         } catch (error) {
+          if (dashPosts) dashPosts.textContent = "!";
           setPostState(
             `Không tải được danh sách bài: ${error instanceof Error ? error.message : String(error)}`,
             "error",
@@ -1060,7 +2475,8 @@
       const openPost = async (name: string): Promise<void> => {
         const token = tokenInput.value.trim();
         if (!token) {
-          setPostState("Cần GitHub token ở mục 1 để đọc bài viết.", "error");
+          setPostState("Cần GitHub token ở mục Cài đặt để đọc bài viết.", "error");
+          goToSection("settings");
           return;
         }
         setPostState(`Đang đọc ${name}...`);
@@ -1081,6 +2497,13 @@
           postSlug.value = name.replace(/\.(md|mdx)$/i, "");
           postSlug.readOnly = true;
           fillPostForm(raw);
+          const editorTitle = document.getElementById("post-editor-title");
+          if (editorTitle) editorTitle.textContent = "Sửa bài viết";
+          const modeBadge = document.getElementById("post-mode-badge");
+          if (modeBadge) {
+            modeBadge.textContent = name;
+            modeBadge.className = "pill on";
+          }
           setPostState(`Đang sửa: ${name}`, "ok");
           $("post-panel").scrollIntoView({ behavior: "smooth", block: "start" });
         } catch (error) {
@@ -1136,7 +2559,9 @@
         if (savingPost) return;
         const token = tokenInput.value.trim();
         if (!token) {
-          setPostState("Bạn chưa nhập GitHub token. Nhập token ở mục 1 rồi thử lại.", "error");
+          setPostState("Bạn chưa nhập GitHub token. Nhập token ở mục Cài đặt & kết nối rồi thử lại.", "error");
+          goToSection("settings");
+          tokenInput.focus();
           return;
         }
         const title = postTitle.value.trim();
@@ -1221,6 +2646,13 @@
           updatePostImagePreview();
           await refreshPostList();
           postSelect.value = targetPath.split("/").pop() || fileName;
+          const editorTitle = document.getElementById("post-editor-title");
+          if (editorTitle) editorTitle.textContent = "Sửa bài viết";
+          const modeBadge = document.getElementById("post-mode-badge");
+          if (modeBadge) {
+            modeBadge.textContent = targetPath.split("/").pop() || fileName;
+            modeBadge.className = "pill on";
+          }
           setPostState(
             `Đã lưu bài "${title}" (commit ${commitSha.slice(0, 7)}). Cloudflare sẽ tự build & deploy.`,
             "ok",
@@ -1236,6 +2668,71 @@
           saveBtn.disabled = false;
         }
       });
+
+      // ── Điều hướng các mục trong trang quản trị (dạng WordPress) ───────────
+      const SECTION_IDS = ["dashboard", "posts", "content", "analytics", "settings"];
+      const goToSection = (id: string, updateHash = true) => {
+        const target = SECTION_IDS.includes(id) ? id : "dashboard";
+        document.querySelectorAll<HTMLElement>(".admin-section").forEach((section) => {
+          section.hidden = section.id !== `section-${target}`;
+        });
+        document.querySelectorAll<HTMLElement>("#adminmenu a[data-goto]").forEach((link) => {
+          const active = link.dataset.goto === target;
+          link.classList.toggle("current", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        if (updateHash) history.replaceState(null, "", `#${target}`);
+        window.scrollTo(0, 0);
+      };
+
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const gotoEl = target.closest<HTMLElement>("[data-goto]");
+        if (gotoEl) {
+          if (gotoEl.tagName === "A") event.preventDefault();
+          goToSection(gotoEl.dataset.goto || "dashboard");
+          if (gotoEl.hasAttribute("data-new-post")) {
+            resetPostForm();
+            setPostState("Đang tạo bài mới.", "");
+            window.setTimeout(() => postTitle.focus(), 40);
+          }
+          return;
+        }
+
+        const editButton = target.closest<HTMLElement>("[data-edit-post]");
+        if (editButton) {
+          const name = editButton.dataset.editPost || "";
+          if (name) {
+            goToSection("posts");
+            postSelect.value = name;
+            void openPost(name);
+          }
+        }
+      });
+
+      document.querySelectorAll<HTMLButtonElement>("[data-trigger-save]").forEach((btn) => {
+        if (btn.id === "save-all") return;
+        btn.addEventListener("click", () => {
+          $<HTMLButtonElement>("save-all").click();
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>("[data-trigger-load]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $<HTMLButtonElement>("load-remote").click();
+        });
+      });
+
+      window.addEventListener("hashchange", () => {
+        const hash = location.hash.replace(/^#/, "");
+        if (SECTION_IDS.includes(hash)) goToSection(hash, false);
+      });
+
+      const initialSection = location.hash.replace(/^#/, "");
+      goToSection(SECTION_IDS.includes(initialSection) ? initialSection : "dashboard", false);
 
       resetPostForm();
       if (tokenInput.value.trim()) void refreshPostList();

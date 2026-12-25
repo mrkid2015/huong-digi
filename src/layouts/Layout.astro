@@ -1,4 +1,5 @@
 ---
+import CloudflareWebAnalytics from "@components/analytics/CloudflareWebAnalytics.astro";
 import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
@@ -163,6 +164,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <style is:inline>
 			@layer properties, theme, base, components, utilities;
 		</style>
+    {analyticsConfig?.cloudflareWebAnalyticsToken && (
+            <CloudflareWebAnalytics token={analyticsConfig.cloudflareWebAnalyticsToken} />
+    )}
     {analyticsConfig?.googleAnalyticsId && (
             <GoogleAnalytics analyticsId={analyticsConfig.googleAnalyticsId} />
     )}

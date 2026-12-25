@@ -1,0 +1,132 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config";
+import { tools } from "@/data/tools";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+const title = "Công cụ";
+const description =
+	"Công cụ online miễn phí của Hướng Nguyễn: gộp ảnh thành PDF, tách PDF, xoay, cắt và xử lý file ngay trên trình duyệt.";
+const pageUrl = new URL("/tools/", siteConfig.site_url).toString();
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "CollectionPage",
+	name: "Công cụ online của Hướng Nguyễn",
+	url: pageUrl,
+	description,
+	inLanguage: "vi",
+	mainEntity: {
+		"@type": "ItemList",
+		itemListElement: tools.map((tool, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			name: tool.name,
+			url: new URL(`/tools/${tool.slug}/`, siteConfig.site_url).toString(),
+		})),
+	},
+};
+---
+
+<MainGridLayout title={title} heading="Công cụ online" description={description}>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+	<section class="card-base p-6 md:p-8 mb-4 onload-animation">
+		<p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">CÔNG CỤ</p>
+		<h2 class="text-3xl md:text-4xl font-extrabold mt-2 tracking-tight">Công cụ online</h2>
+		<p class="mt-2 text-sm md:text-base opacity-75">Chạy ngay trên trình duyệt · Miễn phí · Không tải file lên máy chủ.</p>
+		<div class="relative mt-5 max-w-md">
+			<Icon
+				name="material-symbols:search"
+				class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 text-lg pointer-events-none"
+			/>
+			<input
+				id="tool-search"
+				type="search"
+				placeholder="Tìm công cụ..."
+				aria-label="Tìm công cụ"
+				autocomplete="off"
+				class="w-full pl-11 pr-4 py-3 rounded-xl border border-(--line-divider) bg-transparent text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 focus:border-(--primary) focus:ring-1 focus:ring-(--primary) outline-none transition-all duration-200 text-sm"
+			/>
+		</div>
+	</section>
+
+	<section id="tool-list" class="grid gap-3 sm:grid-cols-2" aria-label="Danh sách công cụ">
+		{
+			tools.map((tool, index) => {
+				const search = [
+					tool.name,
+					tool.summary,
+					tool.slug,
+					...tool.keywords,
+				]
+					.join(" ")
+					.toLowerCase();
+				return (
+					<a
+						href={`/tools/${tool.slug}/`}
+						data-tool-item
+						data-search={search}
+						class="tool-item card-base group flex items-center gap-4 p-4 no-underline text-inherit transition-colors hover:border-(--primary)/35 onload-animation"
+						style={`animation-delay: calc(var(--content-delay) + ${index * 50}ms)`}
+					>
+						<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-(--primary)/12 text-(--primary) transition-colors group-hover:bg-(--primary) group-hover:text-white">
+							<Icon name={tool.icon} class="text-2xl" />
+						</span>
+						<span class="min-w-0 flex-1">
+							<span class="block text-base font-extrabold leading-snug group-hover:text-(--primary) transition-colors">
+								{tool.name}
+							</span>
+							<span class="mt-0.5 block text-sm opacity-70 line-clamp-2">{tool.summary}</span>
+						</span>
+						<Icon
+							name="material-symbols:chevron-right-rounded"
+							class="text-xl opacity-35 transition group-hover:translate-x-0.5 group-hover:opacity-80"
+						/>
+					</a>
+				);
+			})
+		}
+	</section>
+	<p id="tool-empty" class="hidden card-base p-6 text-center text-sm opacity-70">Không tìm thấy công cụ phù hợp.</p>
+</MainGridLayout>
+
+<script>
+	const win = window as typeof window & { __huongToolsSearch?: boolean };
+
+	if (!win.__huongToolsSearch) {
+		win.__huongToolsSearch = true;
+
+		const normalize = (value: string) =>
+			value
+				.toLowerCase()
+				.normalize("NFD")
+				.replace(/[\u0300-\u036f]/g, "")
+				.replace(/đ/g, "d");
+
+		const applyToolSearch = (input: HTMLInputElement) => {
+			const query = normalize(input.value.trim());
+			let shown = 0;
+			document.querySelectorAll<HTMLElement>("#tool-list [data-tool-item]").forEach((item) => {
+				const match = !query || normalize(item.dataset.search || "").includes(query);
+				item.hidden = !match;
+				if (match) shown += 1;
+			});
+			const empty = document.getElementById("tool-empty");
+			if (empty) empty.classList.toggle("hidden", shown > 0);
+		};
+
+		document.addEventListener("input", (event) => {
+			const target = event.target;
+			if (target instanceof HTMLInputElement && target.id === "tool-search") {
+				applyToolSearch(target);
+			}
+		});
+	}
+</script>
+
+<style>
+	.tool-item[hidden] {
+		display: none;
+	}
+</style>

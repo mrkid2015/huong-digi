@@ -17,14 +17,14 @@ const bioLines = (profileConfig.bio ?? "")
 	.split(" · ")
 	.map((line) => line.trim())
 	.filter(Boolean);
-// Các kênh liên hệ hiển thị dạng dòng chữ; Zalo chỉ hiện nút biểu tượng.
+// Các kênh liên hệ dạng dòng: Zalo là thẻ kết nối riêng ở trên cùng (không hiện số).
+const zaloEntry = readyContactEntries.find((entry) => entry.key === "zalo");
 const contactListEntries = readyContactEntries.filter(
 	(entry) => entry.key !== "zalo",
 );
-// Hàng nút hành động ngắn gọn (Zalo, Tải CV, RSS); Zalo chỉ có biểu tượng, không hiện số.
+// Hàng nút hành động ngắn gọn (Tải CV, RSS).
 const actionLinks = profileConfig.links.filter(
-	(item) =>
-		item.name === "Tải CV" || item.name === "RSS" || item.name === "Zalo",
+	(item) => item.name === "Tải CV" || item.name === "RSS",
 );
 ---
 
@@ -62,6 +62,26 @@ const actionLinks = profileConfig.links.filter(
     <div class="text-neutral-500 dark:text-neutral-400 text-sm leading-6 mb-3 text-left transition">
       {bioLines.map((line) => <div>{line}</div>)}
     </div>
+
+    {zaloEntry?.url && (
+      <a
+        rel="me noopener noreferrer"
+        aria-label="Kết nối với tôi qua Zalo"
+        title="Kết nối với tôi qua Zalo"
+        href={zaloEntry.url}
+        target="_blank"
+        class="group mb-2 flex items-center gap-3 rounded-xl border border-(--primary)/20 bg-(--primary)/8 px-2.5 py-2 text-left transition-colors hover:bg-(--primary)/15"
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--primary) text-white">
+          <Icon name={zaloEntry.icon} class="text-lg" />
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-bold leading-5">Zalo</span>
+          <span class="block text-xs leading-4 opacity-75">Kết nối với tôi</span>
+        </span>
+        <Icon name="material-symbols:chevron-right-rounded" class="text-lg opacity-45 transition-transform group-hover:translate-x-0.5 group-hover:opacity-80" />
+      </a>
+    )}
 
     {contactListEntries.length > 0 && (
       <div class="flex flex-col gap-1 mb-3 text-left" aria-label="Thông tin liên hệ">

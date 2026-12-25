@@ -1,0 +1,16 @@
+---
+interface Props {
+	token: string;
+}
+
+const { token } = Astro.props;
+---
+
+<!-- Cloudflare Web Analytics: không cookie, đo lượt xem cơ bản -->
+<script
+	is:inline
+	data-swup-ignore-script
+	defer
+	src="https://static.cloudflareinsights.com/beacon.min.js"
+	data-cf-beacon={JSON.stringify({ token })}
+></script>

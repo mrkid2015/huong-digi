@@ -1,16 +1,22 @@
+import siteContent from "@/data/siteContent.json";
 import type { AnalyticsConfig } from "../types/analyticsConfig";
 
+// Mã đo lường được sửa tại /admin/ (mục Đo lường) và lưu trong siteContent.json.
+const analytics = siteContent.analytics ?? {};
+
 export const analyticsConfig: AnalyticsConfig = {
-	// Google Analytics ID
-	googleAnalyticsId: "",
+	// Google Analytics ID (G-XXXXXXXXXX)
+	googleAnalyticsId: analytics.googleAnalyticsId || "",
 	// Microsoft Clarity ID
-	microsoftClarityId: "",
+	microsoftClarityId: analytics.microsoftClarityId || "",
+	// Cloudflare Web Analytics token (privacy-friendly, không cookie)
+	cloudflareWebAnalyticsToken: analytics.cloudflareWebAnalyticsToken || "",
 	// Umami 统计配置
 	umamiAnalytics: {
 		// Umami Website ID
-		websiteId: "",
+		websiteId: analytics.umamiWebsiteId || "",
 		// Umami JS地址，支持使用自建
-		scriptUrl: "https://cloud.umami.is/script.js",
+		scriptUrl: analytics.umamiScriptUrl || "https://cloud.umami.is/script.js",
 		// Umami 会话回放脚本地址，支持使用自建
 		replaysScriptUrl: "https://cloud.umami.is/recorder.js",
 		// 是否追踪出站链接
@@ -31,19 +37,13 @@ export const analyticsConfig: AnalyticsConfig = {
 			blockSelector: "",
 		},
 	},
-	// 51la 统计配置
+	// 51la 统计配置（giữ nguyên, không bật mặc định）
 	la51Analytics: {
-		// 51la 统计 ID
 		Id: "",
-		// 自定义 SDK JS 地址，防止 DNS 污染，留空使用默认地址
 		sdkUrl: "",
-		// 多个统计 ID 的数据分离标识，留空则使用 Id
 		ck: "",
-		// 是否开启事件分析功能
 		autoTrack: false,
-		//  Hash路由模式, 项目使用History API路由, 所以不必开启默认false
 		hashMode: false,
-		// 是否开启网站录屏功能
 		screenRecord: true,
 	},
 };

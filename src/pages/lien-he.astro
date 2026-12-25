@@ -1,43 +1,50 @@
 ---
 import { Icon } from "astro-icon/components";
+import QuickActions from "@/components/common/QuickActions.astro";
 import { contactEntries } from "@/config/contactConfig";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 ---
-<MainGridLayout title="Liên hệ" heading="Liên hệ với Hướng Nguyễn" description="Thông tin liên hệ của Hướng Nguyễn tại Cần Thơ.">
-  <section class="card-base p-6 md:p-8 onload-animation">
-    <p class="text-sm font-bold tracking-wide text-(--primary)">LIÊN HỆ</p>
+<MainGridLayout title="Liên hệ" heading="Liên hệ với Hướng Nguyễn" description="Thông tin liên hệ của Hướng Nguyễn tại Cần Thơ: email, điện thoại, Zalo, Facebook, YouTube.">
+  <section class="card-base p-6 md:p-8 mb-4 onload-animation">
+    <p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">LIÊN HỆ</p>
     <h2 class="text-3xl font-extrabold mt-2">Kết nối với Hướng Nguyễn</h2>
-    <p class="mt-3 leading-7 opacity-80">Mình đang làm việc tại Cần Thơ. Các kênh dưới đây được đọc từ một file cấu hình duy nhất; kênh nào chưa nhập sẽ hiện trạng thái “Đang cập nhật”.</p>
-    <div class="grid sm:grid-cols-2 gap-3 mt-6">
+    <p class="mt-3 leading-7 opacity-80">Chọn kênh phù hợp để trao đổi công việc, hợp tác nội dung hoặc công cụ.</p>
+    <QuickActions class="mt-5" active="contact" />
+  </section>
+
+  <section class="card-base p-5 md:p-7 onload-animation" style="animation-delay: 60ms" aria-label="Các kênh liên hệ">
+    <div class="grid sm:grid-cols-2 gap-3">
       {contactEntries.map((entry) => entry.isReady && entry.url ? (
         <a
           href={entry.url}
           target={entry.key === "email" || entry.key === "phone" ? undefined : "_blank"}
-          rel="noopener noreferrer"
-          class="btn-regular rounded-2xl px-5 py-4 font-bold flex items-center gap-3 min-w-0"
+          rel={entry.key === "email" || entry.key === "phone" ? undefined : "noopener noreferrer"}
+          aria-label={`${entry.label}: ${entry.displayValue}`}
+          class="group flex min-h-[84px] items-center gap-3 rounded-2xl border border-black/8 dark:border-white/10 bg-(--btn-regular-bg)/40 px-4 py-3.5 text-left no-underline transition-colors hover:border-(--primary)/40 hover:bg-(--btn-regular-bg)"
         >
-          <Icon name={entry.icon} class="text-xl shrink-0" />
-          <span class="min-w-0 text-left">
-            <span class="block text-xs uppercase tracking-wide opacity-70">{entry.label}</span>
-            {entry.displayValue ? (
-              <span class="block text-sm break-all">{entry.displayValue}</span>
-            ) : (
-              <span class="block text-sm">Nhắn tin Zalo</span>
-            )}
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--primary)/12 text-(--primary)">
+            <Icon name={entry.icon} class="text-lg" />
           </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[11px] font-bold uppercase tracking-wide opacity-55">{entry.label}</span>
+            <span class="mt-0.5 block text-sm font-bold leading-5 break-words">{entry.displayValue}</span>
+          </span>
+          <Icon name="material-symbols:arrow-outward-rounded" class="text-base opacity-35 transition group-hover:opacity-80 group-hover:text-(--primary)" />
         </a>
       ) : (
-        <div class="rounded-2xl px-5 py-4 font-bold flex items-center gap-3 border border-dashed border-black/15 dark:border-white/20 opacity-70" aria-disabled="true">
-          <Icon name={entry.icon} class="text-xl shrink-0" />
-          <span class="min-w-0 text-left">
-            <span class="block text-xs uppercase tracking-wide">{entry.label}</span>
-            <span class="block text-sm">{entry.placeholderLabel}</span>
+        <div
+          class="flex min-h-[84px] items-center gap-3 rounded-2xl border border-dashed border-black/12 dark:border-white/15 px-4 py-3.5 opacity-65"
+          aria-disabled="true"
+        >
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--btn-regular-bg) text-(--btn-content)/60">
+            <Icon name={entry.icon} class="text-lg" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[11px] font-bold uppercase tracking-wide opacity-60">{entry.label}</span>
+            <span class="mt-0.5 block text-sm font-semibold leading-5">{entry.placeholderLabel}</span>
           </span>
         </div>
       ))}
-      <a href="/cv-huong-nguyen.pdf" class="btn-regular rounded-2xl px-5 py-4 font-bold flex items-center gap-3">
-        <Icon name="fa7-solid:file-arrow-down" class="text-xl" /> Tải CV PDF
-      </a>
     </div>
   </section>
 </MainGridLayout>

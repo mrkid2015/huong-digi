@@ -54,13 +54,6 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 					<h2>{title}</h2>
 					{description && <p>{description}</p>}
 				</div>
-				<a
-					href="/projects/tool/"
-					class="btn-regular ml-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold whitespace-nowrap"
-				>
-					<Icon name="material-symbols:build-rounded" class="text-base" />
-					Tool: Gộp / Tách PDF &amp; Ảnh
-				</a>
 			</div>
 			<div class="page-count" aria-label={title}>
 				<Icon name="material-symbols:rocket-launch" />
@@ -84,7 +77,7 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 			<div class="flex flex-wrap items-center gap-2">
 				<button
 					data-status="all"
-					class="category-pill px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200"
+					class="category-pill cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200"
 					data-active
 				>
 					{i18n(I18nKey.all)}
@@ -92,7 +85,7 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 				{statusFilters.map((s) => (
 					<button
 						data-status={s.key}
-						class="category-pill px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 inline-flex items-center gap-1.5"
+						class="category-pill cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 inline-flex items-center gap-1.5"
 					>
 						{s.icon && <Icon name={s.icon} class="text-base" />}
 						{s.label}

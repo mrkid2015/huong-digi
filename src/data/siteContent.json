@@ -15,7 +15,7 @@
 		"email": "trihuong.bussiness2002@gmail.com",
 		"phone": "0812618267",
 		"zalo": "https://zalo.me/84812618267",
-		"facebook": "https://www.facebook.com/ECOSauRieng",
+		"facebook": "https://www.facebook.com/huongnguyenk2",
 		"tiktok": "[CẦN ANH CHỐT_TIKTOK]",
 		"youtube": "https://www.youtube.com/@topboltbaron"
 	},
@@ -237,6 +237,13 @@
 			"href": "/about/"
 		}
 	],
+	"analytics": {
+		"googleAnalyticsId": "",
+		"microsoftClarityId": "",
+		"cloudflareWebAnalyticsToken": "",
+		"umamiWebsiteId": "",
+		"umamiScriptUrl": "https://cloud.umami.is/script.js"
+	},
 	"background": {
 		"mode": "banner",
 		"desktop": "/assets/images/huong/banner-desktop.webp",

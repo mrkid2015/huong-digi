@@ -60,9 +60,10 @@ const cards = ([...siteContent.cards] as unknown as ProfileCard[]).sort(
         type="button"
         data-filter={filter}
         aria-pressed={index === 0 ? "true" : "false"}
-        class:list={["profile-filter btn-regular px-4 py-2 rounded-full text-sm font-bold", index === 0 && "active"]}
+        class:list={["profile-filter btn-regular px-4 py-2 rounded-full text-sm font-bold cursor-pointer select-none", index === 0 && "active"]}
       >{filter}</button>
     ))}
+    <span id="profile-filter-status" class="ml-auto self-center text-xs font-medium opacity-60" aria-live="polite">{cards.length} thẻ</span>
   </div>
 
   <section id="profile-cards" class="profile-timeline flex flex-col gap-3" aria-live="polite">
@@ -185,11 +186,16 @@ const cards = ([...siteContent.cards] as unknown as ProfileCard[]).sort(
         button.setAttribute("aria-pressed", String(isActive));
       });
       let visibleCount = 0;
-      document.querySelectorAll<HTMLElement>("#profile-cards .profile-card").forEach((card) => {
+      const allCards = document.querySelectorAll<HTMLElement>("#profile-cards .profile-card");
+      allCards.forEach((card) => {
         const visible = filter === "Tất cả" || card.dataset.group === filter;
         card.hidden = !visible;
         if (visible) visibleCount += 1;
       });
+      const countStatus = document.getElementById("profile-filter-status");
+      if (countStatus) {
+        countStatus.textContent = `${visibleCount}/${allCards.length} thẻ`;
+      }
       const empty = document.getElementById("profile-empty");
       if (empty) empty.classList.toggle("hidden", visibleCount > 0);
     };
