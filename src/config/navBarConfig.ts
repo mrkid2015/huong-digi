@@ -13,7 +13,25 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	const links: NavBarLink[] = [
 		{ name: "Trang chủ", url: "/", icon: "material-symbols:home" },
 		{ name: "Blog", url: "/blog/", icon: "material-symbols:article" },
-		{ name: "Dự án & kênh", url: "/projects/", icon: "material-symbols:rocket-launch", pageKey: "projects" },
+		{
+			name: "Dự án",
+			url: "#",
+			icon: "material-symbols:rocket-launch",
+			children: [
+				{
+					name: "Tổng hợp",
+					url: "/projects/",
+					icon: "material-symbols:dashboard-rounded",
+					pageKey: "projects",
+				},
+				{
+					name: "Tool",
+					url: "/projects/tool/",
+					icon: "material-symbols:build-rounded",
+					pageKey: "projects",
+				},
+			],
+		},
 		{
 			name: "Khám phá",
 			url: "#",
@@ -85,7 +103,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "dynamic",
 	},
 	Projects: {
-		name: "Dự án & kênh",
+		name: "Dự án",
 		url: "/projects/",
 		icon: "material-symbols:rocket-launch",
 		pageKey: "projects",

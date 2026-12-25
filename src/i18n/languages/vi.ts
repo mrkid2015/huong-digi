@@ -94,8 +94,8 @@ export const vi: Translation = {
 	[Key.booknavEmpty]: "Chưa có dấu trang nào.",
 
 	// Project showcase
-	[Key.projects]: "Dự án",
-	[Key.projectsDescription]: "Đây là những dự án tôi đã xây dựng",
+	[Key.projects]: "Tổng hợp dự án & kênh",
+	[Key.projectsDescription]: "Tổng hợp dự án, kênh nội dung và công cụ tôi đã xây dựng",
 	[Key.projectDetails]: "Xem chi tiết",
 	[Key.projectBack]: "Quay lại dự án",
 	[Key.projectEmpty]: "Chưa có dự án nào",

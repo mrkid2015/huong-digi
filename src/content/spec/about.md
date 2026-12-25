@@ -23,7 +23,7 @@ Bên cạnh công việc thực tế, tôi tham gia nghiên cứu học thuật 
 ## Liên hệ
 
 - Email: [trihuong.bussiness2002@gmail.com](mailto:trihuong.bussiness2002@gmail.com)
-- Điện thoại / Zalo: [0812 585 535](https://zalo.me/84812585535)
+- Điện thoại / Zalo: [0812 618 267](https://zalo.me/84812618267)
 - Facebook: [ECO Sầu Riêng](https://www.facebook.com/ECOSauRieng)
 - YouTube: [Top Bolt Baron](https://www.youtube.com/@topboltbaron)
 - Trang liên hệ đầy đủ: [Liên hệ](/lien-he/)

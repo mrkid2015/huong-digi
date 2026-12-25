@@ -19,7 +19,11 @@ import MainGridLayout from "@/layouts/MainGridLayout.astro";
           <Icon name={entry.icon} class="text-xl shrink-0" />
           <span class="min-w-0 text-left">
             <span class="block text-xs uppercase tracking-wide opacity-70">{entry.label}</span>
-            <span class="block text-sm break-all">{entry.displayValue}</span>
+            {entry.displayValue ? (
+              <span class="block text-sm break-all">{entry.displayValue}</span>
+            ) : (
+              <span class="block text-sm">Nhắn tin Zalo</span>
+            )}
           </span>
         </a>
       ) : (

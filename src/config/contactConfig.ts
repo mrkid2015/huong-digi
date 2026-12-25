@@ -7,7 +7,7 @@
  *
  * ĐỊNH DẠNG BẮT BUỘC:
  * - email:    email thuần, ví dụ "ten@example.com" (không ghi mailto:)
- * - phone:    số 10 chữ số bắt đầu bằng 0, ví dụ "0812585535"
+ * - phone:    số 10 chữ số bắt đầu bằng 0, ví dụ "0812618267"
  * - zalo:     link đầy đủ dạng "https://zalo.me/84901234567"
  *             (84 + số điện thoại bỏ số 0 đầu, không khoảng trắng)
  * - facebook: link đầy đủ, ví dụ "https://www.facebook.com/ten.cua.anh"
@@ -72,10 +72,8 @@ function formatDisplayValue(key: ContactKey, value: string): string {
 		return digits.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
 	}
 	if (key === "email") return v;
-	if (key === "zalo") {
-		const id = v.split("/").pop() ?? v;
-		return `Zalo · ${id}`;
-	}
+	// Zalo chỉ hiển thị dạng biểu tượng, không lộ số điện thoại trên giao diện.
+	if (key === "zalo") return "";
 	return v
 		.replace(/^https?:\/\//, "")
 		.replace(/^www\./, "")

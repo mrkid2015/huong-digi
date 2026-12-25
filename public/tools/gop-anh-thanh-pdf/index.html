@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="/favicon.ico" />
+<script>
+  (function () {
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+    if (new URLSearchParams(location.search).has("embed")) {
+      document.documentElement.classList.add("embed");
+    }
+  })();
+</script>
+<title>Gộp / Tách PDF &amp; Ảnh · Hướng Nguyễn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef2ec; --ink:#17251c; --muted:#5c6f62;
+    --line:#dbe4da; --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#dcfce7;
+    --danger:#dc2626; --danger-soft:#fee2e2; --amber:#b45309; --amber-soft:#fef3c7;
+    --shadow:0 10px 30px rgba(23,48,29,.10); --radius:16px;
+  }
+  html.dark{
+    --bg:#101511; --surface:#1a221c; --surface2:#232d26; --ink:#e9f1ea; --muted:#9db3a4;
+    --line:#334238; --accent:#22c55e; --accent-ink:#0b1a10; --accent-soft:#14532d;
+    --danger:#f87171; --danger-soft:#450a0a; --amber:#fbbf24; --amber-soft:#451a03;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101511; --surface:#1a221c; --surface2:#232d26; --ink:#e9f1ea; --muted:#9db3a4;
+      --line:#334238; --accent:#22c55e; --accent-ink:#0b1a10; --accent-soft:#14532d;
+      --danger:#f87171; --danger-soft:#450a0a; --amber:#fbbf24; --amber-soft:#451a03;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .scrollarea{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{scroll-margin-bottom:24px;scroll-margin-top:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 28px}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:4px 0 8px;font-weight:800;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:680px;font-size:15px}
+  .lead strong{color:var(--ink)}
+  /* Dropzone */
+  .dropzone{border:2px dashed var(--line);background:var(--surface);border-radius:20px;padding:28px 18px;text-align:center;transition:border-color .15s, background .15s}
+  .dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+  .dropzone .big{font-size:17px;font-weight:700;margin:10px 0 4px}
+  .dropzone .small{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .dz-icon{width:52px;height:52px;margin:0 auto;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.danger{color:var(--danger);border-color:var(--line)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.sm{padding:6px 12px;font-size:13px;min-height:36px}
+  /* Toolbar / settings */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px;box-shadow:var(--shadow)}
+  .panel h2{font-size:15px;margin:0 0 12px;font-weight:700}
+  .settings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:760px){.settings{grid-template-columns:repeat(4,1fr)}}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .field select,.field input[type="text"]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:8px 10px;font-size:14px;font-family:inherit}
+  .field input[type="range"]{width:100%;accent-color:var(--accent)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:18px}
+  .toolbar .left,.toolbar .right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .stat{font-size:13.5px;color:var(--muted)}
+  .stat strong{color:var(--ink)}
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .card.dragging{opacity:.45;outline:2px dashed var(--accent)}
+  .card.dragover{outline:2px solid var(--accent)}
+  .thumb{position:relative;background:var(--surface2);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}
+  .thumb:active{cursor:grabbing}
+  .thumb canvas{max-width:100%;max-height:100%;display:block}
+  .pageno{position:absolute;top:8px;left:8px;background:rgba(10,20,13,.78);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .edited-badge{position:absolute;top:8px;right:8px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;border:1px solid var(--amber)}
+  .kind-badge{position:absolute;bottom:8px;left:8px;background:var(--danger);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;letter-spacing:.03em}
+  .kind-badge.img{background:rgba(10,20,13,.78)}
+  .thumb .loading{color:var(--muted);font-size:13px;padding:12px;text-align:center}
+  .thumb canvas.pdfthumb{background:#fff}
+  .pdf-note{display:none;border:1px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:12px;padding:12px;font-size:13.5px;margin-top:14px}
+  .pdf-note.show{display:block}
+  .meta{padding:10px 12px 4px}
+  .fname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .finfo{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .actions{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px}
+  .iconbtn{min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font-size:15px;display:flex;align-items:center;justify-content:center;padding:4px}
+  .iconbtn:hover{background:var(--surface2)}
+  .iconbtn.del{color:var(--danger)}
+  .iconbtn:disabled{opacity:.35;cursor:not-allowed}
+  .empty{margin-top:14px;text-align:center;color:var(--muted);font-size:14px;padding:26px 10px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+  /* Sticky export bar */
+  .exportbar{flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08);z-index:40}
+  .exportbar .inner{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .exportbar .info{font-size:13.5px;color:var(--muted)}
+  .exportbar .info strong{color:var(--ink);font-size:15px}
+  .btn.export{font-size:15px;padding:12px 26px;min-height:48px}
+  /* Modal */
+  .modal-back{position:fixed;inset:0;background:rgba(8,14,10,.62);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .modal-back.open{display:flex}
+  @media(min-width:760px){.modal-back{align-items:center;padding:20px}}
+  .modal{background:var(--surface);color:var(--ink);width:100%;max-width:860px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+  @media(min-width:760px){.modal{border-radius:20px}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .modal-head h3{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage{position:relative;background:#0d120e;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:260px;overflow:hidden;touch-action:none}
+  .stage .imgwrap{position:relative;line-height:0;max-width:100%}
+  .stage img{max-width:100%;max-height:52vh;display:block;user-select:none;-webkit-user-drag:none}
+  .cropbox{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.45);cursor:move;display:none;touch-action:none}
+  .cropbox .handle{position:absolute;right:-14px;bottom:-14px;width:28px;height:28px;background:#fff;border-radius:50%;border:2px solid var(--accent);cursor:nwse-resize;touch-action:none}
+  .ctl-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  @media(min-width:700px){.ctl-grid{grid-template-columns:1fr 1fr}}
+  .ctl-group{border:1px solid var(--line);border-radius:12px;padding:12px}
+  .ctl-group h4{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .rowbtns{display:flex;flex-wrap:wrap;gap:8px}
+  .slider-row{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+  .slider-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .slider-row input{accent-color:var(--accent);width:100%}
+  .modal-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+  .modal-foot .grp{display:flex;gap:8px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#17251c;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:80;display:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+  .toast.show{display:block}
+  @media(max-width:640px){
+    .wrap{padding-top:12px}
+    h1{margin-bottom:6px}
+    .lead{margin-bottom:12px;font-size:14px}
+    .dropzone{padding:14px 14px 16px}
+    .dz-icon{width:40px;height:40px;border-radius:11px}
+    .dropzone .big{margin:6px 0 2px;font-size:16px}
+    .dropzone .small{margin-bottom:10px;font-size:12.5px}
+    .panel{margin-top:12px;padding:12px}
+    .panel h2{margin-bottom:8px}
+    .settings{gap:10px}
+    .exportbar .inner{padding:10px 12px}
+    .btn.export{padding:10px 20px;min-height:44px}
+  }
+  .progress{display:none;margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .progress.show{display:block}
+  .backlink{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;color:var(--accent);font-size:14px;font-weight:700;text-decoration:none}
+  .backlink:hover{text-decoration:underline}
+  html.embed .wrap>h1,html.embed .wrap>.lead,html.embed .backlink{display:none}
+  html.embed .wrap{padding-top:14px}
+  progress{width:100%;height:10px;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="scrollarea" id="scrollarea">
+<div class="wrap">
+  <a class="backlink" href="/projects/">← Về trang Dự án</a>
+  <h1>Gộp / tách PDF &amp; ảnh</h1>
+  <p class="lead">Thêm <strong>ảnh và file PDF</strong> vào cùng một danh sách: mỗi file PDF sẽ tách ra thành từng trang riêng. Từ đó anh <strong>gộp nhiều PDF lại</strong>, <strong>tách lấy vài trang</strong> (xoá các trang không cần rồi xuất), trộn trang PDF với ảnh, <strong>kéo thả đổi thứ tự</strong>, xoay trang và xuất thành <strong>một file PDF</strong> duy nhất. Trang PDF được giữ nguyên chất lượng gốc khi gộp/tách/xoay. Mọi xử lý diễn ra ngay trên máy của bạn — file không được tải lên máy chủ nào.</p>
+
+  <div class="dropzone" id="dropzone">
+    <div class="dz-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+    </div>
+    <p class="big">Kéo thả ảnh hoặc file PDF vào đây</p>
+    <p class="small">Hỗ trợ ảnh JPG, PNG, WebP, GIF, BMP và file PDF — chọn nhiều file cùng lúc, trộn cả ảnh lẫn PDF cũng được. Mỗi ảnh thành 1 trang; mỗi file PDF tách thành từng trang riêng. Thứ tự thêm vào là thứ tự trang ban đầu.</p>
+    <button class="btn primary" id="pickBtn" type="button">＋ Chọn ảnh / PDF từ máy</button>
+    <button class="btn" id="pickFolderBtn" type="button" style="margin-left:6px">Chụp / chọn trên điện thoại</button>
+    <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple hidden>
+  </div>
+
+  <div class="panel" aria-label="Cài đặt PDF">
+    <h2>Cài đặt file PDF xuất ra</h2>
+    <p class="hint" style="margin:0 0 12px">Các cài đặt khổ trang / lề / chất lượng dưới đây áp dụng cho <strong>trang tạo từ ảnh</strong>. Trang lấy từ file PDF có sẵn giữ nguyên khổ và chất lượng gốc.</p>
+    <div class="settings">
+      <div class="field">
+        <label for="pageSize">Khổ trang</label>
+        <select id="pageSize">
+          <option value="a4" selected>A4 (210 × 297 mm)</option>
+          <option value="a5">A5 (148 × 210 mm)</option>
+          <option value="letter">Letter (216 × 279 mm)</option>
+          <option value="fit">Vừa theo ảnh (không viền thừa)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="orientation">Hướng trang</label>
+        <select id="orientation">
+          <option value="auto" selected>Tự động theo ảnh</option>
+          <option value="portrait">Dọc</option>
+          <option value="landscape">Ngang</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="margin">Lề trang: <span id="marginVal">10</span> mm</label>
+        <input type="range" id="margin" min="0" max="30" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="quality">Chất lượng ảnh trong PDF</label>
+        <select id="quality">
+          <option value="0.92" selected>Cao (file nặng hơn)</option>
+          <option value="0.8">Vừa</option>
+          <option value="0.6">Nhẹ (gửi nhanh)</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column:span 2">
+        <label for="fileName">Tên file PDF khi tải xuống</label>
+        <input type="text" id="fileName" value="anh-gop" placeholder="Ví dụ: ho-so-xin-viec">
+      </div>
+      <div class="field">
+        <label for="fitMode">Cách đặt ảnh vào trang</label>
+        <select id="fitMode">
+          <option value="contain" selected>Vừa trang (giữ tỉ lệ)</option>
+          <option value="cover">Lấp đầy trang (có thể cắt mép)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="left">
+      <span class="stat" id="statText">Chưa có trang nào</span>
+    </div>
+    <div class="right">
+      <button class="btn sm" id="addMoreBtn" type="button">＋ Thêm ảnh / PDF</button>
+      <button class="btn sm" id="sortNameBtn" type="button">Sắp xếp theo tên</button>
+      <button class="btn sm" id="reverseBtn" type="button">Đảo ngược thứ tự</button>
+      <button class="btn sm danger" id="clearBtn" type="button">Xoá tất cả</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyState">Chưa có trang nào. Thêm ảnh hoặc file PDF ở phía trên để bắt đầu — mỗi ảnh thành 1 trang, mỗi file PDF tách thành từng trang riêng.</div>
+  <p class="hint" id="dragHint" style="display:none">Mẹo: kéo thả thẻ trang để đổi thứ tự trên máy tính; trên điện thoại dùng nút ◀ ▶ ở mỗi thẻ. <strong>Gộp:</strong> thêm nhiều file rồi xuất 1 file. <strong>Tách:</strong> xoá các trang không cần, giữ lại trang muốn lấy rồi xuất — được file PDF chỉ gồm các trang đó. Bấm ✎ để chỉnh sửa: ảnh thì xoay/lật/cắt/chỉnh sáng; trang PDF thì xoay (giữ nguyên chất lượng gốc).</p>
+
+  <div class="progress" id="progressBox"><span id="progressText">Đang tạo PDF…</span><br><progress id="progressBar" value="0" max="100"></progress></div>
+</div>
+</div>
+
+<div class="exportbar">
+  <div class="inner">
+    <div class="info" id="exportInfo">Thêm ảnh / PDF để xuất file</div>
+    <button class="btn primary export" id="exportBtn" type="button" disabled>⬇ Xuất file PDF</button>
+  </div>
+</div>
+
+<!-- Edit modal -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-label="Chỉnh sửa ảnh">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Chỉnh sửa ảnh</h3>
+      <button class="btn sm" id="modalClose" type="button">✕ Đóng</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="imgwrap" id="imgwrap">
+        <img id="editImg" alt="Ảnh đang chỉnh sửa">
+        <div class="cropbox" id="cropbox"><div class="handle" id="cropHandle"></div></div>
+      </div>
+    </div>
+    <div class="pdf-note" id="pdfNote">Đây là trang lấy từ file PDF gốc — khi xuất, trang được sao chép nguyên bản (giữ nguyên chữ, vector và chất lượng), chỉ áp dụng góc xoay. Các công cụ lật / cắt / chỉnh sáng chỉ dùng cho ảnh.</div>
+    <div class="ctl-grid">
+      <div class="ctl-group">
+        <h4>Xoay &amp; lật</h4>
+        <div class="rowbtns">
+          <button class="btn sm" id="rotL" type="button">⟲ Xoay trái 90°</button>
+          <button class="btn sm" id="rotR" type="button">⟳ Xoay phải 90°</button>
+          <button class="btn sm" id="flipH" type="button">⇋ Lật ngang</button>
+          <button class="btn sm" id="flipV" type="button">⇅ Lật dọc</button>
+        </div>
+        <div id="cropSection">
+        <h4 style="margin-top:16px">Cắt ảnh</h4>
+        <div class="rowbtns">
+          <button class="btn sm" id="cropToggle" type="button">✂ Bật khung cắt</button>
+          <button class="btn sm" id="cropReset" type="button">Bỏ cắt</button>
+        </div>
+        <p class="hint">Khi bật khung cắt: kéo khung để di chuyển, kéo chấm tròn ở góc dưới-phải để đổi kích thước. Phần ngoài khung sẽ bị cắt bỏ khi xuất PDF.</p>
+        </div>
+      </div>
+      <div class="ctl-group" id="colorGroup">
+        <h4>Màu &amp; sáng</h4>
+        <div class="slider-row"><span>Độ sáng</span><input type="range" id="sBright" min="50" max="150" value="100"><output id="oBright">100%</output></div>
+        <div class="slider-row"><span>Tương phản</span><input type="range" id="sContrast" min="50" max="150" value="100"><output id="oContrast">100%</output></div>
+        <div class="slider-row"><span>Bão hoà màu</span><input type="range" id="sSat" min="0" max="200" value="100"><output id="oSat">100%</output></div>
+        <div class="rowbtns" style="margin-top:8px">
+          <button class="btn sm" id="filterReset" type="button">Đặt lại màu</button>
+          <button class="btn sm" id="grayBtn" type="button">Chuyển trắng đen</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="grp">
+        <button class="btn danger" id="editResetAll" type="button">Đặt lại toàn bộ</button>
+      </div>
+      <div class="grp">
+        <button class="btn" id="editCancel" type="button">Huỷ</button>
+        <button class="btn primary" id="editSave" type="button">✓ Lưu chỉnh sửa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var pages = []; // image: {kind:"image", img} | pdf: {kind:"pdf", pdfBytes, pdfJsDoc, pageIndex, srcName, pageW, pageH}
+var uid = 0;
+if(window.pdfjsLib){
+  try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }catch(e){}
+}
+var $ = function(id){ return document.getElementById(id); };
+var grid = $("grid"), emptyState = $("emptyState"), statText = $("statText"),
+    exportBtn = $("exportBtn"), exportInfo = $("exportInfo"), dragHint = $("dragHint");
+
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+function fmtSize(b){
+  if(b < 1024) return b + " B";
+  if(b < 1024*1024) return (b/1024).toFixed(1) + " KB";
+  return (b/(1024*1024)).toFixed(2) + " MB";
+}
+function defaultEdits(){ return { rot:0, flipH:false, flipV:false, bright:100, contrast:100, sat:100, crop:null }; }
+function isEdited(p){
+  var e = p.edits;
+  return e.rot!==0 || e.flipH || e.flipV || e.bright!==100 || e.contrast!==100 || e.sat!==100 || !!e.crop;
+}
+
+/* ---------- Rendering a page with edits applied ---------- */
+// Order: rotate/flip + filters first, then crop in the DISPLAYED (post-rotation)
+// space — so the crop frame in the editor matches thumbnails and the PDF exactly.
+function renderCanvas(p, maxDim){
+  var img = p.img, e = p.edits;
+  var sw = img.naturalWidth, sh = img.naturalHeight;
+  var scale = 1;
+  if(maxDim){
+    var big = Math.max(sw, sh);
+    if(big > maxDim) scale = maxDim / big;
+  }
+  var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+  var rot = ((e.rot % 360) + 360) % 360;
+  var swap = (rot === 90 || rot === 270);
+  var c = document.createElement("canvas");
+  c.width = swap ? h : w; c.height = swap ? w : h;
+  var ctx = c.getContext("2d");
+  ctx.filter = "brightness(" + e.bright + "%) contrast(" + e.contrast + "%) saturate(" + e.sat + "%)";
+  ctx.translate(c.width/2, c.height/2);
+  ctx.rotate(rot * Math.PI/180);
+  ctx.scale(e.flipH ? -1 : 1, e.flipV ? -1 : 1);
+  ctx.drawImage(img, 0, 0, sw, sh, -w/2, -h/2, w, h);
+  if(!e.crop) return c;
+  var cx = Math.round(e.crop.x * c.width), cy = Math.round(e.crop.y * c.height);
+  var cw = Math.max(1, Math.round(e.crop.w * c.width)), ch = Math.max(1, Math.round(e.crop.h * c.height));
+  var out = document.createElement("canvas");
+  out.width = cw; out.height = ch;
+  out.getContext("2d").drawImage(c, cx, cy, cw, ch, 0, 0, cw, ch);
+  return out;
+}
+
+/* Render one PDF page to a canvas via pdf.js (preview only — export copies the
+   original page losslessly, it does not use this raster). maxDim caps the long edge. */
+function renderPdfCanvas(p, maxDim){
+  return p.pdfJsDoc.getPage(p.pageIndex + 1).then(function(page){
+    var rot = (((page.rotate || 0) + p.edits.rot) % 360 + 360) % 360;
+    var base = page.getViewport({ scale: 1, rotation: rot });
+    var scale = 1;
+    if(maxDim){
+      var big = Math.max(base.width, base.height);
+      if(big > maxDim) scale = maxDim / big;
+    }
+    var vp = page.getViewport({ scale: scale, rotation: rot });
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(vp.width)); c.height = Math.max(1, Math.round(vp.height));
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+    return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){ return c; });
+  });
+}
+
+/* ---------- List rendering ---------- */
+function render(){
+  grid.innerHTML = "";
+  pages.forEach(function(p, i){
+    var card = document.createElement("div");
+    card.className = "card"; card.draggable = true; card.dataset.id = p.id;
+    var thumb = document.createElement("div"); thumb.className = "thumb";
+    if(p.kind === "pdf"){
+      var loading = document.createElement("span"); loading.className = "loading"; loading.textContent = "Đang tải trang PDF…";
+      thumb.appendChild(loading);
+      renderPdfCanvas(p, 480).then(function(cv){
+        cv.className = "pdfthumb";
+        if(loading.parentNode === thumb) thumb.replaceChild(cv, loading);
+      }).catch(function(){
+        loading.textContent = "Không xem trước được trang này (vẫn xuất PDF được).";
+      });
+    } else {
+      thumb.appendChild(renderCanvas(p, 480));
+    }
+    var no = document.createElement("span"); no.className = "pageno"; no.textContent = "Trang " + (i+1);
+    thumb.appendChild(no);
+    var kb = document.createElement("span"); kb.className = "kind-badge" + (p.kind === "pdf" ? "" : " img");
+    kb.textContent = p.kind === "pdf" ? "PDF" : "Ảnh";
+    thumb.appendChild(kb);
+    if(isEdited(p)){ var b = document.createElement("span"); b.className = "edited-badge"; b.textContent = "Đã sửa"; thumb.appendChild(b); }
+    thumb.title = "Kéo để đổi thứ tự — bấm đúp để chỉnh sửa";
+    thumb.addEventListener("dblclick", function(){ openEditor(p.id); });
+
+    var meta = document.createElement("div"); meta.className = "meta";
+    var dims = p.kind === "pdf"
+      ? Math.round(p.pageW) + " × " + Math.round(p.pageH) + " pt • Trang " + (p.pageIndex+1) + "/" + p.pageCount + " của file gốc"
+      : p.img.naturalWidth + " × " + p.img.naturalHeight + " px";
+    meta.innerHTML = "";
+    var fn = document.createElement("div"); fn.className = "fname"; fn.textContent = p.name; fn.title = p.name;
+    var fi = document.createElement("div"); fi.className = "finfo"; fi.textContent = dims + " • " + fmtSize(p.size);
+    meta.appendChild(fn); meta.appendChild(fi);
+
+    var actions = document.createElement("div"); actions.className = "actions";
+    function mkBtn(label, title, cls, fn2, disabled){
+      var b = document.createElement("button"); b.type = "button"; b.className = "iconbtn " + (cls||"");
+      b.textContent = label; b.title = title; b.setAttribute("aria-label", title);
+      if(disabled) b.disabled = true;
+      b.addEventListener("click", function(ev){ ev.stopPropagation(); fn2(); });
+      return b;
+    }
+    actions.appendChild(mkBtn("◀","Chuyển lên trước","", function(){ move(i,-1); }, i===0));
+    actions.appendChild(mkBtn("▶","Chuyển xuống sau","", function(){ move(i,1); }, i===pages.length-1));
+    actions.appendChild(mkBtn("⟳","Xoay nhanh 90°","", function(){ p.edits.rot = (p.edits.rot+90)%360; render(); }));
+    actions.appendChild(mkBtn("✎", p.kind === "pdf" ? "Chỉnh sửa trang PDF (xoay)" : "Chỉnh sửa ảnh","", function(){ openEditor(p.id); }));
+    actions.appendChild(mkBtn("✕","Xoá trang này","del", function(){ removePage(p.id); }));
+
+    card.appendChild(thumb); card.appendChild(meta); card.appendChild(actions);
+
+    // HTML5 drag reorder (desktop)
+    card.addEventListener("dragstart", function(ev){
+      ev.dataTransfer.setData("text/plain", String(p.id));
+      ev.dataTransfer.effectAllowed = "move";
+      setTimeout(function(){ card.classList.add("dragging"); }, 0);
+    });
+    card.addEventListener("dragend", function(){
+      card.classList.remove("dragging");
+      grid.querySelectorAll(".card").forEach(function(el){ el.classList.remove("dragover"); });
+    });
+    card.addEventListener("dragover", function(ev){
+      ev.preventDefault(); ev.dataTransfer.dropEffect = "move";
+      card.classList.add("dragover");
+    });
+    card.addEventListener("dragleave", function(){ card.classList.remove("dragover"); });
+    card.addEventListener("drop", function(ev){
+      ev.preventDefault();
+      var fromId = parseInt(ev.dataTransfer.getData("text/plain"), 10);
+      var from = pages.findIndex(function(x){ return x.id === fromId; });
+      var to = pages.findIndex(function(x){ return x.id === p.id; });
+      if(from > -1 && to > -1 && from !== to){
+        var item = pages.splice(from,1)[0];
+        pages.splice(to,0,item);
+        render();
+      }
+    });
+    grid.appendChild(card);
+  });
+  var total = pages.reduce(function(s,p){ return s + p.size; }, 0);
+  var nImg = pages.filter(function(p){ return p.kind !== "pdf"; }).length;
+  var nPdf = pages.length - nImg;
+  var breakdown = pages.length ? " (" + nImg + " ảnh" + (nPdf ? " + " + nPdf + " trang PDF" : "") + ")" : "";
+  statText.innerHTML = pages.length
+    ? "<strong>" + pages.length + "</strong> trang" + breakdown + " • Tổng dung lượng gốc: <strong>" + fmtSize(total) + "</strong>"
+    : "Chưa có trang nào";
+  emptyState.style.display = pages.length ? "none" : "block";
+  dragHint.style.display = pages.length ? "block" : "none";
+  exportBtn.disabled = pages.length === 0;
+  exportInfo.innerHTML = pages.length
+    ? "Sẵn sàng xuất: <strong>" + pages.length + " trang</strong>"
+    : "Thêm ảnh / PDF để xuất file";
+}
+
+function move(i, dir){
+  var j = i + dir;
+  if(j < 0 || j >= pages.length) return;
+  var t = pages[i]; pages[i] = pages[j]; pages[j] = t;
+  render();
+}
+function removePage(id){
+  pages = pages.filter(function(p){ return p.id !== id; });
+  render();
+}
+
+/* ---------- Adding files ---------- */
+function isPdfFile(f){
+  return f.type === "application/pdf" || /\.pdf$/i.test(f.name || "");
+}
+function addImageFile(f){
+  return new Promise(function(resolve){
+    var url = URL.createObjectURL(f);
+    var img = new Image();
+    img.onload = function(){
+      pages.push({ id: ++uid, kind: "image", name: f.name, size: f.size, img: img, edits: defaultEdits() });
+      resolve(1);
+    };
+    img.onerror = function(){ resolve(0); };
+    img.src = url;
+  });
+}
+function addPdfFile(f){
+  if(!window.pdfjsLib){ toast("Thư viện đọc PDF chưa tải xong — kiểm tra mạng rồi thử lại."); return Promise.resolve(0); }
+  return f.arrayBuffer().then(function(buf){
+    // pdf.js may detach the buffer it is given; keep a pristine copy for pdf-lib export.
+    var keep = buf.slice(0);
+    return window.pdfjsLib.getDocument({ data: buf }).promise.then(function(doc){
+      var n = doc.numPages;
+      var baseName = f.name.replace(/\.pdf$/i, "");
+      var perPage = Math.max(1, Math.round(f.size / n));
+      var chain = Promise.resolve();
+      var dims = [];
+      for(var k = 0; k < n; k++){
+        (function(idx){
+          chain = chain.then(function(){
+            return doc.getPage(idx + 1).then(function(pg){
+              var vp = pg.getViewport({ scale: 1 });
+              dims[idx] = { w: vp.width, h: vp.height };
+            }).catch(function(){ dims[idx] = { w: 595, h: 842 }; });
+          });
+        })(k);
+      }
+      return chain.then(function(){
+        var srcId = ++uid;
+        for(var j = 0; j < n; j++){
+          pages.push({
+            id: ++uid, kind: "pdf", srcId: srcId,
+            name: baseName + " — trang " + (j+1),
+            srcName: f.name, size: perPage,
+            pdfBytes: keep, pdfJsDoc: doc, pageIndex: j, pageCount: n,
+            pageW: dims[j].w, pageH: dims[j].h,
+            edits: defaultEdits()
+          });
+        }
+        return n;
+      });
+    });
+  }).catch(function(){
+    toast("Không đọc được file PDF: " + f.name + " (file hỏng hoặc có mật khẩu).");
+    return 0;
+  });
+}
+function addFiles(fileList){
+  var files = Array.prototype.slice.call(fileList).filter(function(f){ return f.type.indexOf("image/") === 0 || isPdfFile(f); });
+  if(!files.length){ toast("Không có file ảnh hoặc PDF hợp lệ trong lựa chọn."); return; }
+  toast("Đang đọc " + files.length + " file…");
+  var chain = Promise.resolve(), addedPages = 0;
+  files.forEach(function(f){
+    chain = chain.then(function(){
+      var job = isPdfFile(f) ? addPdfFile(f) : addImageFile(f);
+      return job.then(function(n){ addedPages += n; });
+    });
+  });
+  chain.then(function(){
+    render();
+    if(addedPages) toast("Đã thêm " + addedPages + " trang.");
+    else toast("Không đọc được các file đã chọn.");
+  });
+}
+var fileInput = $("fileInput");
+$("pickBtn").addEventListener("click", function(){ fileInput.click(); });
+$("pickFolderBtn").addEventListener("click", function(){ fileInput.click(); });
+$("addMoreBtn").addEventListener("click", function(){ fileInput.click(); });
+fileInput.addEventListener("change", function(){ addFiles(fileInput.files); fileInput.value = ""; });
+
+var dz = $("dropzone");
+["dragenter","dragover"].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add("drag"); }); });
+["dragleave","drop"].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove("drag"); }); });
+dz.addEventListener("drop", function(e){ if(e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+document.addEventListener("paste", function(e){
+  if(e.clipboardData && e.clipboardData.files.length) addFiles(e.clipboardData.files);
+});
+
+$("clearBtn").addEventListener("click", function(){
+  if(!pages.length) return;
+  pages = []; render(); toast("Đã xoá tất cả các trang.");
+});
+$("sortNameBtn").addEventListener("click", function(){
+  pages.sort(function(a,b){ return a.name.localeCompare(b.name, "vi"); }); render();
+});
+$("reverseBtn").addEventListener("click", function(){ pages.reverse(); render(); });
+$("margin").addEventListener("input", function(){ $("marginVal").textContent = this.value; });
+
+/* ---------- Editor modal ---------- */
+var editingId = null, draft = null, cropOn = false;
+var editImg = $("editImg"), cropbox = $("cropbox"), imgwrap = $("imgwrap");
+
+function openEditor(id){
+  var p = pages.find(function(x){ return x.id === id; });
+  if(!p) return;
+  editingId = id;
+  draft = JSON.parse(JSON.stringify(p.edits));
+  $("modalTitle").textContent = (p.kind === "pdf" ? "Chỉnh sửa trang PDF: " : "Chỉnh sửa: ") + p.name;
+  var isPdf = p.kind === "pdf";
+  $("pdfNote").classList.toggle("show", isPdf);
+  $("cropSection").style.display = isPdf ? "none" : "";
+  $("colorGroup").style.display = isPdf ? "none" : "";
+  $("flipH").style.display = isPdf ? "none" : "";
+  $("flipV").style.display = isPdf ? "none" : "";
+  cropOn = isPdf ? false : !!draft.crop;
+  syncEditorUI();
+  $("modalBack").classList.add("open");
+}
+function closeEditor(){ $("modalBack").classList.remove("open"); editingId = null; draft = null; }
+$("modalClose").addEventListener("click", closeEditor);
+$("editCancel").addEventListener("click", closeEditor);
+$("modalBack").addEventListener("click", function(e){ if(e.target === this) closeEditor(); });
+
+function currentPage(){ return pages.find(function(x){ return x.id === editingId; }); }
+
+function syncEditorUI(){
+  var p = currentPage(); if(!p || !draft) return;
+  if(p.kind === "pdf"){
+    var probe = { pdfJsDoc: p.pdfJsDoc, pageIndex: p.pageIndex, edits: { rot: draft.rot } };
+    cropbox.style.display = "none";
+    renderPdfCanvas(probe, 1400).then(function(cv){
+      if(editingId === p.id) editImg.src = cv.toDataURL("image/png");
+    }).catch(function(){ toast("Không xem trước được trang PDF này."); });
+    return;
+  }
+  // Build preview: base image with rotation/flip/filters but WITHOUT crop (crop shown as overlay)
+  var tmp = { img: p.img, edits: { rot: draft.rot, flipH: draft.flipH, flipV: draft.flipV, bright: draft.bright, contrast: draft.contrast, sat: draft.sat, crop: null } };
+  var c = renderCanvas(tmp, 1400);
+  editImg.src = c.toDataURL("image/png");
+  $("sBright").value = draft.bright; $("oBright").textContent = draft.bright + "%";
+  $("sContrast").value = draft.contrast; $("oContrast").textContent = draft.contrast + "%";
+  $("sSat").value = draft.sat; $("oSat").textContent = draft.sat + "%";
+  $("cropToggle").textContent = cropOn ? "✂ Tắt khung cắt" : "✂ Bật khung cắt";
+  editImg.onload = function(){ layoutCrop(); };
+  if(editImg.complete) layoutCrop();
+}
+function layoutCrop(){
+  if(!cropOn || !draft.crop){ cropbox.style.display = cropOn ? "block" : "none"; if(cropOn && !draft.crop){ draft.crop = { x:0.1, y:0.1, w:0.8, h:0.8 }; } }
+  if(cropOn){
+    if(!draft.crop) draft.crop = { x:0.1, y:0.1, w:0.8, h:0.8 };
+    cropbox.style.display = "block";
+    var r = editImg.getBoundingClientRect(), wr = imgwrap.getBoundingClientRect();
+    var ox = r.left - wr.left, oy = r.top - wr.top;
+    cropbox.style.left = (ox + draft.crop.x * r.width) + "px";
+    cropbox.style.top = (oy + draft.crop.y * r.height) + "px";
+    cropbox.style.width = (draft.crop.w * r.width) + "px";
+    cropbox.style.height = (draft.crop.h * r.height) + "px";
+  } else {
+    cropbox.style.display = "none";
+  }
+}
+window.addEventListener("resize", function(){ if(editingId) layoutCrop(); });
+
+$("rotL").addEventListener("click", function(){ draft.rot = (draft.rot + 270) % 360; syncEditorUI(); });
+$("rotR").addEventListener("click", function(){ draft.rot = (draft.rot + 90) % 360; syncEditorUI(); });
+$("flipH").addEventListener("click", function(){ draft.flipH = !draft.flipH; syncEditorUI(); });
+$("flipV").addEventListener("click", function(){ draft.flipV = !draft.flipV; syncEditorUI(); });
+$("cropToggle").addEventListener("click", function(){
+  cropOn = !cropOn;
+  if(!cropOn){ /* keep draft.crop but overlay hidden means no crop on save? Keep crop only when on */ }
+  syncEditorUI();
+});
+$("cropReset").addEventListener("click", function(){ draft.crop = null; cropOn = false; syncEditorUI(); });
+function bindSlider(id, out, key){
+  $(id).addEventListener("input", function(){
+    if(!draft) return;
+    draft[key] = parseInt(this.value, 10);
+    $(out).textContent = this.value + "%";
+    // live preview without rebuilding sliders
+    var p = currentPage();
+    if(!p || p.kind === "pdf") return;
+    var tmp = { img: p.img, edits: { rot: draft.rot, flipH: draft.flipH, flipV: draft.flipV, bright: draft.bright, contrast: draft.contrast, sat: draft.sat, crop: null } };
+    editImg.src = renderCanvas(tmp, 1400).toDataURL("image/png");
+  });
+}
+bindSlider("sBright","oBright","bright");
+bindSlider("sContrast","oContrast","contrast");
+bindSlider("sSat","oSat","sat");
+$("filterReset").addEventListener("click", function(){ draft.bright = 100; draft.contrast = 100; draft.sat = 100; syncEditorUI(); });
+$("grayBtn").addEventListener("click", function(){ draft.sat = 0; syncEditorUI(); });
+$("editResetAll").addEventListener("click", function(){ draft = defaultEdits(); cropOn = false; syncEditorUI(); });
+$("editSave").addEventListener("click", function(){
+  var p = currentPage(); if(!p) return;
+  if(!cropOn) draft.crop = null;
+  p.edits = JSON.parse(JSON.stringify(draft));
+  closeEditor(); render(); toast("Đã lưu chỉnh sửa.");
+});
+
+/* Crop drag / resize with pointer events */
+(function(){
+  var mode = null, startX = 0, startY = 0, startCrop = null;
+  function imgRect(){ return editImg.getBoundingClientRect(); }
+  function begin(e, m){
+    if(!cropOn || !draft.crop) return;
+    mode = m; startX = e.clientX; startY = e.clientY;
+    startCrop = { x: draft.crop.x, y: draft.crop.y, w: draft.crop.w, h: draft.crop.h };
+    e.preventDefault(); e.stopPropagation();
+  }
+  cropbox.addEventListener("pointerdown", function(e){ if(e.target !== $("cropHandle")) begin(e, "move"); });
+  $("cropHandle").addEventListener("pointerdown", function(e){ begin(e, "resize"); });
+  document.addEventListener("pointermove", function(e){
+    if(!mode || !startCrop) return;
+    var r = imgRect();
+    var dx = (e.clientX - startX) / r.width, dy = (e.clientY - startY) / r.height;
+    if(mode === "move"){
+      draft.crop.x = Math.min(Math.max(startCrop.x + dx, 0), 1 - startCrop.w);
+      draft.crop.y = Math.min(Math.max(startCrop.y + dy, 0), 1 - startCrop.h);
+    } else {
+      draft.crop.w = Math.min(Math.max(startCrop.w + dx, 0.05), 1 - startCrop.x);
+      draft.crop.h = Math.min(Math.max(startCrop.h + dy, 0.05), 1 - startCrop.y);
+    }
+    layoutCrop();
+  });
+  document.addEventListener("pointerup", function(){ mode = null; startCrop = null; });
+})();
+
+/* ---------- PDF export ---------- */
+var SIZES = { a4: [210, 297], a5: [148, 210], letter: [215.9, 279.4] };
+var MM_PT = 72 / 25.4; // mm -> PDF points
+
+function downloadBytes(bytes, name){
+  var blob = new Blob([bytes], { type: "application/pdf" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+}
+function dataUrlToBytes(dataUrl){
+  var b64 = dataUrl.split(",")[1];
+  var bin = atob(b64);
+  var arr = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+/* Unified export via pdf-lib: PDF pages are copied losslessly (merge / split /
+   reorder / rotate keep original quality); image pages are embedded as JPEG
+   with the page-size settings. Falls back to jsPDF when the list is images only
+   and pdf-lib failed to load. */
+function exportWithPdfLib(name, opts){
+  var PDFLib = window.PDFLib;
+  var bar = $("progressBar"), ptext = $("progressText");
+  var srcCache = {}; // srcId -> loaded source doc promise
+  function loadSrc(p){
+    if(!srcCache[p.srcId]) srcCache[p.srcId] = PDFLib.PDFDocument.load(p.pdfBytes.slice(0));
+    return srcCache[p.srcId];
+  }
+  return PDFLib.PDFDocument.create().then(function(out){
+    var chain = Promise.resolve();
+    pages.forEach(function(p, idx){
+      chain = chain.then(function(){
+        ptext.textContent = "Đang xử lý trang " + (idx+1) + " / " + pages.length + "…";
+        bar.value = Math.round(idx / pages.length * 100);
+        return new Promise(function(res){ setTimeout(res, 10); }).then(function(){
+          if(p.kind === "pdf"){
+            return loadSrc(p).then(function(src){
+              return out.copyPages(src, [p.pageIndex]).then(function(copied){
+                var pg = copied[0];
+                var cur = 0;
+                try{ cur = pg.getRotation().angle || 0; }catch(e){}
+                var rot = (((cur + p.edits.rot) % 360) + 360) % 360;
+                pg.setRotation(PDFLib.degrees(rot));
+                out.addPage(pg);
+              });
+            });
+          }
+          // image page
+          var canvas = renderCanvas(p, 0); // full resolution
+          var bytes = dataUrlToBytes(canvas.toDataURL("image/jpeg", opts.quality));
+          return out.embedJpg(bytes).then(function(emb){
+            var iw = canvas.width, ih = canvas.height;
+            var pageW, pageH, dx = 0, dy = 0, dw, dh;
+            if(opts.sizeSel === "fit"){
+              var ptPerPx = 72 / 150; // 150 DPI
+              pageW = iw * ptPerPx; pageH = ih * ptPerPx;
+              var maxSide = 420 * MM_PT, big = Math.max(pageW, pageH);
+              if(big > maxSide){ var k = maxSide / big; pageW *= k; pageH *= k; }
+              dw = pageW; dh = pageH;
+            } else {
+              var base = SIZES[opts.sizeSel];
+              var landscape = opts.oriSel === "auto" ? (iw > ih) : (opts.oriSel === "landscape");
+              pageW = (landscape ? base[1] : base[0]) * MM_PT;
+              pageH = (landscape ? base[0] : base[1]) * MM_PT;
+              var mPt = opts.margin * MM_PT;
+              var availW = Math.max(28, pageW - mPt*2), availH = Math.max(28, pageH - mPt*2);
+              var s = opts.fitMode === "cover" ? Math.max(availW/iw, availH/ih) : Math.min(availW/iw, availH/ih);
+              dw = iw * s; dh = ih * s;
+              dx = (pageW - dw) / 2; dy = (pageH - dh) / 2;
+            }
+            var pg2 = out.addPage([pageW, pageH]);
+            pg2.drawImage(emb, { x: dx, y: dy, width: dw, height: dh });
+          });
+        });
+      });
+    });
+    return chain.then(function(){ return out.save(); });
+  }).then(function(bytes){
+    downloadBytes(bytes, name);
+  });
+}
+
+function exportWithJsPdf(name, opts){
+  var jsPDF = window.jspdf.jsPDF;
+  var bar = $("progressBar"), ptext = $("progressText");
+  var doc = null, i = 0;
+  return new Promise(function(resolve, reject){
+    function step(){
+      if(i >= pages.length){ doc.save(name); resolve(); return; }
+      var p = pages[i];
+      if(p.kind === "pdf"){ reject(new Error("pdf-in-jspdf")); return; }
+      ptext.textContent = "Đang xử lý trang " + (i+1) + " / " + pages.length + "…";
+      bar.value = Math.round(i / pages.length * 100);
+      setTimeout(function(){
+        try{
+          var canvas = renderCanvas(p, 0);
+          var dataUrl = canvas.toDataURL("image/jpeg", opts.quality);
+          var iw = canvas.width, ih = canvas.height;
+          var pageW, pageH;
+          if(opts.sizeSel === "fit"){
+            var mmPerPx = 25.4 / 150;
+            pageW = iw * mmPerPx; pageH = ih * mmPerPx;
+            var maxSide = 420, big = Math.max(pageW, pageH);
+            if(big > maxSide){ var k = maxSide / big; pageW *= k; pageH *= k; }
+            if(doc === null){ doc = new jsPDF({ unit: "mm", format: [pageW, pageH], orientation: pageW > pageH ? "landscape" : "portrait" }); }
+            else { doc.addPage([pageW, pageH], pageW > pageH ? "landscape" : "portrait"); }
+            doc.addImage(dataUrl, "JPEG", 0, 0, pageW, pageH);
+          } else {
+            var base = SIZES[opts.sizeSel];
+            var landscape = opts.oriSel === "auto" ? (iw > ih) : (opts.oriSel === "landscape");
+            pageW = landscape ? base[1] : base[0];
+            pageH = landscape ? base[0] : base[1];
+            if(doc === null){ doc = new jsPDF({ unit: "mm", format: opts.sizeSel, orientation: landscape ? "landscape" : "portrait" }); }
+            else { doc.addPage(opts.sizeSel, landscape ? "landscape" : "portrait"); }
+            var availW = Math.max(10, pageW - opts.margin*2), availH = Math.max(10, pageH - opts.margin*2);
+            var dw, dh;
+            if(opts.fitMode === "cover"){ var s = Math.max(availW/iw, availH/ih); dw = iw*s; dh = ih*s; }
+            else { var s2 = Math.min(availW/iw, availH/ih); dw = iw*s2; dh = ih*s2; }
+            doc.addImage(dataUrl, "JPEG", (pageW - dw)/2, (pageH - dh)/2, dw, dh);
+          }
+        }catch(err){ reject(err); return; }
+        i++; step();
+      }, 30);
+    }
+    step();
+  });
+}
+
+exportBtn.addEventListener("click", function(){
+  if(!pages.length) return;
+  var hasPdf = pages.some(function(p){ return p.kind === "pdf"; });
+  if(hasPdf && !window.PDFLib){ toast("Thư viện gộp PDF chưa tải xong — kiểm tra mạng rồi thử lại."); return; }
+  if(!hasPdf && !window.PDFLib && !(window.jspdf && window.jspdf.jsPDF)){ toast("Thư viện tạo PDF chưa tải xong — kiểm tra mạng rồi thử lại."); return; }
+  var opts = {
+    sizeSel: $("pageSize").value,
+    oriSel: $("orientation").value,
+    margin: parseFloat($("margin").value) || 0,
+    quality: parseFloat($("quality").value) || 0.92,
+    fitMode: $("fitMode").value
+  };
+  var name = ($("fileName").value || "anh-gop").trim().replace(/[\\/:*?"<>|]/g, "-") || "anh-gop";
+  if(!/\.pdf$/i.test(name)) name += ".pdf";
+
+  exportBtn.disabled = true;
+  $("progressBox").classList.add("show");
+  var bar = $("progressBar"), ptext = $("progressText");
+  bar.value = 0; ptext.textContent = "Đang tạo PDF…";
+
+  var job = window.PDFLib ? exportWithPdfLib(name, opts) : exportWithJsPdf(name, opts);
+  job.then(function(){
+    bar.value = 100; ptext.textContent = "Hoàn tất! File " + name + " đang được tải xuống.";
+    toast("Đã xuất PDF " + pages.length + " trang.");
+  }).catch(function(err){
+    // Last-resort fallback for image-only lists
+    if(!hasPdf && window.jspdf && window.jspdf.jsPDF && window.PDFLib){
+      return exportWithJsPdf(name, opts).then(function(){
+        bar.value = 100; ptext.textContent = "Hoàn tất! File " + name + " đang được tải xuống.";
+        toast("Đã xuất PDF " + pages.length + " trang.");
+      });
+    }
+    throw err;
+  }).catch(function(){
+    ptext.textContent = "Xuất PDF thất bại — thử giảm số trang hoặc kiểm tra lại file nguồn.";
+    toast("Xuất PDF thất bại. Anh thử lại hoặc giảm bớt trang.");
+  }).then(function(){
+    exportBtn.disabled = pages.length === 0;
+    setTimeout(function(){ $("progressBox").classList.remove("show"); }, 3500);
+  });
+});
+
+render();
+})();
+</script>
+</body>
+</html>

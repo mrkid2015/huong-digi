@@ -1,0 +1,64 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+if (!siteConfig.pages.projects) {
+	return Astro.redirect("/404/");
+}
+
+const toolUrl = "/tools/gop-anh-thanh-pdf/";
+const title = "Tool — Gộp / Tách PDF & Ảnh";
+const description =
+	"Gộp nhiều ảnh và file PDF thành một file PDF, tách trang, xoay, cắt và sắp xếp lại ngay trên trình duyệt. File không được tải lên máy chủ.";
+---
+
+<MainGridLayout title={title} description={description} heading={title}>
+	<section class="page-shell">
+		<header class="card-base p-6 md:p-8 mb-4 onload-animation">
+			<div class="flex flex-wrap items-start justify-between gap-4">
+				<div class="min-w-0 max-w-2xl">
+					<p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">Tool · Xử lý ngay trên máy</p>
+					<h2 class="text-2xl md:text-3xl font-extrabold mt-2 tracking-tight">Gộp / Tách PDF &amp; Ảnh</h2>
+					<p class="mt-3 leading-7 opacity-80">
+						Thêm ảnh và file PDF vào cùng một danh sách để gộp thành một PDF duy nhất, tách lấy vài trang cần dùng,
+						xoay/cắt/chỉnh sáng ảnh và kéo thả đổi thứ tự. Mọi xử lý diễn ra trong trình duyệt, file không bị tải lên máy chủ.
+					</p>
+					<div class="flex flex-wrap gap-2 mt-4 text-xs font-bold">
+						<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content)">
+							<Icon name="material-symbols:lock-outline" class="text-sm" /> Riêng tư 100%
+						</span>
+						<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content)">
+							<Icon name="material-symbols:bolt-rounded" class="text-sm" /> Không cần cài đặt
+						</span>
+						<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content)">
+							<Icon name="material-symbols:devices-rounded" class="text-sm" /> Chạy trên điện thoại &amp; máy tính
+						</span>
+					</div>
+				</div>
+				<div class="flex flex-wrap gap-2 shrink-0">
+					<a href="/projects/" class="btn-plain px-4 py-2.5 rounded-full font-bold inline-flex items-center gap-2">
+						<Icon name="material-symbols:arrow-back-rounded" class="text-base" /> Về Dự án
+					</a>
+					<a href={toolUrl} target="_blank" rel="noopener noreferrer" class="btn-regular px-4 py-2.5 rounded-full font-bold inline-flex items-center gap-2">
+						<Icon name="material-symbols:open-in-new-rounded" class="text-base" /> Mở toàn màn hình
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<div class="card-base overflow-hidden onload-animation" style="animation-delay: 80ms">
+			<iframe
+				src={`${toolUrl}?embed=1`}
+				title="Gộp / Tách PDF & Ảnh"
+				loading="eager"
+				class="block w-full border-0 bg-white dark:bg-neutral-900"
+				style="height: min(82vh, 920px); min-height: 640px;"
+			></iframe>
+		</div>
+
+		<p class="mt-3 text-xs opacity-60 leading-5">
+			Tool cần kết nối mạng ở lần tải đầu để tải thư viện xử lý PDF (pdf-lib, pdf.js, jsPDF). Sau khi tải xong, ảnh và PDF của bạn chỉ được xử lý ngay trên thiết bị.
+		</p>
+	</section>
+</MainGridLayout>

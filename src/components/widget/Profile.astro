@@ -17,9 +17,14 @@ const bioLines = (profileConfig.bio ?? "")
 	.split(" · ")
 	.map((line) => line.trim())
 	.filter(Boolean);
-// Hàng nút hành động ngắn gọn (Tải CV, RSS); các kênh liên hệ được hiển thị riêng bên dưới.
+// Các kênh liên hệ hiển thị dạng dòng chữ; Zalo chỉ hiện nút biểu tượng.
+const contactListEntries = readyContactEntries.filter(
+	(entry) => entry.key !== "zalo",
+);
+// Hàng nút hành động ngắn gọn (Zalo, Tải CV, RSS); Zalo chỉ có biểu tượng, không hiện số.
 const actionLinks = profileConfig.links.filter(
-	(item) => item.name === "Tải CV" || item.name === "RSS",
+	(item) =>
+		item.name === "Tải CV" || item.name === "RSS" || item.name === "Zalo",
 );
 ---
 
@@ -58,14 +63,14 @@ const actionLinks = profileConfig.links.filter(
       {bioLines.map((line) => <div>{line}</div>)}
     </div>
 
-    {readyContactEntries.length > 0 && (
+    {contactListEntries.length > 0 && (
       <div class="flex flex-col gap-1 mb-3 text-left" aria-label="Thông tin liên hệ">
-        {readyContactEntries.map((entry) => {
+        {contactListEntries.map((entry) => {
           const isExternal = entry.key !== "email" && entry.key !== "phone";
           return (
             <a
               rel={isExternal ? "me noopener noreferrer" : "me"}
-              aria-label={`${entry.label}: ${entry.displayValue}`}
+              aria-label={entry.displayValue ? `${entry.label}: ${entry.displayValue}` : entry.label}
               href={entry.url as string}
               target={isExternal ? "_blank" : undefined}
               class="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-(--btn-regular-bg) transition-colors"
@@ -77,9 +82,11 @@ const actionLinks = profileConfig.links.filter(
                 <span class="block text-[11px] font-bold uppercase tracking-wide opacity-55">
                   {entry.label}
                 </span>
-                <span class="block text-xs leading-4 opacity-85 break-all">
-                  {entry.displayValue}
-                </span>
+                {entry.displayValue && (
+                  <span class="block text-xs leading-4 opacity-85 break-all">
+                    {entry.displayValue}
+                  </span>
+                )}
               </span>
             </a>
           );

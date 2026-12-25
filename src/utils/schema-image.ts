@@ -181,6 +181,14 @@ async function computeSiteLogo(): Promise<{
 	if (logo) {
 		if (logo.type === "url") return { url: logo.value };
 		if (logo.type === "image") {
+			if (logo.value.startsWith("/")) {
+				const publicLogoUrl = await toAbsoluteImageUrl(
+					logo.value,
+					"",
+					siteConfig.site_url,
+				);
+				return publicLogoUrl ? { url: publicLogoUrl } : null;
+			}
 			const info = await getLocalImageInfo(logo.value, "", siteConfig.site_url);
 			return info
 				? { url: info.url, width: info.width, height: info.height }

@@ -1,4 +1,5 @@
 ---
+import QuickActions from "@/components/common/QuickActions.astro";
 import siteContent from "@/data/siteContent.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/banner-home.css";
@@ -19,7 +20,30 @@ interface ProfileCard {
 }
 
 const { hero, filters } = siteContent;
-const cards = siteContent.cards as unknown as ProfileCard[];
+
+// Sắp xếp thẻ theo thời gian: mới/năm gần nhất trước, cũ nhất sau.
+// Trong cùng một năm, thẻ có tháng bắt đầu (mm/yyyy) mới hơn sẽ đứng trước.
+const cardSortKey = (card: ProfileCard) => {
+	const year =
+		Number.parseInt(card.year, 10) ||
+		Number.parseInt(card.time.match(/\b(19|20)\d{2}\b/)?.[0] ?? "", 10) ||
+		0;
+	const monthMatch = card.time.match(/\b(\d{1,2})\/\d{4}\b/);
+	const month = monthMatch
+		? Number.parseInt(monthMatch[1], 10)
+		: /nay/i.test(card.time)
+			? 12
+			: 0;
+	return { year, month };
+};
+
+const cards = ([...siteContent.cards] as unknown as ProfileCard[]).sort(
+	(a, b) => {
+		const ka = cardSortKey(a);
+		const kb = cardSortKey(b);
+		return kb.year - ka.year || kb.month - ka.month;
+	},
+);
 ---
 
 <MainGridLayout heading="Hướng Nguyễn — Marketing Manager tại ECO AGRO VN" description="Trang cá nhân của Hướng Nguyễn: kinh nghiệm marketing, dự án, kênh nội dung, nghiên cứu TikTok Livestream và blog.">
@@ -27,11 +51,7 @@ const cards = siteContent.cards as unknown as ProfileCard[];
     <p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">{hero.eyebrow}</p>
     <h2 class="text-3xl md:text-4xl font-extrabold mt-2 tracking-tight" style="font-family: var(--font-banner-title, inherit)">{hero.heading}</h2>
     <p class="mt-4 leading-7 opacity-80">{hero.intro}</p>
-    <div class="flex flex-wrap gap-3 mt-6">
-      <a class="btn-regular px-5 py-2.5 rounded-full font-bold" href="/cv-huong-nguyen.pdf">Tải CV</a>
-      <a class="btn-plain px-5 py-2.5 rounded-full font-bold" href="/blog/">Đọc Blog</a>
-      <a class="btn-plain px-5 py-2.5 rounded-full font-bold" href="/lien-he/">Liên hệ</a>
-    </div>
+    <QuickActions class="mt-6" />
   </section>
 
   <div class="flex flex-wrap gap-2 mb-4" id="profile-filters" role="group" aria-label="Lọc thẻ hồ sơ">
@@ -46,103 +66,176 @@ const cards = siteContent.cards as unknown as ProfileCard[];
   </div>
 
   <section id="profile-cards" class="profile-timeline flex flex-col gap-3" aria-live="polite">
-    {cards.map((card, index) => (
-      <article
-        data-group={card.group}
-        class="profile-card card-base relative onload-animation"
-        style={`animation-delay: calc(var(--content-delay) + ${index * 40}ms)`}
-      >
-        <span class="profile-card-marker" aria-hidden="true"></span>
-        <div class="flex flex-col sm:grid sm:grid-cols-[92px_minmax(0,1fr)] gap-1.5 sm:gap-4 p-4 md:p-5">
-          <div class="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0">
-            <span class="text-lg md:text-xl font-extrabold leading-none text-(--primary)">{card.year}</span>
-            <span class="text-[11px] md:text-xs font-medium opacity-55 leading-snug">{card.time}</span>
-          </div>
-          <div class="min-w-0">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-(--btn-regular-bg) text-(--btn-content)">
-              {card.group}
-            </span>
-            <h3 class="text-lg md:text-xl font-extrabold mt-2 leading-snug">
-              {card.href ? (
-                <a class="hover:text-(--primary) transition-colors" href={card.href} target="_blank" rel="noopener noreferrer">{card.title}</a>
-              ) : (
-                card.title
+    {cards.map((card, index) => {
+      const isExternal = !!card.href && /^https?:\/\//i.test(card.href);
+      return (
+        <a
+          href={card.href || "#"}
+          data-card-href={card.href || ""}
+          data-group={card.group}
+          data-year={card.year}
+          data-time={card.time}
+          data-title={card.title}
+          data-desc={card.desc}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          aria-label={`${card.title} — xem chi tiết`}
+          class="profile-card card-base relative onload-animation group block no-underline text-inherit transition-colors hover:border-(--primary)/30"
+          style={`animation-delay: calc(var(--content-delay) + ${index * 40}ms)`}
+        >
+          <span class="profile-card-marker" aria-hidden="true"></span>
+          <div class="flex flex-col sm:grid sm:grid-cols-[92px_minmax(0,1fr)] gap-1.5 sm:gap-4 p-4 md:p-5">
+            <div class="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0">
+              <span class="text-lg md:text-xl font-extrabold leading-none text-(--primary)">{card.year}</span>
+              <span class="text-[11px] md:text-xs font-medium opacity-55 leading-snug">{card.time}</span>
+            </div>
+            <div class="min-w-0">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-(--btn-regular-bg) text-(--btn-content)">
+                {card.group}
+              </span>
+              <h3 class="text-lg md:text-xl font-extrabold mt-2 leading-snug group-hover:text-(--primary) transition-colors">
+                {card.title}
+              </h3>
+              <p class="mt-2 text-sm md:text-[15px] leading-6 opacity-80">{card.desc}</p>
+
+              {card.metrics && card.metrics.length > 0 && (
+                <dl class="flex flex-wrap gap-2 mt-3">
+                  {card.metrics.map((metric) => (
+                    <div class="profile-metric rounded-xl border border-black/8 dark:border-white/10 px-3 py-2">
+                      <dt class="text-[10px] uppercase tracking-wide opacity-50 leading-tight">{metric.label}</dt>
+                      <dd class="text-sm font-extrabold mt-0.5 leading-tight">{metric.value}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
-            </h3>
-            <p class="mt-2 text-sm md:text-[15px] leading-6 opacity-80">{card.desc}</p>
 
-            {card.metrics && card.metrics.length > 0 && (
-              <dl class="flex flex-wrap gap-2 mt-3">
-                {card.metrics.map((metric) => (
-                  <div class="profile-metric rounded-xl border border-black/8 dark:border-white/10 px-3 py-2">
-                    <dt class="text-[10px] uppercase tracking-wide opacity-50 leading-tight">{metric.label}</dt>
-                    <dd class="text-sm font-extrabold mt-0.5 leading-tight">{metric.value}</dd>
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-3">
+                {card.tags && card.tags.length > 0 ? (
+                  <div class="flex flex-wrap gap-x-2.5 gap-y-1 text-xs font-medium opacity-60">
+                    {card.tags.map((tag) => <span>#{tag}</span>)}
                   </div>
-                ))}
-              </dl>
-            )}
-
-            {card.tags && card.tags.length > 0 && (
-              <div class="flex flex-wrap gap-x-2.5 gap-y-1 mt-3 text-xs font-medium opacity-60">
-                {card.tags.map((tag) => <span>#{tag}</span>)}
+                ) : <span></span>}
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-(--primary) opacity-80 group-hover:opacity-100">
+                  Xem chi tiết <span aria-hidden="true">{isExternal ? "↗" : "→"}</span>
+                </span>
               </div>
-            )}
+            </div>
           </div>
-        </div>
-      </article>
-    ))}
+        </a>
+      );
+    })}
     <p id="profile-empty" class="hidden card-base p-6 text-center text-sm opacity-70">Chưa có nội dung trong nhóm này.</p>
   </section>
+
+  <dialog id="profile-detail" class="profile-detail-dialog card-base p-0 w-[min(92vw,34rem)] rounded-2xl" aria-labelledby="profile-detail-title">
+    <div class="p-5 md:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase tracking-wide text-(--primary)">
+            <span id="profile-detail-group"></span> · <span id="profile-detail-time"></span>
+          </p>
+          <h3 id="profile-detail-title" class="text-xl font-extrabold mt-1 leading-snug"></h3>
+        </div>
+        <button type="button" id="profile-detail-close" aria-label="Đóng" class="btn-plain rounded-full h-9 w-9 shrink-0 font-bold">✕</button>
+      </div>
+      <p id="profile-detail-desc" class="mt-3 text-sm leading-6 opacity-80"></p>
+      <p class="mt-4 text-xs opacity-60">Thẻ này chưa có liên kết chi tiết riêng. Bạn có thể xem toàn bộ dự án hoặc liên hệ trao đổi thêm.</p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <a href="/projects/" class="btn-regular px-4 py-2 rounded-full text-sm font-bold">Xem dự án</a>
+        <a href="/lien-he/" class="btn-plain px-4 py-2 rounded-full text-sm font-bold">Liên hệ</a>
+      </div>
+    </div>
+  </dialog>
 </MainGridLayout>
 
 <script>
-  const bindProfileFilters = () => {
-    const bar = document.getElementById("profile-filters");
-    if (!bar || bar.dataset.bound === "true") return;
-    bar.dataset.bound = "true";
+  // Dùng uỷ quyền sự kiện trên document: sau khi Swup thay nội dung trang,
+  // các nút lọc và thẻ mới vẫn hoạt động mà không cần gắn lại listener.
+  const win = window as typeof window & { __huongProfileDelegation?: boolean };
 
-    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>(".profile-filter"));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>("#profile-cards .profile-card"));
-    const empty = document.getElementById("profile-empty");
+  if (!win.__huongProfileDelegation) {
+    win.__huongProfileDelegation = true;
 
-    const applyFilter = (filter: string) => {
+    const getDialog = () => document.getElementById("profile-detail") as HTMLDialogElement | null;
+
+    const closeDetail = () => {
+      const dialog = getDialog();
+      if (dialog?.open) dialog.close();
+    };
+
+    const openDetail = (card: HTMLElement) => {
+      const dialog = getDialog();
+      if (!dialog || typeof dialog.showModal !== "function") return;
+      const setText = (id: string, value: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+      setText("profile-detail-group", card.dataset.group || "");
+      setText("profile-detail-time", card.dataset.time || "");
+      setText("profile-detail-title", card.dataset.title || "");
+      setText("profile-detail-desc", card.dataset.desc || "");
+      dialog.showModal();
+    };
+
+    const applyFilter = (bar: HTMLElement, activeButton: HTMLButtonElement) => {
+      const filter = activeButton.dataset.filter || "Tất cả";
+      bar.querySelectorAll<HTMLButtonElement>(".profile-filter").forEach((button) => {
+        const isActive = button === activeButton;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
       let visibleCount = 0;
-      cards.forEach((card) => {
+      document.querySelectorAll<HTMLElement>("#profile-cards .profile-card").forEach((card) => {
         const visible = filter === "Tất cả" || card.dataset.group === filter;
         card.hidden = !visible;
         if (visible) visibleCount += 1;
       });
+      const empty = document.getElementById("profile-empty");
       if (empty) empty.classList.toggle("hidden", visibleCount > 0);
     };
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        buttons.forEach((item) => {
-          item.classList.remove("active");
-          item.setAttribute("aria-pressed", "false");
-        });
-        button.classList.add("active");
-        button.setAttribute("aria-pressed", "true");
-        applyFilter(button.dataset.filter || "Tất cả");
-      });
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const filterButton = target.closest<HTMLButtonElement>("#profile-filters .profile-filter");
+      if (filterButton) {
+        const bar = filterButton.closest<HTMLElement>("#profile-filters");
+        if (bar) applyFilter(bar, filterButton);
+        return;
+      }
+
+      const card = target.closest<HTMLElement>("#profile-cards .profile-card");
+      if (card) {
+        if (!card.dataset.cardHref) {
+          event.preventDefault();
+          openDetail(card);
+        }
+        return;
+      }
+
+      if (target.closest("#profile-detail-close")) {
+        closeDetail();
+        return;
+      }
+
+      const dialog = getDialog();
+      if (dialog && target === dialog) closeDetail();
     });
 
-    applyFilter("Tất cả");
-  };
-
-  bindProfileFilters();
-
-  const win = window as typeof window & { __huongProfileFiltersBound?: boolean };
-  if (!win.__huongProfileFiltersBound) {
-    win.__huongProfileFiltersBound = true;
-    document.addEventListener("swup:contentReplaced", bindProfileFilters);
-    document.addEventListener("swup:pageView", bindProfileFilters);
-    document.addEventListener("astro:page-load", bindProfileFilters);
-    const attachSwupHook = () => {
-      window.swup?.hooks?.on("content:replace", bindProfileFilters);
-    };
-    if (window.swup?.hooks) attachSwupHook();
-    else document.addEventListener("swup:enable", attachSwupHook, { once: true });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDetail();
+        return;
+      }
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (!target.matches("#profile-cards .profile-card")) return;
+      if (target.dataset.cardHref) return;
+      event.preventDefault();
+      openDetail(target);
+    });
   }
 </script>
 
@@ -177,6 +270,10 @@ const cards = siteContent.cards as unknown as ProfileCard[];
     border-radius: 999px;
     background: var(--primary);
     box-shadow: 0 0 0 3px var(--page-bg, #fff);
+  }
+  .profile-detail-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
   }
   @media (max-width: 640px) {
     .profile-card {

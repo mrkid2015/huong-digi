@@ -8,10 +8,13 @@
 			"Xây kênh. Xây công cụ. Đo bằng kết quả."
 		]
 	},
+	"branding": {
+		"logo": "/assets/images/huong/logo.png"
+	},
 	"contact": {
 		"email": "trihuong.bussiness2002@gmail.com",
-		"phone": "0812585535",
-		"zalo": "https://zalo.me/84812585535",
+		"phone": "0812618267",
+		"zalo": "https://zalo.me/84812618267",
 		"facebook": "https://www.facebook.com/ECOSauRieng",
 		"tiktok": "[CẦN ANH CHỐT_TIKTOK]",
 		"youtube": "https://www.youtube.com/@topboltbaron"
@@ -22,9 +25,9 @@
 		"linkUrl": "/about/"
 	},
 	"hero": {
-		"eyebrow": "Xin chào,",
+		"eyebrow": "XIN CHÀO, TÔI LÀ",
 		"heading": "NGUYỄN TRÍ HƯỚNG",
-		"intro": "Mình là Marketing Manager tại ECO AGRO VN từ 01/2025. Cột giữa này là hồ sơ thật: kinh nghiệm, dự án, kênh nội dung, nghiên cứu và kỹ năng. Blog được để riêng để đọc sâu hơn."
+		"intro": "Nhân viên Marketing tại ECO AGRO VN từ 01/2025. Cột giữa này là hồ sơ thật: kinh nghiệm, dự án, kênh nội dung, nghiên cứu và kỹ năng. Blog được để riêng để đọc sâu hơn."
 	},
 	"filters": [
 		"Tất cả",
@@ -46,7 +49,8 @@
 				{ "value": "Webapp", "label": "quản lý vùng trồng" },
 				{ "value": "Chatbot AI", "label": "hỗ trợ kỹ sư & nhà vườn" }
 			],
-			"tags": ["Marketing", "Automation", "AI"]
+			"tags": ["Marketing", "Automation", "AI"],
+			"href": "/projects/eco-sau-rieng/"
 		},
 		{
 			"group": "Học tập & nghiên cứu",
@@ -72,7 +76,8 @@
 				{ "value": "5.968", "label": "loại thuốc BVTV" },
 				{ "value": "Tra cứu tức thì", "label": "theo tên & hoạt chất" }
 			],
-			"tags": ["BVTV", "Dữ liệu", "Webapp"]
+			"tags": ["BVTV", "Dữ liệu", "Webapp"],
+			"href": "/projects/tra-cuu-thuoc-bvtv/"
 		},
 		{
 			"group": "Dự án",
@@ -84,7 +89,8 @@
 				{ "value": "Đa nhánh", "label": "nhiều màu" },
 				{ "value": "Desktop", "label": "ứng dụng" }
 			],
-			"tags": ["MindMap", "Desktop app", "AI"]
+			"tags": ["MindMap", "Desktop app", "AI"],
+			"href": "/projects/my-mindmap/"
 		},
 		{
 			"group": "Dự án",
@@ -96,7 +102,8 @@
 				{ "value": "Fanpage", "label": "ECO Sầu Riêng" },
 				{ "value": "Hệ sinh thái", "label": "nội dung + công cụ" }
 			],
-			"tags": ["ECO Sầu Riêng", "Content", "Tools"]
+			"tags": ["ECO Sầu Riêng", "Content", "Tools"],
+			"href": "/projects/eco-sau-rieng/"
 		},
 		{
 			"group": "Kênh nội dung",
@@ -108,7 +115,8 @@
 				{ "value": "Từ 2022", "label": "tự vận hành" },
 				{ "value": "100%", "label": "video tự dựng" }
 			],
-			"tags": ["YouTube", "Gaming", "Retention"]
+			"tags": ["YouTube", "Gaming", "Retention"],
+			"href": "/projects/top-bolt-baron/"
 		},
 		{
 			"group": "Kênh nội dung",
@@ -120,7 +128,8 @@
 				{ "value": "Short-form", "label": "Liên Quân Mobile" },
 				{ "value": "Từ 2022", "label": "tự vận hành" }
 			],
-			"tags": ["YouTube", "Short-form", "Gaming"]
+			"tags": ["YouTube", "Short-form", "Gaming"],
+			"href": "/projects/1-phut-lien-quan/"
 		},
 		{
 			"group": "Kênh nội dung",
@@ -132,7 +141,8 @@
 				{ "value": "TikTok", "label": "kiến thức marketing" },
 				{ "value": "AI", "label": "ứng dụng thực tế" }
 			],
-			"tags": ["TikTok", "Marketing", "AI"]
+			"tags": ["TikTok", "Marketing", "AI"],
+			"href": "/projects/hay-ho-marketing/"
 		},
 		{
 			"group": "Kênh nội dung",
@@ -144,7 +154,8 @@
 				{ "value": "EQ", "label": "kể chuyện" },
 				{ "value": "YouTube", "label": "series" }
 			],
-			"tags": ["YouTube", "Storytelling", "EQ"]
+			"tags": ["YouTube", "Storytelling", "EQ"],
+			"href": "/projects/ke-de-hieu/"
 		},
 		{
 			"group": "Kênh nội dung",
@@ -156,7 +167,8 @@
 				{ "value": "Lịch sử", "label": "hoạt hình" },
 				{ "value": "YouTube", "label": "kể chuyện trực quan" }
 			],
-			"tags": ["YouTube", "History", "Animation"]
+			"tags": ["YouTube", "History", "Animation"],
+			"href": "/projects/in-the-past/"
 		},
 		{
 			"group": "Kinh nghiệm",
@@ -168,7 +180,8 @@
 				{ "value": "Team Leader", "label": "marketing" },
 				{ "value": "Freelance", "label": "điều phối job cho khách" }
 			],
-			"tags": ["Team Leader", "Campaign", "WZ Team"]
+			"tags": ["Team Leader", "Campaign", "WZ Team"],
+			"href": "/about/"
 		},
 		{
 			"group": "Kinh nghiệm",
@@ -180,7 +193,8 @@
 				{ "value": "Facebook & Google", "label": "Ads" },
 				{ "value": "TikTok", "label": "leader build kênh" }
 			],
-			"tags": ["Ads", "Content", "Performance"]
+			"tags": ["Ads", "Content", "Performance"],
+			"href": "/about/"
 		},
 		{
 			"group": "Kinh nghiệm",
@@ -192,7 +206,8 @@
 				{ "value": "SEO Content", "label": "Đại học FPT Cần Thơ" },
 				{ "value": "2022", "label": "content collaborator" }
 			],
-			"tags": ["Content", "SEO", "FPT University"]
+			"tags": ["Content", "SEO", "FPT University"],
+			"href": "/about/"
 		},
 		{
 			"group": "Kinh nghiệm",
@@ -205,7 +220,8 @@
 				{ "value": "100%", "label": "video tự dựng" },
 				{ "value": "2 kênh", "label": "YouTube gaming" }
 			],
-			"tags": ["Freelance", "Design", "Edit video"]
+			"tags": ["Freelance", "Design", "Edit video"],
+			"href": "/about/"
 		},
 		{
 			"group": "Kỹ năng",
@@ -217,7 +233,8 @@
 				{ "value": "6 nhóm", "label": "kỹ năng chính" },
 				{ "value": "AI & Automation", "label": "ứng dụng hằng ngày" }
 			],
-			"tags": ["SEO", "Performance", "Automation", "AI tools"]
+			"tags": ["SEO", "Performance", "Automation", "AI tools"],
+			"href": "/about/"
 		}
 	],
 	"background": {

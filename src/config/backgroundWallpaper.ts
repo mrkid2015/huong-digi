@@ -90,13 +90,13 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 					name: "Tải CV",
 					icon: "fa7-solid:file-arrow-down",
 					url: "/cv-huong-nguyen.pdf",
-					showName: true,
+					showName: false,
 				},
 				{
 					name: "Blog",
 					icon: "material-symbols:article",
 					url: "/blog/",
-					showName: true,
+					showName: false,
 				},
 				{
 					name: "RSS",

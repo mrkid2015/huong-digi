@@ -84,7 +84,7 @@
       .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
       .field.full { grid-column: 1 / -1; }
       label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-      input[type="text"], input[type="password"], input[type="url"], input[type="email"], textarea, select {
+      input[type="text"], input[type="password"], input[type="url"], input[type="email"], input[type="date"], textarea, select {
         width: 100%;
         border: 1px solid var(--border);
         border-radius: 10px;
@@ -133,7 +133,7 @@
       <header class="top">
         <div>
           <h1>Quản trị nội dung</h1>
-          <p>Trang riêng để sửa hồ sơ, thẻ nội dung, nền &amp; bìa. Lưu xong sẽ commit lên GitHub và Cloudflare tự deploy.</p>
+          <p>Trang riêng để sửa hồ sơ, logo, ảnh đại diện, thẻ nội dung, nền &amp; bìa và viết/sửa bài Blog. Lưu xong sẽ commit lên GitHub và Cloudflare tự deploy.</p>
         </div>
         <div class="top-actions">
           <button class="btn" type="button" id="load-remote">Tải lại từ GitHub</button>
@@ -178,9 +178,14 @@
               <label for="f-name">Tên hiển thị</label>
               <input id="f-name" type="text" data-bind="profile.name" />
             </div>
-            <div class="field">
-              <label for="f-avatar">Đường dẫn ảnh đại diện</label>
+            <div class="field full">
+              <label for="f-avatar">Ảnh đại diện (đường dẫn)</label>
               <input id="f-avatar" type="text" data-bind="profile.avatar" placeholder="/assets/images/huong/avatar-huong-nguyen.webp" />
+              <div class="upload-row" style="margin-top:8px">
+                <label for="avatar-file" style="margin:0">Hoặc tải ảnh đại diện mới lên (tự nén WebP)</label>
+                <input id="avatar-file" type="file" accept="image/*" />
+              </div>
+              <div class="preview" style="max-height:160px"><img id="avatar-preview" alt="Xem trước ảnh đại diện" /></div>
             </div>
             <div class="field full">
               <label for="f-bio">Giới thiệu (mỗi dòng là một ý, hiển thị canh trái dưới ảnh)</label>
@@ -267,9 +272,17 @@
         </section>
 
         <section class="panel">
-          <h2>5. Nền &amp; bìa</h2>
+          <h2>5. Thương hiệu, nền &amp; bìa</h2>
           <p class="hint">Tải ảnh mới lên (tự nén sang WebP) hoặc dán đường dẫn ảnh có sẵn. Ảnh sẽ được đẩy vào repo khi bấm Lưu.</p>
           <div class="fields">
+            <div class="field">
+              <label for="f-logo">Logo thương hiệu (góc trên navbar)</label>
+              <div class="upload-row">
+                <input id="logo-file" type="file" accept="image/*" />
+              </div>
+              <input id="f-logo" type="text" data-bind="branding.logo" placeholder="/assets/images/huong/logo.png" />
+              <div class="preview" style="max-height:120px"><img id="logo-preview" alt="Xem trước logo thương hiệu" style="max-height:120px" /></div>
+            </div>
             <div class="field">
               <label>Ảnh bìa desktop</label>
               <div class="upload-row">
@@ -324,8 +337,74 @@
           </div>
         </section>
 
+        <section class="panel" id="post-panel">
+          <h2>6. Bài viết Blog</h2>
+          <p class="hint">
+            Tạo bài mới hoặc chọn bài có sẵn trong <code>src/content/posts</code> để sửa. Nội dung Markdown + frontmatter
+            được commit trực tiếp lên GitHub; ảnh bìa tải lên sẽ tự nén sang WebP và đẩy vào repo.
+          </p>
+          <div class="save-bar" style="margin-top:0">
+            <button class="btn" type="button" id="post-new">+ Bài mới</button>
+            <button class="btn" type="button" id="post-reload">Tải danh sách bài từ GitHub</button>
+            <select id="post-select" style="max-width:360px;flex:1 1 220px">
+              <option value="">— Chọn bài để sửa —</option>
+            </select>
+          </div>
+          <div class="fields" style="margin-top:14px">
+            <div class="field">
+              <label for="post-slug">Tên file (slug, không dấu)</label>
+              <input id="post-slug" type="text" placeholder="ten-bai-viet" />
+            </div>
+            <div class="field">
+              <label for="post-title">Tiêu đề</label>
+              <input id="post-title" type="text" placeholder="Tiêu đề bài viết" />
+            </div>
+            <div class="field">
+              <label for="post-published">Ngày đăng</label>
+              <input id="post-published" type="date" />
+            </div>
+            <div class="field">
+              <label for="post-category">Chuyên mục</label>
+              <input id="post-category" type="text" placeholder="Marketing, AI & công cụ…" />
+            </div>
+            <div class="field">
+              <label for="post-tags">Thẻ (phân tách bằng dấu phẩy)</label>
+              <input id="post-tags" type="text" placeholder="AI, Marketing, Công cụ" />
+            </div>
+            <div class="field">
+              <label for="post-image">Ảnh bìa (đường dẫn)</label>
+              <input id="post-image" type="text" placeholder="/assets/images/huong/cover-ai-marketing.webp" />
+            </div>
+            <div class="field">
+              <label for="post-image-file">Hoặc tải ảnh bìa mới lên</label>
+              <input id="post-image-file" type="file" accept="image/*" />
+            </div>
+            <div class="field full">
+              <label for="post-description">Mô tả ngắn (hiển thị trên thẻ bài viết &amp; SEO)</label>
+              <textarea id="post-description"></textarea>
+            </div>
+            <div class="field full">
+              <label for="post-body">Nội dung bài viết (Markdown)</label>
+              <textarea id="post-body" style="min-height:320px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.82rem;line-height:1.55"></textarea>
+            </div>
+            <div class="field">
+              <label class="inline-check"><input id="post-draft" type="checkbox" /> Bản nháp (draft)</label>
+            </div>
+            <div class="field">
+              <label class="inline-check"><input id="post-pinned" type="checkbox" /> Ghim lên đầu (pinned)</label>
+            </div>
+            <div class="field full">
+              <div class="preview" style="max-height:220px"><img id="post-image-preview" alt="Xem trước ảnh bìa bài viết" /></div>
+            </div>
+          </div>
+          <div class="save-bar">
+            <button class="btn btn-primary" type="button" id="save-post">Lưu bài viết lên GitHub</button>
+            <span id="post-state" class="hint" style="margin:0"></span>
+          </div>
+        </section>
+
         <section class="panel">
-          <h2>6. Lưu thay đổi</h2>
+          <h2>7. Lưu thay đổi</h2>
           <p class="hint">Sau khi lưu, GitHub nhận 1 commit mới và Cloudflare sẽ tự build &amp; deploy (thường 1–3 phút).</p>
           <div class="save-bar">
             <button class="btn btn-primary" type="button" id="save-all">Lưu lên GitHub &amp; triển khai</button>
@@ -342,6 +421,7 @@
 
       type SiteData = {
         profile: { avatar: string; name: string; bioLines: string[] };
+        branding: { logo: string };
         contact: Record<string, string>;
         announcement: { content: string; linkText: string; linkUrl: string };
         hero: { eyebrow: string; heading: string; intro: string };
@@ -370,8 +450,12 @@
       let state: SiteData = clone(seed);
       let pendingDesktop: File | null = null;
       let pendingMobile: File | null = null;
+      let pendingAvatar: File | null = null;
+      let pendingLogo: File | null = null;
       let desktopObjectUrl = "";
       let mobileObjectUrl = "";
+      let avatarObjectUrl = "";
+      let logoObjectUrl = "";
       let saving = false;
 
       const $ = <T extends HTMLElement>(id: string): T => {
@@ -440,8 +524,12 @@
       const updatePreviews = () => {
         const desktopPreview = $<HTMLImageElement>("desktop-preview");
         const mobilePreview = $<HTMLImageElement>("mobile-preview");
+        const avatarPreview = $<HTMLImageElement>("avatar-preview");
+        const logoPreview = $<HTMLImageElement>("logo-preview");
         desktopPreview.src = desktopObjectUrl || state.background.desktop;
         mobilePreview.src = mobileObjectUrl || state.background.mobile;
+        avatarPreview.src = avatarObjectUrl || state.profile.avatar;
+        logoPreview.src = logoObjectUrl || state.branding.logo;
       };
 
       // Cập nhật state ngay khi gõ để tránh mất dữ liệu nếu bấm Lưu.
@@ -506,6 +594,26 @@
       bindFileInput("bg-desktop-file", "desktop");
       bindFileInput("bg-mobile-file", "mobile");
 
+      const avatarFileInput = $<HTMLInputElement>("avatar-file");
+      avatarFileInput.addEventListener("change", () => {
+        const file = avatarFileInput.files?.[0] ?? null;
+        pendingAvatar = file;
+        if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
+        avatarObjectUrl = file ? URL.createObjectURL(file) : "";
+        updatePreviews();
+        if (file) setStatus(`Đã chọn ảnh đại diện: ${file.name}. Bấm “Lưu lên GitHub & triển khai” để tải lên.`, "warn");
+      });
+
+      const logoFileInput = $<HTMLInputElement>("logo-file");
+      logoFileInput.addEventListener("change", () => {
+        const file = logoFileInput.files?.[0] ?? null;
+        pendingLogo = file;
+        if (logoObjectUrl) URL.revokeObjectURL(logoObjectUrl);
+        logoObjectUrl = file ? URL.createObjectURL(file) : "";
+        updatePreviews();
+        if (file) setStatus(`Đã chọn logo thương hiệu: ${file.name}. Bấm “Lưu lên GitHub & triển khai” để tải lên.`, "warn");
+      });
+
       // Token
       const tokenInput = $<HTMLInputElement>("gh-token");
       try {
@@ -538,11 +646,20 @@
           const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const remote = (await res.json()) as SiteData;
-          state = remote;
+          state = {
+            ...remote,
+            branding: remote.branding ?? clone(seed.branding),
+          };
           pendingDesktop = null;
           pendingMobile = null;
+          pendingAvatar = null;
+          pendingLogo = null;
           $<HTMLInputElement>("bg-desktop-file").value = "";
           $<HTMLInputElement>("bg-mobile-file").value = "";
+          $<HTMLInputElement>("avatar-file").value = "";
+          $<HTMLInputElement>("logo-file").value = "";
+          avatarObjectUrl = "";
+          logoObjectUrl = "";
           renderFields();
           setStatus("Đã tải dữ liệu mới nhất từ GitHub.", "ok");
         } catch (error) {
@@ -554,10 +671,16 @@
         state = clone(seed);
         pendingDesktop = null;
         pendingMobile = null;
+        pendingAvatar = null;
+        pendingLogo = null;
         $<HTMLInputElement>("bg-desktop-file").value = "";
         $<HTMLInputElement>("bg-mobile-file").value = "";
+        $<HTMLInputElement>("avatar-file").value = "";
+        $<HTMLInputElement>("logo-file").value = "";
         desktopObjectUrl = "";
         mobileObjectUrl = "";
+        avatarObjectUrl = "";
+        logoObjectUrl = "";
         renderFields();
         setStatus("Đã khôi phục về dữ liệu lúc mở trang.", "ok");
       });
@@ -689,6 +812,16 @@
             state.background.mobile = `/${repoPath.replace(/^public\//, "")}`;
             uploads.push({ path: repoPath, file: pendingMobile, maxWidth: 1400 });
           }
+          if (pendingAvatar) {
+            const repoPath = `${UPLOAD_DIR}/avatar-${stamp}.webp`;
+            state.profile.avatar = `/${repoPath.replace(/^public\//, "")}`;
+            uploads.push({ path: repoPath, file: pendingAvatar, maxWidth: 600 });
+          }
+          if (pendingLogo) {
+            const repoPath = `${UPLOAD_DIR}/logo-${stamp}.webp`;
+            state.branding.logo = `/${repoPath.replace(/^public\//, "")}`;
+            uploads.push({ path: repoPath, file: pendingLogo, maxWidth: 512 });
+          }
 
           const files: { path: string; bytes: Uint8Array }[] = [];
           for (const upload of uploads) {
@@ -704,10 +837,16 @@
 
           pendingDesktop = null;
           pendingMobile = null;
+          pendingAvatar = null;
+          pendingLogo = null;
           desktopObjectUrl = "";
           mobileObjectUrl = "";
+          avatarObjectUrl = "";
+          logoObjectUrl = "";
           $<HTMLInputElement>("bg-desktop-file").value = "";
           $<HTMLInputElement>("bg-mobile-file").value = "";
+          $<HTMLInputElement>("avatar-file").value = "";
+          $<HTMLInputElement>("logo-file").value = "";
           renderFields();
           setStatus(
             `Đã lưu lên GitHub (commit ${commitSha.slice(0, 7)}). Cloudflare sẽ tự build và deploy trong 1–3 phút.`,
@@ -720,6 +859,386 @@
           saveBtn.disabled = false;
         }
       });
+
+      // ── Quản lý bài viết Blog (GitHub contents API) ──────────────────────
+      const POSTS_DIR = "src/content/posts";
+      const POST_UPLOAD_MAX = 1600;
+      const postState = $<HTMLElement>("post-state");
+      const postSelect = $<HTMLSelectElement>("post-select");
+      const postSlug = $<HTMLInputElement>("post-slug");
+      const postTitle = $<HTMLInputElement>("post-title");
+      const postPublished = $<HTMLInputElement>("post-published");
+      const postCategory = $<HTMLInputElement>("post-category");
+      const postTags = $<HTMLInputElement>("post-tags");
+      const postImage = $<HTMLInputElement>("post-image");
+      const postImageFile = $<HTMLInputElement>("post-image-file");
+      const postDescription = $<HTMLTextAreaElement>("post-description");
+      const postBody = $<HTMLTextAreaElement>("post-body");
+      const postDraft = $<HTMLInputElement>("post-draft");
+      const postPinned = $<HTMLInputElement>("post-pinned");
+      const postImagePreview = $<HTMLImageElement>("post-image-preview");
+
+      let postMode: "new" | "edit" = "new";
+      let editingPostPath = "";
+      let pendingPostImage: File | null = null;
+      let postImageObjectUrl = "";
+      let availablePosts: string[] = [];
+      let postSlugTouched = false;
+      let savingPost = false;
+
+      const setPostState = (message: string, kind: "" | "ok" | "error" | "warn" = "") => {
+        postState.textContent = message;
+        postState.style.color =
+          kind === "error"
+            ? "var(--danger)"
+            : kind === "ok"
+              ? "var(--primary)"
+              : kind === "warn"
+                ? "var(--warn)"
+                : "var(--muted)";
+      };
+
+      const todayString = () => {
+        const d = new Date();
+        const pad = (n: number) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      };
+
+      const slugify = (value: string): string =>
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "D")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 90);
+
+      const updatePostImagePreview = () => {
+        const src = postImage.value.trim();
+        postImagePreview.src = postImageObjectUrl || src;
+        postImagePreview.style.display = postImageObjectUrl || src ? "block" : "none";
+      };
+
+      const resetPostForm = () => {
+        postMode = "new";
+        editingPostPath = "";
+        postSlugTouched = false;
+        pendingPostImage = null;
+        if (postImageObjectUrl) URL.revokeObjectURL(postImageObjectUrl);
+        postImageObjectUrl = "";
+        postImageFile.value = "";
+        postSelect.value = "";
+        postSlug.value = "";
+        postSlug.readOnly = false;
+        postTitle.value = "";
+        postPublished.value = todayString();
+        postCategory.value = "";
+        postTags.value = "";
+        postImage.value = "";
+        postDescription.value = "";
+        postBody.value = "";
+        postDraft.checked = false;
+        postPinned.checked = false;
+        updatePostImagePreview();
+      };
+
+      const parsePostFile = (raw: string) => {
+        const normalized = raw.replace(/\r\n/g, "\n");
+        const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+        if (!match) return { data: {} as Record<string, string>, body: normalized };
+        const data: Record<string, string> = {};
+        match[1].split("\n").forEach((line) => {
+          const m = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+          if (m) data[m[1]] = m[2].trim();
+        });
+        return { data, body: match[2] };
+      };
+
+      const unquotePostValue = (raw: string): string => {
+        const value = raw.trim();
+        if (
+          (value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))
+        ) {
+          try {
+            return JSON.parse(value) as string;
+          } catch {
+            return value.slice(1, -1);
+          }
+        }
+        return value;
+      };
+
+      const parsePostTags = (raw: string): string[] => {
+        const value = (raw || "").trim();
+        if (!value) return [];
+        if (value.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(value);
+            if (Array.isArray(parsed)) {
+              return parsed.map((t) => String(t).trim()).filter(Boolean);
+            }
+          } catch {
+            // fallback bên dưới
+          }
+          return value
+            .replace(/^\[|\]$/g, "")
+            .split(",")
+            .map((t) => unquotePostValue(t))
+            .filter(Boolean);
+        }
+        return value
+          .split(",")
+          .map((t) => unquotePostValue(t))
+          .filter(Boolean);
+      };
+
+      const fillPostForm = (raw: string) => {
+        const { data, body } = parsePostFile(raw);
+        postTitle.value = unquotePostValue(data.title || "");
+        postPublished.value = (data.published || "").slice(0, 10);
+        postDescription.value = unquotePostValue(data.description || "");
+        postImage.value = unquotePostValue(data.image || "");
+        postCategory.value = unquotePostValue(data.category || "");
+        postTags.value = parsePostTags(data.tags || "").join(", ");
+        postDraft.checked = (data.draft || "false") === "true";
+        postPinned.checked = (data.pinned || "false") === "true";
+        postBody.value = body.replace(/^\n+/, "");
+        updatePostImagePreview();
+      };
+
+      const decodeBase64Utf8 = (base64: string): string => {
+        const binary = atob(base64.replace(/\s/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      };
+
+      const refreshPostList = async (): Promise<void> => {
+        const token = tokenInput.value.trim();
+        if (!token) {
+          setPostState("Cần GitHub token ở mục 1 để tải/sửa bài viết.", "warn");
+          return;
+        }
+        setPostState("Đang tải danh sách bài viết từ GitHub...");
+        try {
+          const listing = (await ghApi(
+            "GET",
+            `/repos/${OWNER}/${REPO}/contents/${POSTS_DIR}?ref=${BRANCH}`,
+            token,
+          )) as Array<{ name: string; type: string }>;
+          availablePosts = listing
+            .filter((item) => item.type === "file" && /\.(md|mdx)$/i.test(item.name))
+            .map((item) => item.name)
+            .sort((a, b) => a.localeCompare(b));
+          const current = postSelect.value;
+          postSelect.innerHTML = "";
+          const blank = document.createElement("option");
+          blank.value = "";
+          blank.textContent = availablePosts.length
+            ? `— Có ${availablePosts.length} bài, chọn bài để sửa —`
+            : "— Chưa có bài viết nào —";
+          postSelect.appendChild(blank);
+          availablePosts.forEach((name) => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name.replace(/\.(md|mdx)$/i, "");
+            postSelect.appendChild(option);
+          });
+          if (current && availablePosts.includes(current)) postSelect.value = current;
+          setPostState(`Đã tải ${availablePosts.length} bài viết.`, "ok");
+        } catch (error) {
+          setPostState(
+            `Không tải được danh sách bài: ${error instanceof Error ? error.message : String(error)}`,
+            "error",
+          );
+        }
+      };
+
+      const openPost = async (name: string): Promise<void> => {
+        const token = tokenInput.value.trim();
+        if (!token) {
+          setPostState("Cần GitHub token ở mục 1 để đọc bài viết.", "error");
+          return;
+        }
+        setPostState(`Đang đọc ${name}...`);
+        try {
+          const data = (await ghApi(
+            "GET",
+            `/repos/${OWNER}/${REPO}/contents/${POSTS_DIR}/${encodeURIComponent(name)}?ref=${BRANCH}`,
+            token,
+          )) as { content?: string };
+          if (!data.content) throw new Error("GitHub không trả về nội dung file.");
+          const raw = decodeBase64Utf8(data.content);
+          postMode = "edit";
+          editingPostPath = `${POSTS_DIR}/${name}`;
+          pendingPostImage = null;
+          if (postImageObjectUrl) URL.revokeObjectURL(postImageObjectUrl);
+          postImageObjectUrl = "";
+          postImageFile.value = "";
+          postSlug.value = name.replace(/\.(md|mdx)$/i, "");
+          postSlug.readOnly = true;
+          fillPostForm(raw);
+          setPostState(`Đang sửa: ${name}`, "ok");
+          $("post-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (error) {
+          setPostState(
+            `Không đọc được bài: ${error instanceof Error ? error.message : String(error)}`,
+            "error",
+          );
+        }
+      };
+
+      $("post-new").addEventListener("click", () => {
+        resetPostForm();
+        setPostState("Đang tạo bài mới.", "");
+        postTitle.focus();
+      });
+
+      $("post-reload").addEventListener("click", () => {
+        void refreshPostList();
+      });
+
+      postSelect.addEventListener("change", () => {
+        const name = postSelect.value;
+        if (name) void openPost(name);
+        else resetPostForm();
+      });
+
+      postTitle.addEventListener("input", () => {
+        if (postMode === "new" && !postSlugTouched) {
+          postSlug.value = slugify(postTitle.value);
+        }
+      });
+
+      postSlug.addEventListener("input", () => {
+        postSlugTouched = true;
+      });
+
+      postImage.addEventListener("input", () => {
+        if (!pendingPostImage) updatePostImagePreview();
+      });
+
+      postImageFile.addEventListener("change", () => {
+        const file = postImageFile.files?.[0] ?? null;
+        pendingPostImage = file;
+        if (postImageObjectUrl) URL.revokeObjectURL(postImageObjectUrl);
+        postImageObjectUrl = file ? URL.createObjectURL(file) : "";
+        updatePostImagePreview();
+        if (file) {
+          setPostState(`Đã chọn ảnh bìa: ${file.name}. Bấm “Lưu bài viết lên GitHub” để tải lên.`, "warn");
+        }
+      });
+
+      $("save-post").addEventListener("click", async () => {
+        if (savingPost) return;
+        const token = tokenInput.value.trim();
+        if (!token) {
+          setPostState("Bạn chưa nhập GitHub token. Nhập token ở mục 1 rồi thử lại.", "error");
+          return;
+        }
+        const title = postTitle.value.trim();
+        if (!title) {
+          setPostState("Chưa nhập tiêu đề bài viết.", "error");
+          return;
+        }
+        const slug = slugify(postSlug.value || title);
+        if (!slug) {
+          setPostState("Tên file (slug) không hợp lệ. Dùng chữ không dấu, số và dấu gạch ngang.", "error");
+          return;
+        }
+        const published = postPublished.value || todayString();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(published)) {
+          setPostState("Ngày đăng phải có dạng YYYY-MM-DD.", "error");
+          return;
+        }
+        const fileName = `${slug}.md`;
+        const targetPath =
+          postMode === "edit" && editingPostPath
+            ? editingPostPath
+            : `${POSTS_DIR}/${fileName}`;
+        if (postMode === "new" && availablePosts.includes(fileName)) {
+          if (!window.confirm(`Bài ${fileName} đã tồn tại. Bạn có muốn ghi đè không?`)) return;
+        }
+
+        savingPost = true;
+        const saveBtn = $<HTMLButtonElement>("save-post");
+        saveBtn.disabled = true;
+        try {
+          const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+          const files: { path: string; bytes: Uint8Array }[] = [];
+          let imagePath = postImage.value.trim();
+          if (pendingPostImage) {
+            const repoPath = `public/assets/images/huong/uploads/post-${slug}-${stamp}.webp`;
+            setPostState(`Đang nén ảnh bìa ${pendingPostImage.name}...`, "warn");
+            const bytes = await compressImage(pendingPostImage, POST_UPLOAD_MAX);
+            files.push({ path: repoPath, bytes });
+            imagePath = `/${repoPath.replace(/^public\//, "")}`;
+            postImage.value = imagePath;
+          }
+          const tags = postTags.value
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean);
+          const body = postBody.value.replace(/\r\n/g, "\n").trim();
+          const markdown = [
+            "---",
+            `title: ${JSON.stringify(title)}`,
+            `published: ${published}`,
+            `description: ${JSON.stringify(postDescription.value.trim())}`,
+            `image: ${JSON.stringify(imagePath)}`,
+            `tags: ${JSON.stringify(tags)}`,
+            `category: ${JSON.stringify(postCategory.value.trim())}`,
+            'lang: "vi"',
+            `author: ${JSON.stringify(state.profile.name || "Hướng Nguyễn")}`,
+            `pinned: ${postPinned.checked ? "true" : "false"}`,
+            `draft: ${postDraft.checked ? "true" : "false"}`,
+            "---",
+            "",
+            body,
+            "",
+          ].join("\n");
+          files.push({ path: targetPath, bytes: new TextEncoder().encode(markdown) });
+
+          setPostState("Đang tạo commit bài viết trên GitHub...", "warn");
+          const isNew = postMode === "new";
+          const commitSha = await commitFiles(
+            files,
+            `feat(blog): ${isNew ? "thêm" : "cập nhật"} bài "${title}"`,
+            token,
+          );
+
+          postMode = "edit";
+          editingPostPath = targetPath;
+          postSlug.value = slug;
+          postSlug.readOnly = true;
+          pendingPostImage = null;
+          if (postImageObjectUrl) URL.revokeObjectURL(postImageObjectUrl);
+          postImageObjectUrl = "";
+          postImageFile.value = "";
+          updatePostImagePreview();
+          await refreshPostList();
+          postSelect.value = targetPath.split("/").pop() || fileName;
+          setPostState(
+            `Đã lưu bài "${title}" (commit ${commitSha.slice(0, 7)}). Cloudflare sẽ tự build & deploy.`,
+            "ok",
+          );
+          setStatus(`Đã lưu bài viết "${title}" lên GitHub (commit ${commitSha.slice(0, 7)}).`, "ok");
+        } catch (error) {
+          setPostState(
+            `Lưu bài thất bại: ${error instanceof Error ? error.message : String(error)}`,
+            "error",
+          );
+        } finally {
+          savingPost = false;
+          saveBtn.disabled = false;
+        }
+      });
+
+      resetPostForm();
+      if (tokenInput.value.trim()) void refreshPostList();
 
       renderFields();
     </script>

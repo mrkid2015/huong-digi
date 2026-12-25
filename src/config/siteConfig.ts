@@ -105,8 +105,9 @@ export const siteConfig: SiteConfig = {
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
 			type: "image",
-			value: "assets/images/huong/logo.png",
-			valueDark: "assets/images/huong/logo.png",
+			// Đổi tại /admin/ (mục Thương hiệu, nền & bìa) hoặc sửa branding.logo trong src/data/siteContent.json.
+			value: siteContent.branding.logo,
+			valueDark: siteContent.branding.logo,
 			alt: "Hướng Nguyễn",
 		},
 		// 导航栏标题
