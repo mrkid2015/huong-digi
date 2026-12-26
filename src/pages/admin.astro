@@ -706,7 +706,31 @@
         width: 110px;
       }
       .posts-table .col-actions {
-        width: 90px;
+        width: 170px;
+      }
+      .token-check {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin: 0 0 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--wp-border);
+        border-radius: 2px;
+        background: #f6f7f7;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      .token-check[hidden] {
+        display: none;
+      }
+      .token-check .token-line.ok {
+        color: #005c17;
+      }
+      .token-check .token-line.bad {
+        color: #8a1a1c;
+      }
+      .token-check .token-line.warn {
+        color: #6d4500;
       }
       .post-editor {
         display: grid;
@@ -1102,7 +1126,7 @@
                   </tr>
                 </thead>
                 <tbody id="post-list-body">
-                  <tr><td colspan="4" class="empty-row">Nhập GitHub token ở mục Cài đặt để tải danh sách bài viết.</td></tr>
+                  <tr><td colspan="4" class="empty-row">Đang tải danh sách bài viết từ GitHub…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1177,6 +1201,7 @@
                   <p id="post-state" class="post-state"></p>
                   <p class="hint" style="margin: 8px 0 0">
                     Nội dung Markdown + frontmatter được commit trực tiếp lên GitHub. Cloudflare tự build sau 1–3 phút.
+                    <a id="post-github-link" href="https://github.com/mrkid2015/huong-digi/tree/master/src/content/posts" target="_blank" rel="noopener noreferrer">Mở thư mục bài viết trên GitHub ↗</a>
                   </p>
                 </div>
               </div>
@@ -1533,8 +1558,11 @@
               </div>
               <div class="panel-body">
                 <p class="hint">
-                  Cần GitHub Personal Access Token (fine-grained) chỉ cấp quyền <strong>Contents: Read and write</strong> cho repo
-                  <code>mrkid2015/huong-digi</code>. Token chỉ lưu trong trình duyệt của bạn (localStorage), không nằm trong mã nguồn.
+                  Cần GitHub Personal Access Token có quyền ghi repo <code>mrkid2015/huong-digi</code>.
+                  <strong>Fine-grained token:</strong> Repository access → <em>Only select repositories</em> → chọn
+                  <code>mrkid2015/huong-digi</code>; Repository permissions → <strong>Contents: Read and write</strong>
+                  (Metadata tự động Read-only). <strong>Token classic:</strong> tick scope <code>repo</code>.
+                  Token chỉ lưu trong trình duyệt của bạn (localStorage), không nằm trong mã nguồn.
                 </p>
                 <div class="field">
                   <label for="gh-token">GitHub token</label>
@@ -1542,16 +1570,19 @@
                 </div>
                 <div class="save-bar">
                   <button class="btn btn-primary" type="button" id="save-token">Lưu token vào trình duyệt</button>
+                  <button class="btn" type="button" id="check-token">Kiểm tra token &amp; quyền</button>
                   <button class="btn btn-danger" type="button" id="clear-token">Xoá token</button>
                   <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo token ↗</a>
                 </div>
+                <div id="token-check" class="token-check" role="status" aria-live="polite" hidden></div>
                 <details>
-                  <summary>Hướng dẫn tạo token nhanh</summary>
+                  <summary>Hướng dẫn tạo / sửa quyền token</summary>
                   <ol>
-                    <li>Vào <em>Fine-grained tokens</em> → <em>Generate new token</em>.</li>
+                    <li>Vào <em>Fine-grained tokens</em> → <em>Generate new token</em> (hoặc bấm <em>Edit</em> ở token đã tạo).</li>
                     <li>Repository access: <strong>Only select repositories</strong> → chọn <code>mrkid2015/huong-digi</code>.</li>
                     <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong> (Metadata sẽ tự có Read-only).</li>
-                    <li>Tạo token, copy dán vào ô trên rồi bấm “Lưu token vào trình duyệt”.</li>
+                    <li>Lưu token, copy dán vào ô trên rồi bấm “Lưu token vào trình duyệt” và “Kiểm tra token &amp; quyền”.</li>
+                    <li>Token classic cũng dùng được: chỉ cần tick scope <code>repo</code>.</li>
                   </ol>
                 </details>
               </div>
@@ -1838,11 +1869,24 @@
         const tokenEl = document.getElementById("gh-token") as HTMLInputElement | null;
         const hasToken = Boolean(tokenEl?.value.trim());
         const dashToken = document.getElementById("dash-token");
-        if (dashToken) dashToken.textContent = hasToken ? "Đã kết nối" : "Chưa kết nối";
+        if (dashToken) {
+          dashToken.textContent = hasToken ? (tokenLogin ? `@${tokenLogin}` : "Đã lưu token") : "Chưa kết nối";
+        }
         const tokenBadge = document.getElementById("token-badge");
         if (tokenBadge) {
-          tokenBadge.textContent = hasToken ? "Đã có token trong trình duyệt" : "Chưa lưu token";
-          tokenBadge.className = `pill ${hasToken ? "on" : "off"}`;
+          if (!hasToken) {
+            tokenBadge.textContent = "Chưa lưu token";
+            tokenBadge.className = "pill off";
+          } else if (tokenCanWrite === true) {
+            tokenBadge.textContent = `Token hợp lệ${tokenLogin ? ` · @${tokenLogin}` : ""} · ghi được`;
+            tokenBadge.className = "pill on";
+          } else if (tokenCanWrite === false) {
+            tokenBadge.textContent = "Token thiếu quyền ghi";
+            tokenBadge.className = "pill off";
+          } else {
+            tokenBadge.textContent = "Đã lưu token trong trình duyệt";
+            tokenBadge.className = "pill on";
+          }
         }
       };
 
@@ -1931,20 +1975,58 @@
 
       // Token
       const tokenInput = $<HTMLInputElement>("gh-token");
+      let tokenCanWrite: boolean | null = null;
+      let tokenLogin = "";
+      const tokenCheckBox = document.getElementById("token-check");
+      const renderTokenCheck = (items: { kind: "ok" | "bad" | "warn"; text: string }[]) => {
+        if (!tokenCheckBox) return;
+        tokenCheckBox.replaceChildren();
+        if (!items.length) {
+          tokenCheckBox.hidden = true;
+          return;
+        }
+        tokenCheckBox.hidden = false;
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = `token-line ${item.kind}`;
+          row.textContent = `${item.kind === "ok" ? "✓" : item.kind === "bad" ? "✗" : "•"} ${item.text}`;
+          tokenCheckBox.appendChild(row);
+        });
+      };
       try {
         tokenInput.value = localStorage.getItem(TOKEN_KEY) || "";
       } catch {
         // localStorage có thể bị chặn
       }
-      tokenInput.addEventListener("input", updateDashboards);
-      $("save-token").addEventListener("click", () => {
+      tokenInput.addEventListener("input", () => {
+        tokenCanWrite = null;
+        tokenLogin = "";
+        updateDashboards();
+      });
+      $("save-token").addEventListener("click", async () => {
+        const token = tokenInput.value.trim();
+        tokenInput.value = token;
+        tokenCanWrite = null;
+        tokenLogin = "";
         try {
-          localStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
-          setStatus(tokenInput.value.trim() ? "Đã lưu token vào trình duyệt." : "Token trống.", tokenInput.value.trim() ? "ok" : "warn");
+          if (token) localStorage.setItem(TOKEN_KEY, token);
+          else localStorage.removeItem(TOKEN_KEY);
         } catch {
-          setStatus("Trình duyệt không cho lưu localStorage. Token vẫn dùng được trong phiên này.", "warn");
+          // Trình duyệt chặn localStorage: token vẫn dùng được trong phiên này.
         }
         updateDashboards();
+        if (!token) {
+          renderTokenCheck([{ kind: "warn", text: "Chưa có token. Dán token GitHub rồi bấm lưu." }]);
+          setStatus("Token trống.", "warn");
+          void refreshPostList();
+          return;
+        }
+        setStatus("Đã lưu token vào trình duyệt. Đang kiểm tra quyền GitHub...");
+        await refreshPostList();
+        await validateToken(true);
+      });
+      $("check-token").addEventListener("click", () => {
+        void validateToken(true);
       });
       $("clear-token").addEventListener("click", () => {
         try {
@@ -1953,17 +2035,21 @@
           // ignore
         }
         tokenInput.value = "";
+        tokenCanWrite = null;
+        tokenLogin = "";
+        renderTokenCheck([
+          { kind: "warn", text: "Đã xoá token khỏi trình duyệt. Danh sách bài vẫn xem được ở chế độ công khai." },
+        ]);
         updateDashboards();
         setStatus("Đã xoá token khỏi trình duyệt.", "ok");
+        void refreshPostList();
       });
 
       // Tải lại dữ liệu mới nhất từ GitHub
       $("load-remote").addEventListener("click", async () => {
         setStatus("Đang tải dữ liệu mới nhất từ GitHub...");
         try {
-          const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const remote = (await res.json()) as SiteData;
+          const remote = JSON.parse(await fetchRawText(JSON_PATH)) as SiteData;
           state = {
             ...remote,
             branding: remote.branding ?? clone(seed.branding),
@@ -2036,41 +2122,209 @@
         return new Uint8Array(await blob.arrayBuffer());
       };
 
-      const ghApi = async (method: string, apiPath: string, token: string, body?: unknown): Promise<any> => {
-        const res = await fetch(`https://api.github.com${apiPath}`, {
-          method,
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            ...(body ? { "Content-Type": "application/json" } : {}),
-          },
-          body: body ? JSON.stringify(body) : undefined,
-        });
-        if (!res.ok) {
-          const text = await res.text();
-          let detail = text;
-          try {
-            const json = JSON.parse(text) as { message?: string };
-            detail = json.message || text;
-          } catch {
-            // keep text
+      type GhFailure = Error & { status?: number; accepted?: string; path?: string };
+
+      const ghHint = (error: unknown): string => {
+        const err = error as GhFailure;
+        const status = err?.status ?? 0;
+        const raw = error instanceof Error ? error.message : String(error);
+        const extra: string[] = [];
+        if (status === 401) {
+          extra.push("Token GitHub không hợp lệ hoặc đã hết hạn — tạo token mới rồi dán lại ở Cài đặt.");
+        } else if (status === 403) {
+          if (/rate limit/i.test(raw)) {
+            extra.push("GitHub đang giới hạn tần suất gọi API, thử lại sau ít phút.");
+          } else if (/Resource not accessible by personal access token/i.test(raw)) {
+            extra.push(
+              "Token fine-grained chưa được cấp quyền cho repo mrkid2015/huong-digi. Mở token → Repository access chọn Only select repositories → mrkid2015/huong-digi; Repository permissions → Contents: Read and write (Metadata: Read-only tự động). Token classic cần scope repo.",
+            );
+          } else if (/protected branch|not authorized|refusing|hook/i.test(raw)) {
+            extra.push(
+              "Nhánh master có thể đang bật bảo vệ (branch protection/ruleset); tắt yêu cầu Pull Request hoặc dùng token có quyền ghi trực tiếp.",
+            );
+          } else {
+            extra.push("GitHub từ chối thao tác (403). Kiểm tra token còn hạn, đúng repo và có quyền Contents: Read and write.");
           }
-          throw new Error(`GitHub API ${res.status}: ${detail}`);
+        } else if (status === 404) {
+          extra.push("Không tìm thấy repo/file hoặc token không có quyền truy cập repo này.");
+        } else if (status === 409 || status === 422) {
+          extra.push("Dữ liệu trên GitHub vừa thay đổi hoặc nhánh bị bảo vệ — bấm Tải lại rồi thử lại.");
         }
-        return res.json();
+        if (err?.accepted) extra.push(`Quyền GitHub yêu cầu: ${err.accepted}.`);
+        return extra.join(" ");
       };
 
-      const commitFiles = async (
+      const formatGhError = (error: unknown): string => {
+        const raw = error instanceof Error ? error.message : String(error);
+        const hint = ghHint(error);
+        return hint ? `${raw} — ${hint}` : raw;
+      };
+
+      const ghApi = async (method: string, apiPath: string, token: string | null, body?: unknown): Promise<any> => {
+        const headers: Record<string, string> = {
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        if (body !== undefined) headers["Content-Type"] = "application/json";
+        let res: Response;
+        try {
+          res = await fetch(`https://api.github.com${apiPath}`, {
+            method,
+            headers,
+            body: body !== undefined ? JSON.stringify(body) : undefined,
+            cache: "no-store",
+          });
+        } catch (error) {
+          const err = new Error(
+            `Không kết nối được GitHub API: ${error instanceof Error ? error.message : String(error)}`,
+          ) as GhFailure;
+          err.status = 0;
+          err.path = apiPath;
+          throw err;
+        }
+        const text = await res.text();
+        let data: any = null;
+        if (text) {
+          try {
+            data = JSON.parse(text);
+          } catch {
+            data = null;
+          }
+        }
+        if (!res.ok) {
+          const detail =
+            (data && typeof data === "object" && typeof data.message === "string" ? data.message : text) ||
+            `HTTP ${res.status}`;
+          const err = new Error(`GitHub API ${res.status}: ${detail}`) as GhFailure;
+          err.status = res.status;
+          err.accepted = res.headers.get("x-accepted-github-permissions") || "";
+          err.path = apiPath;
+          throw err;
+        }
+        return data;
+      };
+
+      /** GET ưu tiên dùng token; nếu token thiếu quyền thì thử lại công khai (repo public). */
+      const ghRead = async (apiPath: string, token: string): Promise<{ data: any; publicFallback: boolean }> => {
+        if (token) {
+          try {
+            return { data: await ghApi("GET", apiPath, token), publicFallback: false };
+          } catch (error) {
+            const status = (error as GhFailure).status ?? 0;
+            if (status !== 401 && status !== 403) throw error;
+            try {
+              return { data: await ghApi("GET", apiPath, null), publicFallback: true };
+            } catch {
+              throw error;
+            }
+          }
+        }
+        return { data: await ghApi("GET", apiPath, null), publicFallback: true };
+      };
+
+      const encodeGhPath = (path: string): string => path.split("/").map(encodeURIComponent).join("/");
+
+      const rawRepoUrl = (path: string): string =>
+        `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodeGhPath(path)}?t=${Date.now()}`;
+
+      const fetchRawText = async (path: string): Promise<string> => {
+        const res = await fetch(rawRepoUrl(path), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} khi tải ${path}`);
+        return res.text();
+      };
+
+      const validateToken = async (announce = true): Promise<void> => {
+        const token = tokenInput.value.trim();
+        if (!token) {
+          tokenCanWrite = null;
+          tokenLogin = "";
+          renderTokenCheck([{ kind: "warn", text: "Chưa có token. Dán token GitHub rồi bấm “Lưu token vào trình duyệt”." }]);
+          updateDashboards();
+          return;
+        }
+        renderTokenCheck([{ kind: "warn", text: "Đang kiểm tra token & quyền với GitHub..." }]);
+        if (announce) setStatus("Đang kiểm tra token GitHub...");
+        const lines: { kind: "ok" | "bad" | "warn"; text: string }[] = [];
+        const rawMsg = (error: unknown) => (error instanceof Error ? error.message : String(error));
+        let firstFailure: unknown = null;
+        let login = "";
+        try {
+          const user = await ghApi("GET", "/user", token);
+          login = String(user?.login || "");
+          tokenLogin = login;
+          lines.push({ kind: "ok", text: `Token hợp lệ — tài khoản @${login || "?"}` });
+        } catch (error) {
+          tokenCanWrite = false;
+          tokenLogin = "";
+          lines.push({ kind: "bad", text: `Token không dùng được: ${rawMsg(error)}` });
+          const hint = ghHint(error);
+          if (hint) lines.push({ kind: "warn", text: hint });
+          renderTokenCheck(lines);
+          updateDashboards();
+          if (announce) setStatus("Token GitHub không hợp lệ hoặc đã hết hạn.", "error");
+          return;
+        }
+        try {
+          const repo = await ghApi("GET", `/repos/${OWNER}/${REPO}`, token);
+          const branchNote =
+            repo?.default_branch && repo.default_branch !== BRANCH ? ` (nhánh mặc định: ${repo.default_branch})` : "";
+          lines.push({
+            kind: "ok",
+            text: `Truy cập repo ${repo?.full_name || `${OWNER}/${REPO}`}${repo?.private ? " (private)" : ""}${branchNote}`,
+          });
+        } catch (error) {
+          firstFailure ??= error;
+          lines.push({ kind: "bad", text: `Không truy cập được repo ${OWNER}/${REPO}: ${rawMsg(error)}` });
+        }
+        try {
+          await ghApi("GET", `/repos/${OWNER}/${REPO}/contents/${encodeGhPath(JSON_PATH)}?ref=${BRANCH}`, token);
+          lines.push({ kind: "ok", text: "Đọc nội dung repo: OK" });
+        } catch (error) {
+          firstFailure ??= error;
+          lines.push({ kind: "bad", text: `Đọc nội dung thất bại: ${rawMsg(error)}` });
+        }
+        try {
+          await ghApi("POST", `/repos/${OWNER}/${REPO}/git/blobs`, token, {
+            content: "huong-admin-permission-check",
+            encoding: "utf-8",
+          });
+          tokenCanWrite = true;
+          lines.push({ kind: "ok", text: "Quyền ghi (Contents: Read and write): OK — lưu bài & nội dung được." });
+        } catch (error) {
+          tokenCanWrite = false;
+          firstFailure ??= error;
+          lines.push({ kind: "bad", text: `Quyền ghi thất bại: ${rawMsg(error)}` });
+        }
+        if (firstFailure) {
+          const hint = ghHint(firstFailure);
+          if (hint) lines.push({ kind: "warn", text: hint });
+        }
+        renderTokenCheck(lines);
+        updateDashboards();
+        if (announce) {
+          setStatus(
+            tokenCanWrite
+              ? "Token hợp lệ, có quyền đọc & ghi repo."
+              : "Token chưa đủ quyền đọc/ghi repo — xem chi tiết ở khung kiểm tra.",
+            tokenCanWrite ? "ok" : "error",
+          );
+        }
+      };
+
+      type CommitResult = { sha: string; via: "git" | "contents" };
+
+      const commitViaGitData = async (
         files: { path: string; bytes: Uint8Array }[],
         message: string,
         token: string,
-      ): Promise<string> => {
+      ): Promise<CommitResult> => {
         const repoPath = `/repos/${OWNER}/${REPO}`;
         const refData = await ghApi("GET", `${repoPath}/git/ref/heads/${BRANCH}`, token);
-        const parentSha = refData.object.sha as string;
+        const parentSha = refData?.object?.sha as string;
+        if (!parentSha) throw new Error(`Không đọc được nhánh ${BRANCH}.`);
         const parentCommit = await ghApi("GET", `${repoPath}/git/commits/${parentSha}`, token);
-        const baseTree = parentCommit.tree.sha as string;
+        const baseTree = parentCommit?.tree?.sha as string;
         const treeEntries: { path: string; mode: string; type: string; sha: string }[] = [];
         for (const file of files) {
           const blob = await ghApi("POST", `${repoPath}/git/blobs`, token, {
@@ -2092,7 +2346,54 @@
           sha: newCommit.sha,
           force: false,
         });
-        return newCommit.sha as string;
+        return { sha: newCommit.sha as string, via: "git" };
+      };
+
+      /**
+       * Dự phòng bằng Contents API (PUT /contents/{path}) — tương thích fine-grained PAT
+       * ngay cả khi Git Data API bị từ chối. Mỗi file là một commit tuần tự.
+       */
+      const commitViaContents = async (
+        files: { path: string; bytes: Uint8Array }[],
+        message: string,
+        token: string,
+      ): Promise<CommitResult> => {
+        let lastSha = "";
+        for (const file of files) {
+          const contentsPath = `/repos/${OWNER}/${REPO}/contents/${encodeGhPath(file.path)}`;
+          let existingSha: string | undefined;
+          try {
+            const existing = await ghApi("GET", `${contentsPath}?ref=${BRANCH}`, token);
+            if (existing && typeof existing.sha === "string") existingSha = existing.sha;
+          } catch (error) {
+            if ((error as GhFailure).status !== 404) throw error;
+          }
+          const body: { message: string; content: string; branch: string; sha?: string } = {
+            message,
+            content: bytesToBase64(file.bytes),
+            branch: BRANCH,
+          };
+          if (existingSha) body.sha = existingSha;
+          const result = await ghApi("PUT", contentsPath, token, body);
+          lastSha = (result?.commit?.sha as string) || lastSha;
+        }
+        if (!lastSha) throw new Error("GitHub không trả về commit SHA.");
+        return { sha: lastSha, via: "contents" };
+      };
+
+      const commitFiles = async (
+        files: { path: string; bytes: Uint8Array }[],
+        message: string,
+        token: string,
+      ): Promise<CommitResult> => {
+        try {
+          return await commitViaGitData(files, message, token);
+        } catch (gitError) {
+          const status = (gitError as GhFailure).status ?? 0;
+          if (status === 401) throw gitError;
+          if (![403, 404, 409, 422].includes(status)) throw gitError;
+          return await commitViaContents(files, message, token);
+        }
       };
 
       $("save-all").addEventListener("click", async () => {
@@ -2156,7 +2457,7 @@
           files.push({ path: JSON_PATH, bytes: new TextEncoder().encode(jsonText) });
 
           setStatus("Đang tạo commit trên GitHub...");
-          const commitSha = await commitFiles(files, "feat(content): cập nhật nội dung từ trang quản trị", token);
+          const commit = await commitFiles(files, "feat(content): cập nhật nội dung từ trang quản trị", token);
 
           pendingDesktop = null;
           pendingMobile = null;
@@ -2171,12 +2472,13 @@
           $<HTMLInputElement>("avatar-file").value = "";
           $<HTMLInputElement>("logo-file").value = "";
           renderFields();
+          const viaNote = commit.via === "contents" ? " (qua Contents API)" : "";
           setStatus(
-            `Đã lưu lên GitHub (commit ${commitSha.slice(0, 7)}). Cloudflare sẽ tự build và deploy trong 1–3 phút.`,
+            `Đã lưu lên GitHub (commit ${commit.sha.slice(0, 7)}${viaNote}). Cloudflare sẽ tự build và deploy trong 1–3 phút.`,
             "ok",
           );
         } catch (error) {
-          setStatus(`Lưu thất bại: ${error instanceof Error ? error.message : String(error)}`, "error");
+          setStatus(`Lưu thất bại: ${formatGhError(error)}`, "error");
         } finally {
           saving = false;
           saveBtns.forEach((btn) => {
@@ -2274,6 +2576,11 @@
           modeBadge.textContent = "Bài mới";
           modeBadge.className = "pill off";
         }
+        const ghLink = document.getElementById("post-github-link") as HTMLAnchorElement | null;
+        if (ghLink) {
+          ghLink.href = `https://github.com/${OWNER}/${REPO}/tree/${BRANCH}/${POSTS_DIR}`;
+          ghLink.textContent = "Mở thư mục bài viết trên GitHub ↗";
+        }
       };
 
       const parsePostFile = (raw: string) => {
@@ -2348,6 +2655,35 @@
         return new TextDecoder().decode(bytes);
       };
 
+      type PostMeta = { title: string; published: string; draft: boolean; category: string };
+      const postMeta = new Map<string, PostMeta>();
+
+      const formatPostDate = (iso: string): string => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : iso || "—";
+      };
+
+      const readPostMeta = (raw: string, fallbackName: string): PostMeta => {
+        const { data } = parsePostFile(raw);
+        return {
+          title: unquotePostValue(data.title || "") || fallbackName.replace(/\.(md|mdx)$/i, ""),
+          published: (data.published || "").slice(0, 10),
+          draft: (data.draft || "false") === "true",
+          category: unquotePostValue(data.category || ""),
+        };
+      };
+
+      const loadPostMeta = async (name: string): Promise<PostMeta | null> => {
+        try {
+          return readPostMeta(await fetchRawText(`${POSTS_DIR}/${name}`), name);
+        } catch {
+          return null;
+        }
+      };
+
+      const postDisplayTitle = (name: string): string =>
+        postMeta.get(name)?.title || name.replace(/\.(md|mdx)$/i, "");
+
       const renderPostTable = () => {
         const body = document.getElementById("post-list-body");
         const dashBody = document.getElementById("dash-post-list");
@@ -2370,37 +2706,51 @@
             const td = document.createElement("td");
             td.colSpan = 2;
             td.className = "empty-row";
-            td.textContent = "Chưa có bài viết.";
+            td.textContent = postSelect.dataset.loaded === "1" ? "Chưa có bài viết." : "Chưa tải danh sách bài viết.";
             tr.appendChild(td);
             dashBody.appendChild(tr);
           }
           return;
         }
         availablePosts.forEach((name) => {
+          const meta = postMeta.get(name);
+          const displayTitle = postDisplayTitle(name);
+          const statusText = meta ? (meta.draft ? "Bản nháp" : "Đã đăng") : "Trên GitHub";
+          const statusClass = meta ? (meta.draft ? "warn" : "on") : "off";
           if (body) {
             const tr = document.createElement("tr");
             const tdTitle = document.createElement("td");
             const title = document.createElement("span");
             title.className = "row-title";
-            title.textContent = name.replace(/\.(md|mdx)$/i, "");
+            title.textContent = displayTitle;
             const sub = document.createElement("span");
             sub.className = "row-sub";
-            sub.textContent = `${POSTS_DIR}/${name}`;
+            sub.textContent = `${POSTS_DIR}/${name}${meta?.category ? ` · ${meta.category}` : ""}`;
             tdTitle.append(title, sub);
             const tdStatus = document.createElement("td");
             const pill = document.createElement("span");
-            pill.className = "pill";
-            pill.textContent = "Trên GitHub";
+            pill.className = `pill ${statusClass}`;
+            pill.textContent = statusText;
             tdStatus.appendChild(pill);
             const tdDate = document.createElement("td");
-            tdDate.textContent = "—";
+            tdDate.textContent = meta?.published ? formatPostDate(meta.published) : "—";
             const tdActions = document.createElement("td");
+            const actions = document.createElement("div");
+            actions.className = "row-actions";
             const edit = document.createElement("button");
             edit.type = "button";
             edit.className = "btn btn-link";
             edit.dataset.editPost = name;
             edit.textContent = "Sửa";
-            tdActions.appendChild(edit);
+            actions.appendChild(edit);
+            const view = document.createElement("a");
+            view.className = "btn btn-link";
+            view.href = `https://github.com/${OWNER}/${REPO}/edit/${BRANCH}/${POSTS_DIR}/${encodeURIComponent(name)}`;
+            view.target = "_blank";
+            view.rel = "noopener noreferrer";
+            view.textContent = "Sửa trên GitHub ↗";
+            actions.appendChild(view);
+            tdActions.appendChild(actions);
             tr.append(tdTitle, tdStatus, tdDate, tdActions);
             body.appendChild(tr);
           }
@@ -2409,8 +2759,13 @@
             const tdTitle = document.createElement("td");
             const title = document.createElement("span");
             title.className = "row-title";
-            title.textContent = name.replace(/\.(md|mdx)$/i, "");
-            tdTitle.appendChild(title);
+            title.textContent = displayTitle;
+            const sub = document.createElement("span");
+            sub.className = "row-sub";
+            sub.textContent = meta
+              ? `${statusText}${meta.published ? ` · ${formatPostDate(meta.published)}` : ""}`
+              : "Trên GitHub";
+            tdTitle.append(title, sub);
             const tdActions = document.createElement("td");
             const edit = document.createElement("button");
             edit.type = "button";
@@ -2427,23 +2782,30 @@
       const refreshPostList = async (): Promise<void> => {
         const token = tokenInput.value.trim();
         const dashPosts = document.getElementById("dash-posts");
-        if (!token) {
-          setPostState("Cần GitHub token ở mục Cài đặt để tải/sửa bài viết.", "warn");
-          if (dashPosts) dashPosts.textContent = "–";
-          renderPostTable();
-          return;
-        }
         setPostState("Đang tải danh sách bài viết từ GitHub...");
         try {
-          const listing = (await ghApi(
-            "GET",
+          const { data, publicFallback } = await ghRead(
             `/repos/${OWNER}/${REPO}/contents/${POSTS_DIR}?ref=${BRANCH}`,
             token,
-          )) as Array<{ name: string; type: string }>;
-          availablePosts = listing
+          );
+          const listing = Array.isArray(data) ? (data as Array<{ name: string; type: string }>) : [];
+          const names = listing
             .filter((item) => item.type === "file" && /\.(md|mdx)$/i.test(item.name))
-            .map((item) => item.name)
-            .sort((a, b) => a.localeCompare(b));
+            .map((item) => item.name);
+          postMeta.clear();
+          await Promise.all(
+            names.map(async (name) => {
+              const meta = await loadPostMeta(name);
+              if (meta) postMeta.set(name, meta);
+            }),
+          );
+          names.sort((a, b) => {
+            const da = postMeta.get(a)?.published || "";
+            const db = postMeta.get(b)?.published || "";
+            if (da !== db) return db.localeCompare(da);
+            return a.localeCompare(b);
+          });
+          availablePosts = names;
           const current = postSelect.value;
           postSelect.innerHTML = "";
           const blank = document.createElement("option");
@@ -2455,39 +2817,57 @@
           availablePosts.forEach((name) => {
             const option = document.createElement("option");
             option.value = name;
-            option.textContent = name.replace(/\.(md|mdx)$/i, "");
+            option.textContent = postDisplayTitle(name);
+            option.title = name;
             postSelect.appendChild(option);
           });
           if (current && availablePosts.includes(current)) postSelect.value = current;
           postSelect.dataset.loaded = "1";
           renderPostTable();
           if (dashPosts) dashPosts.textContent = String(availablePosts.length);
-          setPostState(`Đã tải ${availablePosts.length} bài viết.`, "ok");
+          if (publicFallback) {
+            setPostState(
+              token
+                ? `Đã tải ${availablePosts.length} bài ở chế độ đọc công khai (token chưa đủ quyền đọc repo). Có thể mở bài cũ để sửa, nhưng cần token có Contents: Read and write để lưu.`
+                : `Đã tải ${availablePosts.length} bài ở chế độ đọc công khai. Nhập GitHub token ở Cài đặt để lưu thay đổi.`,
+              "warn",
+            );
+          } else {
+            setPostState(`Đã tải ${availablePosts.length} bài viết.`, "ok");
+          }
         } catch (error) {
           if (dashPosts) dashPosts.textContent = "!";
-          setPostState(
-            `Không tải được danh sách bài: ${error instanceof Error ? error.message : String(error)}`,
-            "error",
-          );
+          postSelect.dataset.loaded = "";
+          renderPostTable();
+          setPostState(`Không tải được danh sách bài: ${formatGhError(error)}`, "error");
         }
       };
 
       const openPost = async (name: string): Promise<void> => {
         const token = tokenInput.value.trim();
-        if (!token) {
-          setPostState("Cần GitHub token ở mục Cài đặt để đọc bài viết.", "error");
-          goToSection("settings");
-          return;
-        }
         setPostState(`Đang đọc ${name}...`);
         try {
-          const data = (await ghApi(
-            "GET",
-            `/repos/${OWNER}/${REPO}/contents/${POSTS_DIR}/${encodeURIComponent(name)}?ref=${BRANCH}`,
-            token,
-          )) as { content?: string };
-          if (!data.content) throw new Error("GitHub không trả về nội dung file.");
-          const raw = decodeBase64Utf8(data.content);
+          let raw = "";
+          let publicRead = false;
+          try {
+            const { data, publicFallback } = await ghRead(
+              `/repos/${OWNER}/${REPO}/contents/${POSTS_DIR}/${encodeURIComponent(name)}?ref=${BRANCH}`,
+              token,
+            );
+            if (!data || typeof data.content !== "string" || !data.content) {
+              throw new Error("GitHub không trả về nội dung file.");
+            }
+            raw = decodeBase64Utf8(data.content);
+            publicRead = publicFallback;
+          } catch (apiError) {
+            // Đọc trực tiếp raw.githubusercontent.com (không cần token) — vẫn mở được bài cũ khi token thiếu quyền.
+            try {
+              raw = await fetchRawText(`${POSTS_DIR}/${name}`);
+              publicRead = true;
+            } catch {
+              throw apiError;
+            }
+          }
           postMode = "edit";
           editingPostPath = `${POSTS_DIR}/${name}`;
           pendingPostImage = null;
@@ -2497,20 +2877,29 @@
           postSlug.value = name.replace(/\.(md|mdx)$/i, "");
           postSlug.readOnly = true;
           fillPostForm(raw);
+          const meta = readPostMeta(raw, name);
+          postMeta.set(name, meta);
           const editorTitle = document.getElementById("post-editor-title");
           if (editorTitle) editorTitle.textContent = "Sửa bài viết";
           const modeBadge = document.getElementById("post-mode-badge");
           if (modeBadge) {
-            modeBadge.textContent = name;
-            modeBadge.className = "pill on";
+            modeBadge.textContent = meta.draft ? `${name} · nháp` : name;
+            modeBadge.className = `pill ${meta.draft ? "warn" : "on"}`;
           }
-          setPostState(`Đang sửa: ${name}`, "ok");
+          const ghLink = document.getElementById("post-github-link") as HTMLAnchorElement | null;
+          if (ghLink) {
+            ghLink.href = `https://github.com/${OWNER}/${REPO}/edit/${BRANCH}/${POSTS_DIR}/${encodeURIComponent(name)}`;
+            ghLink.textContent = "Sửa trực tiếp trên GitHub ↗";
+          }
+          setPostState(
+            publicRead
+              ? `Đang sửa: ${name} (đọc công khai${token ? " — token chưa đủ quyền đọc repo" : " — chưa có token"}; cần token Contents: Read and write để lưu)`
+              : `Đang sửa: ${name}`,
+            publicRead ? "warn" : "ok",
+          );
           $("post-panel").scrollIntoView({ behavior: "smooth", block: "start" });
         } catch (error) {
-          setPostState(
-            `Không đọc được bài: ${error instanceof Error ? error.message : String(error)}`,
-            "error",
-          );
+          setPostState(`Không đọc được bài: ${formatGhError(error)}`, "error");
         }
       };
 
@@ -2629,7 +3018,7 @@
 
           setPostState("Đang tạo commit bài viết trên GitHub...", "warn");
           const isNew = postMode === "new";
-          const commitSha = await commitFiles(
+          const commit = await commitFiles(
             files,
             `feat(blog): ${isNew ? "thêm" : "cập nhật"} bài "${title}"`,
             token,
@@ -2654,15 +3043,12 @@
             modeBadge.className = "pill on";
           }
           setPostState(
-            `Đã lưu bài "${title}" (commit ${commitSha.slice(0, 7)}). Cloudflare sẽ tự build & deploy.`,
+            `Đã lưu bài "${title}" (commit ${commit.sha.slice(0, 7)}). Cloudflare sẽ tự build & deploy.`,
             "ok",
           );
-          setStatus(`Đã lưu bài viết "${title}" lên GitHub (commit ${commitSha.slice(0, 7)}).`, "ok");
+          setStatus(`Đã lưu bài viết "${title}" lên GitHub (commit ${commit.sha.slice(0, 7)}).`, "ok");
         } catch (error) {
-          setPostState(
-            `Lưu bài thất bại: ${error instanceof Error ? error.message : String(error)}`,
-            "error",
-          );
+          setPostState(`Lưu bài thất bại: ${formatGhError(error)}`, "error");
         } finally {
           savingPost = false;
           saveBtn.disabled = false;
@@ -2735,9 +3121,10 @@
       goToSection(SECTION_IDS.includes(initialSection) ? initialSection : "dashboard", false);
 
       resetPostForm();
-      if (tokenInput.value.trim()) void refreshPostList();
-
       renderFields();
+      // Luôn tải danh sách bài cũ (kể cả chưa có token: đọc công khai, chỉ cần token khi lưu).
+      void refreshPostList();
+      if (tokenInput.value.trim()) void validateToken(false);
     </script>
   </body>
 </html>
