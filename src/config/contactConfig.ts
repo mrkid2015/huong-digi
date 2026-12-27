@@ -77,7 +77,7 @@ export interface ContactEntry {
 const CONTACT_META: Record<ContactKey, { label: string; icon: string }> = {
 	email: { label: "Email", icon: "fa7-solid:envelope" },
 	phone: { label: "Điện thoại", icon: "fa7-solid:phone" },
-	zalo: { label: "Zalo", icon: "fa7-solid:comment-dots" },
+	zalo: { label: "Zalo", icon: "zalo" },
 	facebook: { label: "Facebook cá nhân", icon: "fa7-brands:facebook" },
 	youtube: { label: "YouTube", icon: "fa7-brands:youtube" },
 	linkedin: { label: "LinkedIn", icon: "fa7-brands:linkedin-in" },
