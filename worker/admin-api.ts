@@ -3,12 +3,15 @@
  *
  * - Đăng nhập bằng mật khẩu (ADMIN_PASSWORD) → cookie phiên HttpOnly ký HMAC (SESSION_SECRET).
  * - Proxy GitHub API phía server bằng GITHUB_TOKEN (không bao giờ gửi token về trình duyệt).
+ * - Báo cáo GA4 (/api/analytics/ga4) lấy số liệu từ Google Analytics Data API phía server.
  * - REST API bài viết (/api/posts) và MCP JSON-RPC (/api/mcp) xác thực bằng Bearer API_KEY.
  * - Không giới hạn số bài viết ở tầng ứng dụng.
  *
  * Biến môi trường (Cloudflare secrets/vars):
  *   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, API_KEY (hoặc MCP_API_KEY)
  * Tùy chọn: SESSION_TTL_HOURS (mặc định 12), API_KEY_LEGACY (bí danh cũ, không bắt buộc).
+ * GA4 (tùy chọn): GA4_PROPERTY_ID + GA4_SERVICE_ACCOUNT_JSON (hoặc GA4_CLIENT_EMAIL + GA4_PRIVATE_KEY),
+ *   hoặc GA4_REFRESH_TOKEN + GA4_CLIENT_ID + GA4_CLIENT_SECRET.
  */
 
 interface AssetFetcher {
@@ -24,6 +27,17 @@ interface Env {
 	MCP_API_KEY?: string;
 	API_KEY_LEGACY?: string;
 	SESSION_TTL_HOURS?: string;
+	/** GA4 Data API: mã số property (dạng 123456789, không phải G-...). */
+	GA4_PROPERTY_ID?: string;
+	/** Nội dung file JSON của service account Google Cloud (dùng private_key để ký JWT). */
+	GA4_SERVICE_ACCOUNT_JSON?: string;
+	/** Cách thay thế nếu không dùng JSON: email + private key riêng. */
+	GA4_CLIENT_EMAIL?: string;
+	GA4_PRIVATE_KEY?: string;
+	/** Hoặc dùng OAuth refresh token của Google (cần đủ 3 biến). */
+	GA4_REFRESH_TOKEN?: string;
+	GA4_CLIENT_ID?: string;
+	GA4_CLIENT_SECRET?: string;
 }
 
 const OWNER = "mrkid2015";
@@ -247,12 +261,13 @@ function clearLoginFailures(request: Request): void {
 	loginAttempts.delete(clientIp(request));
 }
 
-function adminConfigured(env: Env): { password: boolean; session: boolean; github: boolean; apiKey: boolean } {
+function adminConfigured(env: Env): { password: boolean; session: boolean; github: boolean; apiKey: boolean; ga4: boolean } {
 	return {
 		password: Boolean(env.ADMIN_PASSWORD && env.ADMIN_PASSWORD.length >= 8),
 		session: Boolean(env.SESSION_SECRET && env.SESSION_SECRET.length >= 16),
 		github: Boolean(env.GITHUB_TOKEN),
 		apiKey: Boolean(apiKeyFor(env)),
+		ga4: Boolean(resolveGa4Config(env)),
 	};
 }
 
@@ -1021,6 +1036,486 @@ function protocolFromBody(payload: unknown): string {
 	return "2025-03-26";
 }
 
+// ── GA4 Data API (báo cáo lượt truy cập trong /admin/) ───────────────────────
+interface Ga4ServiceAccount {
+	clientEmail: string;
+	privateKey: string;
+}
+
+interface Ga4Config {
+	propertyId: string;
+	auth:
+		| { type: "service_account"; serviceAccount: Ga4ServiceAccount }
+		| { type: "refresh_token"; clientId: string; clientSecret: string; refreshToken: string };
+}
+
+type Ga4RangeKey = "7d" | "28d" | "90d";
+
+const GA4_RANGES: Record<Ga4RangeKey, { label: string; currentStart: string; currentEnd: string; previousStart: string; previousEnd: string }> = {
+	"7d": { label: "7 ngày qua", currentStart: "6daysAgo", currentEnd: "today", previousStart: "13daysAgo", previousEnd: "7daysAgo" },
+	"28d": { label: "28 ngày qua", currentStart: "27daysAgo", currentEnd: "today", previousStart: "55daysAgo", previousEnd: "28daysAgo" },
+	"90d": { label: "90 ngày qua", currentStart: "89daysAgo", currentEnd: "today", previousStart: "179daysAgo", previousEnd: "90daysAgo" },
+};
+const GA4_TOKEN_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
+const GA4_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
+const GA4_REPORT_CACHE_MS = 5 * 60 * 1000;
+const GA4_TOKEN_SKEW_MS = 60 * 1000;
+const GA4_MAX_TOKEN_CACHE = 20;
+const GA4_MAX_REPORT_CACHE = 60;
+const GA4_OVERVIEW_METRICS = [
+	{ name: "activeUsers" },
+	{ name: "newUsers" },
+	{ name: "sessions" },
+	{ name: "screenPageViews" },
+	{ name: "engagementRate" },
+	{ name: "averageSessionDuration" },
+];
+
+const ga4TokenCache = new Map<string, { accessToken: string; expiresAt: number }>();
+const ga4TokenInFlight = new Map<string, Promise<string>>();
+const ga4DashboardCache = new Map<string, { expiresAt: number; data: Record<string, unknown> }>();
+
+function ga4PropertyId(env: Env): string {
+	const raw = (env.GA4_PROPERTY_ID || "").trim().replace(/^properties\//i, "");
+	return /^\d+$/.test(raw) ? raw : "";
+}
+
+function parseGa4ServiceAccount(env: Env): Ga4ServiceAccount | null {
+	const raw = (env.GA4_SERVICE_ACCOUNT_JSON || "").trim();
+	if (raw) {
+		try {
+			const parsed = JSON.parse(raw) as { client_email?: unknown; private_key?: unknown };
+			if (typeof parsed.client_email === "string" && typeof parsed.private_key === "string") {
+				const clientEmail = parsed.client_email.trim();
+				const privateKey = parsed.private_key.replace(/\\n/g, "\n").trim();
+				if (clientEmail && privateKey.includes("PRIVATE KEY")) return { clientEmail, privateKey };
+			}
+		} catch {
+			return null;
+		}
+	}
+	const clientEmail = (env.GA4_CLIENT_EMAIL || "").trim();
+	const privateKey = (env.GA4_PRIVATE_KEY || "").replace(/\\n/g, "\n").trim();
+	if (clientEmail && privateKey.includes("PRIVATE KEY")) return { clientEmail, privateKey };
+	return null;
+}
+
+function resolveGa4Config(env: Env): Ga4Config | null {
+	const propertyId = ga4PropertyId(env);
+	if (!propertyId) return null;
+	const serviceAccount = parseGa4ServiceAccount(env);
+	if (serviceAccount) return { propertyId, auth: { type: "service_account", serviceAccount } };
+	const refreshToken = (env.GA4_REFRESH_TOKEN || "").trim();
+	const clientId = (env.GA4_CLIENT_ID || "").trim();
+	const clientSecret = (env.GA4_CLIENT_SECRET || "").trim();
+	if (refreshToken && clientId && clientSecret) {
+		return { propertyId, auth: { type: "refresh_token", clientId, clientSecret, refreshToken } };
+	}
+	return null;
+}
+
+function ga4AuthCacheKey(config: Ga4Config): string {
+	return config.auth.type === "service_account"
+		? `service-account:${config.auth.serviceAccount.clientEmail}`
+		: `refresh-token:${config.auth.clientId}`;
+}
+
+function normalizeGa4Range(value: string | null): Ga4RangeKey {
+	return value === "7d" || value === "90d" ? value : "28d";
+}
+
+function pemToDer(pem: string): ArrayBuffer {
+	const body = pem
+		.replace(/-----BEGIN [^-]+-----/g, "")
+		.replace(/-----END [^-]+-----/g, "")
+		.replace(/\s+/g, "");
+	const decoded = fromBase64(body);
+	const copy = new Uint8Array(decoded.byteLength);
+	copy.set(decoded);
+	return copy.buffer;
+}
+
+async function createGa4ServiceAccountAssertion(account: Ga4ServiceAccount): Promise<string> {
+	const now = Math.floor(Date.now() / 1000);
+	const header = toBase64Url(textEncoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT" })));
+	const payload = toBase64Url(
+		textEncoder.encode(
+			JSON.stringify({
+				iss: account.clientEmail,
+				scope: GA4_TOKEN_SCOPE,
+				aud: GA4_TOKEN_ENDPOINT,
+				iat: now,
+				exp: now + 3600,
+			}),
+		),
+	);
+	const unsigned = `${header}.${payload}`;
+	let key: CryptoKey;
+	try {
+		key = await crypto.subtle.importKey(
+			"pkcs8",
+			pemToDer(account.privateKey),
+			{ name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+			false,
+			["sign"],
+		);
+	} catch {
+		throw new HttpError(503, "GA4_SERVICE_ACCOUNT_JSON không hợp lệ: không đọc được private_key PKCS#8.", "ga4_config_error");
+	}
+	const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, textEncoder.encode(unsigned));
+	return `${unsigned}.${toBase64Url(new Uint8Array(signature))}`;
+}
+
+async function exchangeGoogleToken(params: URLSearchParams): Promise<{ accessToken: string; expiresIn: number }> {
+	let response: Response;
+	try {
+		response = await fetch(GA4_TOKEN_ENDPOINT, {
+			method: "POST",
+			headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+			body: params.toString(),
+		});
+	} catch (error) {
+		throw new HttpError(
+			502,
+			`Không kết nối được Google OAuth: ${error instanceof Error ? error.message : String(error)}`,
+			"ga4_auth_error",
+		);
+	}
+	const text = await response.text();
+	let data: any = null;
+	try {
+		data = text ? JSON.parse(text) : null;
+	} catch {
+		data = null;
+	}
+	if (!response.ok || typeof data?.access_token !== "string") {
+		const detail = data?.error_description || data?.error?.message || data?.error || `HTTP ${response.status}`;
+		const hint =
+			response.status === 400 || response.status === 401
+				? " Kiểm tra GA4_SERVICE_ACCOUNT_JSON còn hiệu lực và đã bật Google Analytics Data API."
+				: "";
+		throw new HttpError(502, `Không lấy được access token GA4: ${String(detail).slice(0, 300)}.${hint}`, "ga4_auth_error");
+	}
+	const expiresIn = Number(data.expires_in);
+	return { accessToken: data.access_token, expiresIn: Number.isFinite(expiresIn) && expiresIn > 0 ? expiresIn : 3600 };
+}
+
+async function getGa4AccessToken(config: Ga4Config): Promise<string> {
+	const key = ga4AuthCacheKey(config);
+	const cached = ga4TokenCache.get(key);
+	if (cached && cached.expiresAt > Date.now() + GA4_TOKEN_SKEW_MS) return cached.accessToken;
+
+	// Gộp các yêu cầu đồng thời (9 báo cáo chạy song song) thành một lần đổi token.
+	const pending = ga4TokenInFlight.get(key);
+	if (pending) return pending;
+
+	const task = (async (): Promise<string> => {
+		let params: URLSearchParams;
+		if (config.auth.type === "service_account") {
+			const assertion = await createGa4ServiceAccountAssertion(config.auth.serviceAccount);
+			params = new URLSearchParams({
+				grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+				assertion,
+			});
+		} else {
+			params = new URLSearchParams({
+				grant_type: "refresh_token",
+				client_id: config.auth.clientId,
+				client_secret: config.auth.clientSecret,
+				refresh_token: config.auth.refreshToken,
+			});
+		}
+		const { accessToken, expiresIn } = await exchangeGoogleToken(params);
+		ga4TokenCache.set(key, { accessToken, expiresAt: Date.now() + expiresIn * 1000 });
+		if (ga4TokenCache.size > GA4_MAX_TOKEN_CACHE) {
+			const now = Date.now();
+			for (const [cacheKey, entry] of ga4TokenCache) {
+				if (entry.expiresAt <= now) ga4TokenCache.delete(cacheKey);
+			}
+		}
+		return accessToken;
+	})();
+	ga4TokenInFlight.set(key, task);
+	try {
+		return await task;
+	} finally {
+		ga4TokenInFlight.delete(key);
+	}
+}
+
+async function ga4Request(env: Env, propertyId: string, method: "runReport" | "runRealtimeReport", body: unknown): Promise<any> {
+	const config = resolveGa4Config(env);
+	if (!config) {
+		throw new HttpError(
+			503,
+			"Worker chưa cấu hình GA4 Data API. Cần GA4_PROPERTY_ID và GA4_SERVICE_ACCOUNT_JSON (hoặc GA4_REFRESH_TOKEN + GA4_CLIENT_ID + GA4_CLIENT_SECRET).",
+			"ga4_not_configured",
+		);
+	}
+	const accessToken = await getGa4AccessToken(config);
+	let response: Response;
+	try {
+		response = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:${method}`, {
+			method: "POST",
+			headers: {
+				Accept: "application/json",
+				Authorization: `Bearer ${accessToken}`,
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify(body),
+		});
+	} catch (error) {
+		throw new HttpError(
+			502,
+			`Không kết nối được GA4 Data API: ${error instanceof Error ? error.message : String(error)}`,
+			"ga4_api_error",
+		);
+	}
+	const text = await response.text();
+	let data: any = null;
+	try {
+		data = text ? JSON.parse(text) : null;
+	} catch {
+		data = null;
+	}
+	if (!response.ok) {
+		const raw = data?.error?.message || text || `HTTP ${response.status}`;
+		let message = `GA4 Data API lỗi ${response.status}: ${String(raw).slice(0, 300)}`;
+		if (response.status === 403) {
+			message +=
+				" — kiểm tra đã thêm email service account vào property GA4 với quyền Viewer và bật Google Analytics Data API.";
+		} else if (response.status === 401) {
+			message += " — kiểm tra GA4_SERVICE_ACCOUNT_JSON / private key.";
+		} else if (response.status === 404) {
+			message += " — kiểm tra GA4_PROPERTY_ID có đúng mã số property không.";
+		} else if (response.status === 429) {
+			message += " — GA4 đang giới hạn tần suất, thử lại sau ít phút.";
+		}
+		throw new HttpError(502, message, "ga4_api_error");
+	}
+	return data ?? {};
+}
+
+function ga4Number(value: unknown): number {
+	const parsed = typeof value === "number" ? value : Number.parseFloat(String(value ?? "0"));
+	return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function ga4Rows(report: any): any[] {
+	return Array.isArray(report?.rows) ? report.rows : [];
+}
+
+function ga4DimensionValue(row: any, index: number): string {
+	return String(row?.dimensionValues?.[index]?.value ?? "");
+}
+
+function ga4MetricIndex(report: any, name: string): number {
+	const headers = Array.isArray(report?.metricHeaders) ? report.metricHeaders : [];
+	return headers.findIndex((header: any) => header?.name === name);
+}
+
+function ga4RowNumber(row: any, metricIndex: number): number {
+	if (metricIndex < 0) return 0;
+	return ga4Number(row?.metricValues?.[metricIndex]?.value);
+}
+
+function ga4OverviewMetrics(report: any): Record<string, number> {
+	const headers = Array.isArray(report?.metricHeaders) ? report.metricHeaders : [];
+	const values = report?.rows?.[0]?.metricValues || report?.totals?.[0]?.metricValues || [];
+	const metrics: Record<string, number> = {};
+	headers.forEach((header: any, index: number) => {
+		if (typeof header?.name === "string") metrics[header.name] = ga4Number(values[index]?.value);
+	});
+	return {
+		activeUsers: Math.round(metrics.activeUsers || 0),
+		newUsers: Math.round(metrics.newUsers || 0),
+		sessions: Math.round(metrics.sessions || 0),
+		screenPageViews: Math.round(metrics.screenPageViews || 0),
+		engagementRate: metrics.engagementRate || 0,
+		averageSessionDuration: metrics.averageSessionDuration || 0,
+	};
+}
+
+function pruneGa4Caches(): void {
+	if (ga4DashboardCache.size > GA4_MAX_REPORT_CACHE) {
+		const now = Date.now();
+		for (const [cacheKey, entry] of ga4DashboardCache) {
+			if (entry.expiresAt <= now) ga4DashboardCache.delete(cacheKey);
+		}
+	}
+}
+
+async function loadGa4Dashboard(
+	env: Env,
+	config: Ga4Config,
+	rangeKey: Ga4RangeKey,
+	refresh: boolean,
+): Promise<Record<string, unknown>> {
+	const cacheKey = `${config.propertyId}:${ga4AuthCacheKey(config)}:${rangeKey}`;
+	const cached = ga4DashboardCache.get(cacheKey);
+	if (!refresh && cached && cached.expiresAt > Date.now()) {
+		return { ...cached.data, cached: true };
+	}
+
+	const range = GA4_RANGES[rangeKey];
+	const currentDateRange = [{ startDate: range.currentStart, endDate: range.currentEnd }];
+	const previousDateRange = [{ startDate: range.previousStart, endDate: range.previousEnd }];
+	const propertyId = config.propertyId;
+
+	const [
+		currentReport,
+		previousReport,
+		dailyReport,
+		topPagesReport,
+		channelsReport,
+		devicesReport,
+		countriesReport,
+		realtimeTotalReport,
+		realtimePagesReport,
+	] = await Promise.all([
+		ga4Request(env, propertyId, "runReport", { dateRanges: currentDateRange, metrics: GA4_OVERVIEW_METRICS }),
+		ga4Request(env, propertyId, "runReport", { dateRanges: previousDateRange, metrics: GA4_OVERVIEW_METRICS }),
+		ga4Request(env, propertyId, "runReport", {
+			dateRanges: currentDateRange,
+			dimensions: [{ name: "date" }],
+			metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }],
+			orderBys: [{ dimension: { dimensionName: "date" } }],
+		}),
+		ga4Request(env, propertyId, "runReport", {
+			dateRanges: currentDateRange,
+			dimensions: [{ name: "pagePath" }, { name: "pageTitle" }],
+			metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }],
+			orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+			limit: 10,
+		}),
+		ga4Request(env, propertyId, "runReport", {
+			dateRanges: currentDateRange,
+			dimensions: [{ name: "sessionDefaultChannelGroup" }],
+			metrics: [{ name: "sessions" }, { name: "activeUsers" }],
+			orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+			limit: 8,
+		}),
+		ga4Request(env, propertyId, "runReport", {
+			dateRanges: currentDateRange,
+			dimensions: [{ name: "deviceCategory" }],
+			metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+			orderBys: [{ metric: { metricName: "activeUsers" }, desc: true }],
+			limit: 4,
+		}),
+		ga4Request(env, propertyId, "runReport", {
+			dateRanges: currentDateRange,
+			dimensions: [{ name: "country" }],
+			metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+			orderBys: [{ metric: { metricName: "activeUsers" }, desc: true }],
+			limit: 8,
+		}),
+		ga4Request(env, propertyId, "runRealtimeReport", { metrics: [{ name: "activeUsers" }] }),
+		ga4Request(env, propertyId, "runRealtimeReport", {
+			dimensions: [{ name: "unifiedScreenName" }],
+			metrics: [{ name: "activeUsers" }],
+			orderBys: [{ metric: { metricName: "activeUsers" }, desc: true }],
+			limit: 5,
+		}),
+	]);
+
+	const dailyActiveIdx = ga4MetricIndex(dailyReport, "activeUsers");
+	const dailySessionsIdx = ga4MetricIndex(dailyReport, "sessions");
+	const dailyViewsIdx = ga4MetricIndex(dailyReport, "screenPageViews");
+	const daily = ga4Rows(dailyReport).map((row: any) => ({
+		date: ga4DimensionValue(row, 0),
+		activeUsers: Math.round(ga4RowNumber(row, dailyActiveIdx)),
+		sessions: Math.round(ga4RowNumber(row, dailySessionsIdx)),
+		screenPageViews: Math.round(ga4RowNumber(row, dailyViewsIdx)),
+	}));
+
+	const topPagesViewsIdx = ga4MetricIndex(topPagesReport, "screenPageViews");
+	const topPagesUsersIdx = ga4MetricIndex(topPagesReport, "activeUsers");
+	const topPages = ga4Rows(topPagesReport).map((row: any) => ({
+		path: ga4DimensionValue(row, 0) || "(không rõ)",
+		title: ga4DimensionValue(row, 1),
+		views: Math.round(ga4RowNumber(row, topPagesViewsIdx)),
+		users: Math.round(ga4RowNumber(row, topPagesUsersIdx)),
+	}));
+
+	const channelsSessionsIdx = ga4MetricIndex(channelsReport, "sessions");
+	const channelsUsersIdx = ga4MetricIndex(channelsReport, "activeUsers");
+	const channels = ga4Rows(channelsReport).map((row: any) => ({
+		channel: ga4DimensionValue(row, 0) || "(không xác định)",
+		sessions: Math.round(ga4RowNumber(row, channelsSessionsIdx)),
+		users: Math.round(ga4RowNumber(row, channelsUsersIdx)),
+	}));
+
+	const devicesUsersIdx = ga4MetricIndex(devicesReport, "activeUsers");
+	const devicesSessionsIdx = ga4MetricIndex(devicesReport, "sessions");
+	const devices = ga4Rows(devicesReport).map((row: any) => ({
+		device: ga4DimensionValue(row, 0) || "(không xác định)",
+		users: Math.round(ga4RowNumber(row, devicesUsersIdx)),
+		sessions: Math.round(ga4RowNumber(row, devicesSessionsIdx)),
+	}));
+
+	const countriesUsersIdx = ga4MetricIndex(countriesReport, "activeUsers");
+	const countriesSessionsIdx = ga4MetricIndex(countriesReport, "sessions");
+	const countries = ga4Rows(countriesReport).map((row: any) => ({
+		country: ga4DimensionValue(row, 0) || "(không xác định)",
+		users: Math.round(ga4RowNumber(row, countriesUsersIdx)),
+		sessions: Math.round(ga4RowNumber(row, countriesSessionsIdx)),
+	}));
+
+	const realtimeTotalIdx = ga4MetricIndex(realtimeTotalReport, "activeUsers");
+	const realtimeActive = Math.round(ga4RowNumber(ga4Rows(realtimeTotalReport)[0], realtimeTotalIdx));
+	const realtimePagesUsersIdx = ga4MetricIndex(realtimePagesReport, "activeUsers");
+	const realtimePages = ga4Rows(realtimePagesReport).map((row: any) => ({
+		page: ga4DimensionValue(row, 0) || "(không rõ)",
+		users: Math.round(ga4RowNumber(row, realtimePagesUsersIdx)),
+	}));
+
+	const data: Record<string, unknown> = {
+		ok: true,
+		cached: false,
+		range: rangeKey,
+		rangeLabel: range.label,
+		generatedAt: new Date().toISOString(),
+		propertyId,
+		current: ga4OverviewMetrics(currentReport),
+		previous: ga4OverviewMetrics(previousReport),
+		daily,
+		topPages,
+		channels,
+		devices,
+		countries,
+		realtime: { activeUsers: realtimeActive, topPages: realtimePages },
+	};
+	ga4DashboardCache.set(cacheKey, { expiresAt: Date.now() + GA4_REPORT_CACHE_MS, data });
+	pruneGa4Caches();
+	return data;
+}
+
+async function handleGa4Analytics(request: Request, env: Env, url: URL): Promise<Response> {
+	if (request.method !== "GET") return errorJson(405, "Chỉ hỗ trợ GET.", "method_not_allowed", { allow: ["GET"] });
+	if (!(await requireAdmin(request, env))) return errorJson(401, "Chưa đăng nhập phiên quản trị.", "unauthorized");
+	const config = resolveGa4Config(env);
+	if (!config) {
+		return errorJson(
+			503,
+			"Worker chưa cấu hình GA4 Data API. Cần GA4_PROPERTY_ID và GA4_SERVICE_ACCOUNT_JSON (hoặc GA4_REFRESH_TOKEN + GA4_CLIENT_ID + GA4_CLIENT_SECRET).",
+			"ga4_not_configured",
+			{ required: ["GA4_PROPERTY_ID", "GA4_SERVICE_ACCOUNT_JSON"] },
+		);
+	}
+	const rangeKey = normalizeGa4Range(url.searchParams.get("range"));
+	const refresh = url.searchParams.get("refresh") === "1";
+	try {
+		const data = await loadGa4Dashboard(env, config, rangeKey, refresh);
+		return json(data);
+	} catch (error) {
+		if (error instanceof HttpError) {
+			const code = typeof error.details === "string" ? error.details : "ga4_api_error";
+			return errorJson(error.status, error.message, code);
+		}
+		return errorJson(502, `Lỗi GA4: ${error instanceof Error ? error.message : String(error)}`, "ga4_api_error");
+	}
+}
+
 // ── Auth routes ──────────────────────────────────────────────────────────────
 async function handleLogin(request: Request, env: Env): Promise<Response> {
 	const config = adminConfigured(env);
@@ -1146,12 +1641,21 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
 		return json({
 			ok: true,
 			service: "huong-digi-admin-api",
-			version: "1.0.0",
+			version: "1.1.0",
 			auth: config.password && config.session ? "password-session" : "unconfigured",
 			github: config.github,
 			apiKey: config.apiKey,
 			mcp: config.apiKey && config.github,
-			methods: { login: "/api/auth/login", session: "/api/auth/session", logout: "/api/auth/logout", github: "/api/github/*", posts: "/api/posts", mcp: "/api/mcp" },
+			ga4: config.ga4,
+			methods: {
+				login: "/api/auth/login",
+				session: "/api/auth/session",
+				logout: "/api/auth/logout",
+				github: "/api/github/*",
+				posts: "/api/posts",
+				mcp: "/api/mcp",
+				analytics: "/api/analytics/ga4",
+			},
 		});
 	}
 	if (pathname === "/api/auth/login") {
@@ -1181,6 +1685,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
 		const slugParam = pathname === "/api/posts" ? null : decodeURIComponent(pathname.slice("/api/posts/".length).replace(/\/+$/, ""));
 		return handlePostsApi(request, env, url, slugParam);
 	}
+	if (pathname === "/api/analytics/ga4" || pathname === "/api/analytics/ga4/") return handleGa4Analytics(request, env, url);
 	if (pathname === "/api/mcp") return handleMcp(request, env);
 	if (pathname.startsWith("/api/")) {
 		// Các endpoint tĩnh khác của site (vd /api/allPostMeta.json) vẫn phục vụ từ ASSETS.

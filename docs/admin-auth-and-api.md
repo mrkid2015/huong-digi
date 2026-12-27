@@ -13,6 +13,9 @@ Thêm trong **Cloudflare Dashboard → Workers & Pages → huong-digi → Settin
 | `GITHUB_TOKEN` | Có | Fine-grained PAT chỉ vào repo `mrkid2015/huong-digi`, quyền **Contents: Read and write**. Chỉ nằm ở Worker, không gửi xuống trình duyệt. |
 | `API_KEY` | Cho REST/MCP | Bearer key cho `/api/posts` và `/api/mcp`. Có thể dùng `MCP_API_KEY` thay thế. |
 | `SESSION_TTL_HOURS` | Không | Thời hạn phiên (1–168, mặc định 12 giờ). |
+| `GA4_PROPERTY_ID` | Cho báo cáo GA4 | Mã số property GA4 dạng `123456789` (không phải Measurement ID `G-...`). |
+| `GA4_SERVICE_ACCOUNT_JSON` | Cho báo cáo GA4 | Toàn bộ nội dung file JSON key của service account Google Cloud. Worker dùng `private_key` để ký JWT lấy access token; khoá không gửi xuống trình duyệt. Có thể thay bằng `GA4_CLIENT_EMAIL` + `GA4_PRIVATE_KEY`. |
+| `GA4_REFRESH_TOKEN`, `GA4_CLIENT_ID`, `GA4_CLIENT_SECRET` | Không bắt buộc | Cách xác thực thay thế nếu không dùng service account. |
 
 Tạo chuỗi ngẫu nhiên cho `SESSION_SECRET` / `API_KEY` bằng PowerShell:
 
@@ -36,6 +39,7 @@ Cookie phiên: `huong_admin_session`, `HttpOnly`, `SameSite=Strict`, `Path=/`, c
 | `POST` | `/api/auth/login` | Mật khẩu JSON `{ "password": "..." }` | Đặt cookie phiên. Giới hạn 5 lần sai / 10 phút / IP. |
 | `GET` | `/api/auth/session` | Cookie (nếu có) | Trả `{ authenticated, expiresAt }`. |
 | `POST` | `/api/auth/logout` | Cookie | Xoá cookie phiên. |
+| `GET` | `/api/analytics/ga4?range=28d` | Cookie phiên hoặc Bearer API key | Báo cáo GA4 cho `/admin/#ga4`. `range=7d\|28d\|90d`; thêm `refresh=1` để bỏ qua cache 5 phút. |
 | `*` | `/api/github/*` | Cookie phiên | Proxy GitHub API, chỉ cho `/user` và repo `mrkid2015/huong-digi`, tự gắn `GITHUB_TOKEN` phía máy chủ. |
 
 ## 3. REST API bài viết — không giới hạn số bài
@@ -110,7 +114,35 @@ curl -X POST "https://huong-digi.io.vn/api/mcp" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-## 5. Kiểm tra cục bộ (không dùng secret thật)
+## 5. Báo cáo GA4 trong `/admin/`
+
+Trang quản trị có mục **Báo cáo GA4** (`/admin/#ga4`) hiển thị số liệu trực tiếp từ Google Analytics 4 qua Worker:
+
+- 6 chỉ số chính kèm so sánh kỳ trước: người dùng hoạt động, phiên, lượt xem trang, tỷ lệ tương tác, thời lượng phiên trung bình, người dùng mới.
+- Khoảng thời gian 7 / 28 / 90 ngày, biểu đồ xu hướng theo ngày.
+- Trang xem nhiều, nguồn traffic (`sessionDefaultChannelGroup`), thiết bị, quốc gia/khu vực.
+- Người dùng đang online trong 30 phút gần nhất.
+
+### Cách kết nối
+
+1. Mở **Google Cloud Console** → bật **Google Analytics Data API**.
+2. Tạo **Service Account**, vào mục **Keys** → **Add key** → **Create new key** → **JSON**, tải file key về máy. Không commit file này.
+3. Mở **GA4 → Quản trị → Quản lý quyền truy cập**, thêm email service account (`...@...iam.gserviceaccount.com`) với quyền **Viewer**.
+4. Mở **GA4 → Quản trị → Thông tin chi tiết property**, sao chép **Property ID** dạng số (ví dụ `123456789`). Đây không phải Measurement ID `G-...`.
+5. Trong **Cloudflare Dashboard → Workers & Pages → huong-digi → Settings → Variables and Secrets**, thêm:
+   - `GA4_PROPERTY_ID`: property ID dạng số.
+   - `GA4_SERVICE_ACCOUNT_JSON`: dán toàn bộ nội dung file JSON service account.
+
+   Có thể tách thành `GA4_CLIENT_EMAIL` + `GA4_PRIVATE_KEY`, hoặc dùng `GA4_REFRESH_TOKEN` + `GA4_CLIENT_ID` + `GA4_CLIENT_SECRET`.
+6. Lưu secrets, đợi Worker cập nhật rồi mở `/admin/#ga4` và bấm **Làm mới**.
+
+### Lưu ý vận hành
+
+- Worker tự ký JWT bằng `private_key` (RS256) và cache access token trong bộ nhớ; báo cáo được cache 5 phút cho mỗi khoảng thời gian, bấm **Làm mới** sẽ gọi `refresh=1` để lấy số mới.
+- Nếu gặp lỗi 403: kiểm tra đã bật Google Analytics Data API và email service account đã được thêm vào property với quyền Viewer. Lỗi 404: kiểm tra lại `GA4_PROPERTY_ID`. Lỗi 503: Worker chưa nhận đủ biến môi trường.
+- Endpoint yêu cầu cookie phiên quản trị (hoặc Bearer `API_KEY`); không trả khoá hay service account email ra trình duyệt.
+
+## 6. Kiểm tra cục bộ (không dùng secret thật)
 
 ```powershell
 # Terminal 1: chạy Worker + asset build
@@ -123,7 +155,7 @@ curl http://127.0.0.1:8787/api/health
 
 Không dùng các giá trị mẫu ở trên cho môi trường thật.
 
-## 6. Bảo mật / vận hành
+## 7. Bảo mật / vận hành
 
 - Cookie phiên `HttpOnly` + `SameSite=Strict`; thao tác ghi bằng cookie kiểm tra thêm `Origin`/`Referer` cùng host.
 - Mật khẩu so sánh bằng digest SHA-256 + so sánh thời gian hằng; giới hạn thử sai theo IP (theo isolate; có thể bổ sung Cloudflare Rate Limiting rule cho `/api/auth/login`).

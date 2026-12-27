@@ -1364,9 +1364,269 @@
         margin: 0;
       }
 
+      /* Báo cáo GA4 */
+      .notice.error {
+        border-left-color: var(--wp-red);
+        background: var(--wp-red-soft);
+        color: #8a1a1c;
+      }
+      .notice.warn {
+        border-left-color: var(--wp-yellow);
+        background: var(--wp-yellow-soft);
+        color: #6d4500;
+      }
+      .notice.ok {
+        border-left-color: var(--wp-green);
+        background: var(--wp-green-soft);
+        color: #005c17;
+      }
+      .ga4-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .ga4-segmented {
+        display: inline-flex;
+        overflow: hidden;
+        border: 1px solid var(--wp-blue);
+        border-radius: 3px;
+        background: #fff;
+      }
+      .ga4-segmented button {
+        min-height: 30px;
+        padding: 0 11px;
+        border: 0;
+        border-right: 1px solid var(--wp-blue);
+        background: #fff;
+        color: var(--wp-blue);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .ga4-segmented button:last-child {
+        border-right: 0;
+      }
+      .ga4-segmented button:hover {
+        background: var(--wp-blue-soft);
+      }
+      .ga4-segmented button.is-active {
+        background: var(--wp-blue);
+        color: #fff;
+      }
+      .ga4-segmented button:focus-visible {
+        outline: 2px solid var(--wp-blue-dark);
+        outline-offset: -2px;
+      }
+      .ga4-updated {
+        color: var(--wp-muted);
+        font-size: 11.5px;
+        font-variant-numeric: tabular-nums;
+      }
+      .ga4-kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .ga4-kpi {
+        min-width: 0;
+        padding: 14px 15px;
+        border: 1px solid var(--wp-border);
+        border-radius: var(--wp-radius);
+        background: var(--wp-panel);
+        box-shadow: var(--wp-shadow);
+      }
+      .ga4-kpi-label {
+        color: var(--wp-muted);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .ga4-kpi-value {
+        margin-top: 5px;
+        color: var(--wp-text);
+        font-size: 24px;
+        font-weight: 650;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ga4-kpi-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        margin-top: 7px;
+        color: var(--wp-muted);
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      .ga4-delta {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: #f0f0f1;
+        color: var(--wp-muted);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .ga4-delta.up {
+        background: var(--wp-green-soft);
+        color: #005c17;
+      }
+      .ga4-delta.down {
+        background: var(--wp-red-soft);
+        color: #8a1a1c;
+      }
+      .ga4-chart-wrap {
+        padding: 12px 14px 14px;
+      }
+      .ga4-chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 16px;
+        margin-bottom: 8px;
+        color: var(--wp-muted);
+        font-size: 11.5px;
+      }
+      .ga4-chart-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ga4-legend-line {
+        display: inline-block;
+        width: 14px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--wp-blue);
+      }
+      .ga4-legend-line.is-views {
+        background: #72aee6;
+      }
+      .ga4-chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ga4-chart-svg .ga4-grid-line {
+        stroke: #e5e5e5;
+        stroke-width: 1;
+        shape-rendering: crispEdges;
+      }
+      .ga4-chart-svg .ga4-axis-label {
+        fill: var(--wp-muted);
+        font-size: 11px;
+        font-family: inherit;
+      }
+      .ga4-chart-svg .ga4-bar {
+        fill: #72aee6;
+        opacity: 0.78;
+      }
+      .ga4-chart-svg .ga4-line {
+        fill: none;
+        stroke: var(--wp-blue);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ga4-chart-svg .ga4-dot {
+        fill: #fff;
+        stroke: var(--wp-blue);
+        stroke-width: 2;
+      }
+      .ga4-chart-empty {
+        margin: 0;
+        padding: 28px 10px;
+        text-align: center;
+        color: var(--wp-muted);
+        font-size: 12.5px;
+      }
+      .ga4-two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 18px;
+        align-items: start;
+      }
+      .ga4-two-col > .panel {
+        min-width: 0;
+        margin-bottom: 0;
+      }
+      .ga4-num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      th.ga4-num {
+        text-align: right;
+      }
+      .ga4-live {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .ga4-live-dot {
+        width: 11px;
+        height: 11px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: var(--wp-green);
+        box-shadow: 0 0 0 5px var(--wp-green-soft);
+      }
+      .ga4-live strong {
+        display: block;
+        font-size: 24px;
+        font-weight: 650;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      .ga4-live span {
+        display: block;
+        margin-top: 2px;
+        color: var(--wp-muted);
+        font-size: 12px;
+      }
+      .ga4-steps {
+        margin: 0 0 12px;
+        padding-left: 20px;
+        color: var(--wp-text);
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+      .ga4-steps li + li {
+        margin-top: 6px;
+      }
+      .ga4-code {
+        margin: 7px 0 0;
+        padding: 10px 12px;
+        overflow-x: auto;
+        border: 1px solid var(--wp-border);
+        border-radius: 3px;
+        background: #f6f7f7;
+        color: #2c3338;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.55;
+        white-space: pre;
+      }
+
       @media (max-width: 960px) {
         .dashboard-columns,
-        .post-editor {
+        .post-editor,
+        .ga4-two-col {
           grid-template-columns: 1fr;
         }
       }
@@ -1425,6 +1685,15 @@
         }
         .analytics-grid {
           grid-template-columns: 1fr;
+        }
+        .ga4-kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ga4-kpi-value {
+          font-size: 21px;
+        }
+        .ga4-toolbar {
+          width: 100%;
         }
       }
 
@@ -1527,6 +1796,7 @@
       <span class="ab-spacer"></span>
       <a class="ab-item ab-hide-mobile" href="#posts" data-goto="posts" data-new-post>＋ Viết bài mới</a>
       <a class="ab-item ab-hide-mobile" href="#analytics" data-goto="analytics">Đo lường</a>
+      <a class="ab-item ab-hide-mobile" href="#ga4" data-goto="ga4">Báo cáo GA4</a>
       <a class="ab-item ab-hide-mobile" href="/" target="_blank" rel="noopener">Xem trang ↗</a>
       <button class="ab-item ab-save js-save-all" type="button" data-trigger-save title="Lưu nội dung &amp; đo lường lên GitHub">Lưu thay đổi</button>
     </header>
@@ -1547,6 +1817,10 @@
       <a href="#analytics" data-goto="analytics">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" /></svg>
         <span>Đo lường</span>
+      </a>
+      <a href="#ga4" data-goto="ga4">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3v18h18v-2H5V3H3zm4 10h2v5H7v-5zm4-4h2v9h-2V9zm4-3h2v12h-2V6z" /></svg>
+        <span>Báo cáo GA4</span>
       </a>
       <div class="menu-sep" role="separator"></div>
       <a href="#settings" data-goto="settings">
@@ -1637,6 +1911,10 @@
                     <button class="quick-card" type="button" data-goto="analytics">
                       <strong>Đo lường &amp; Analytics</strong>
                       <span>GA4, Clarity, Cloudflare Web Analytics, Umami</span>
+                    </button>
+                    <button class="quick-card" type="button" data-goto="ga4">
+                      <strong>Báo cáo GA4</strong>
+                      <span>Lượt truy cập, nguồn traffic, trang xem nhiều, thiết bị</span>
                     </button>
                     <button class="quick-card" type="button" data-goto="settings">
                       <strong>Kết nối GitHub</strong>
@@ -2207,7 +2485,10 @@
               <h1>Đo lường &amp; Analytics</h1>
               <p class="title-note">Bật/tắt mã đo lường bằng cách điền ID rồi lưu lên GitHub.</p>
             </div>
-            <button class="btn btn-primary js-save-all" type="button" data-trigger-save>Lưu &amp; triển khai</button>
+            <div class="head-actions">
+              <button class="btn" type="button" data-goto="ga4">Mở báo cáo GA4 →</button>
+              <button class="btn btn-primary js-save-all" type="button" data-trigger-save>Lưu &amp; triển khai</button>
+            </div>
           </div>
 
           <div class="notice">
@@ -2236,6 +2517,7 @@
                   <code>GTM-...</code> rồi khai báo thẻ GA4 bên trong GTM. Không bật cả hai nếu GTM cũng có thẻ GA4 (tránh đếm trùng).
                 </p>
                 <div class="card-links">
+                  <button class="btn" type="button" data-goto="ga4">Xem báo cáo GA4 →</button>
                   <a class="btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Mở Analytics ↗</a>
                   <a class="btn btn-link" href="https://support.google.com/analytics/answer/9304153" target="_blank" rel="noopener">Cách lấy ID</a>
                 </div>
@@ -2329,6 +2611,164 @@
               <div class="save-bar" style="margin-top: 0">
                 <button class="btn btn-primary js-save-all" type="button" data-trigger-save>Lưu nội dung &amp; đo lường lên GitHub</button>
                 <span class="hint" style="margin: 0">Cloudflare tự build &amp; deploy sau 1–3 phút.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Báo cáo GA4 ───────────────────────────────────────────── -->
+        <section id="section-ga4" class="admin-section" hidden>
+          <div class="page-title">
+            <div>
+              <h1>Báo cáo GA4</h1>
+              <p class="title-note">Lượt truy cập, nguồn traffic và hành vi đọc bài từ Google Analytics 4.</p>
+            </div>
+            <div class="ga4-toolbar">
+              <div class="ga4-segmented" role="group" aria-label="Khoảng thời gian báo cáo">
+                <button type="button" data-ga4-range="7d" aria-pressed="false">7 ngày</button>
+                <button type="button" data-ga4-range="28d" class="is-active" aria-pressed="true">28 ngày</button>
+                <button type="button" data-ga4-range="90d" aria-pressed="false">90 ngày</button>
+              </div>
+              <button class="btn" type="button" id="ga4-refresh">↻ Làm mới</button>
+            </div>
+          </div>
+
+          <div id="ga4-feedback" class="notice" role="status" hidden></div>
+
+          <div id="ga4-setup" class="panel" hidden>
+            <div class="panel-head">
+              <h2>Kết nối GA4 Data API</h2>
+              <span class="pill off" id="ga4-setup-badge">Chưa cấu hình</span>
+            </div>
+            <div class="panel-body">
+              <p class="hint">
+                Báo cáo lấy số liệu trực tiếp từ Google Analytics 4 qua Cloudflare Worker, không gửi khoá Google xuống trình duyệt.
+                Cần cấu hình 2 biến môi trường trong Worker:
+              </p>
+              <ol class="ga4-steps">
+                <li>Trong <strong>Google Cloud Console</strong>, bật <strong>Google Analytics Data API</strong>, tạo <strong>Service Account</strong> và tải xuống file JSON key.</li>
+                <li>Trong <strong>GA4 → Quản trị → Quản lý quyền truy cập</strong>, thêm email service account (dạng <code>...@...iam.gserviceaccount.com</code>) với quyền <strong>Viewer</strong>.</li>
+                <li>Mở GA4 → <strong>Quản trị → Thông tin chi tiết property</strong> để lấy <strong>Property ID</strong> dạng số (ví dụ <code>123456789</code>, không phải <code>G-...</code>).</li>
+                <li>Trong <strong>Cloudflare → Workers &amp; Pages → huong-digi → Settings → Variables and Secrets</strong>, thêm:
+                  <pre class="ga4-code"><code>GA4_PROPERTY_ID=123456789
+GA4_SERVICE_ACCOUNT_JSON=&#123;"type":"service_account","client_email":"...","private_key":"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"&#125;</code></pre>
+                </li>
+                <li>Lưu secrets, chờ Worker cập nhật rồi bấm <strong>Làm mới</strong>.</li>
+              </ol>
+              <p class="hint" style="margin: 0">
+                Có thể thay <code>GA4_SERVICE_ACCOUNT_JSON</code> bằng <code>GA4_CLIENT_EMAIL</code> + <code>GA4_PRIVATE_KEY</code>, hoặc dùng bộ ba
+                <code>GA4_REFRESH_TOKEN</code> + <code>GA4_CLIENT_ID</code> + <code>GA4_CLIENT_SECRET</code>. Chi tiết xem <code>docs/admin-auth-and-api.md</code>.
+              </p>
+            </div>
+          </div>
+
+          <div id="ga4-state" class="panel">
+            <div class="panel-body">
+              <p class="hint" id="ga4-state-text" style="margin: 0">Đang tải báo cáo GA4…</p>
+            </div>
+          </div>
+
+          <div id="ga4-content" hidden>
+            <div class="ga4-kpis" id="ga4-kpis"></div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Xu hướng truy cập</h2>
+                <span class="ga4-updated" id="ga4-updated"></span>
+              </div>
+              <div class="ga4-chart-wrap">
+                <div class="ga4-chart-legend" aria-hidden="true">
+                  <span><i class="ga4-legend-line is-views"></i>Lượt xem trang</span>
+                  <span><i class="ga4-legend-line"></i>Người dùng hoạt động</span>
+                </div>
+                <div id="ga4-chart"></div>
+              </div>
+            </div>
+
+            <div class="ga4-two-col">
+              <div class="panel">
+                <div class="panel-head"><h2>Trang xem nhiều</h2></div>
+                <div class="table-scroll">
+                  <table class="list-table">
+                    <thead>
+                      <tr>
+                        <th>Trang</th>
+                        <th class="ga4-num" style="width: 92px">Lượt xem</th>
+                        <th class="ga4-num" style="width: 96px">Người dùng</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ga4-top-pages"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h2>Nguồn traffic</h2></div>
+                <div class="table-scroll">
+                  <table class="list-table">
+                    <thead>
+                      <tr>
+                        <th>Kênh</th>
+                        <th class="ga4-num" style="width: 80px">Phiên</th>
+                        <th class="ga4-num" style="width: 96px">Người dùng</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ga4-channels"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="ga4-two-col">
+              <div class="panel">
+                <div class="panel-head"><h2>Thiết bị</h2></div>
+                <div class="table-scroll">
+                  <table class="list-table">
+                    <thead>
+                      <tr>
+                        <th>Thiết bị</th>
+                        <th class="ga4-num" style="width: 96px">Người dùng</th>
+                        <th class="ga4-num" style="width: 80px">Phiên</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ga4-devices"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h2>Quốc gia / khu vực</h2></div>
+                <div class="table-scroll">
+                  <table class="list-table">
+                    <thead>
+                      <tr>
+                        <th>Quốc gia</th>
+                        <th class="ga4-num" style="width: 96px">Người dùng</th>
+                        <th class="ga4-num" style="width: 80px">Phiên</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ga4-countries"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Đang online</h2>
+                <span class="ga4-updated">30 phút gần nhất</span>
+              </div>
+              <div class="panel-body">
+                <div class="ga4-live" id="ga4-realtime"></div>
+                <div class="table-scroll" style="margin-top: 14px">
+                  <table class="list-table">
+                    <thead>
+                      <tr>
+                        <th>Trang đang xem</th>
+                        <th class="ga4-num" style="width: 110px">Người dùng</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ga4-realtime-pages"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
@@ -2810,6 +3250,633 @@
           }
         }
       };
+
+      // ── Báo cáo GA4 ──────────────────────────────────────────────────────
+      type Ga4RangeKey = "7d" | "28d" | "90d";
+      type Ga4MetricKey = "activeUsers" | "newUsers" | "sessions" | "screenPageViews" | "engagementRate" | "averageSessionDuration";
+      type Ga4Overview = Record<Ga4MetricKey, number>;
+      type Ga4DailyPoint = { date: string; activeUsers: number; sessions: number; screenPageViews: number };
+      type Ga4Data = {
+        ok: boolean;
+        cached?: boolean;
+        range?: string;
+        rangeLabel?: string;
+        generatedAt: string;
+        propertyId?: string;
+        current: Ga4Overview;
+        previous: Ga4Overview;
+        daily: Ga4DailyPoint[];
+        topPages: { path: string; title: string; views: number; users: number }[];
+        channels: { channel: string; sessions: number; users: number }[];
+        devices: { device: string; users: number; sessions: number }[];
+        countries: { country: string; users: number; sessions: number }[];
+        realtime?: { activeUsers: number; topPages: { page: string; users: number }[] };
+      };
+
+      const GA4_RANGE_KEYS: Ga4RangeKey[] = ["7d", "28d", "90d"];
+      const GA4_RANGE_LABELS: Record<Ga4RangeKey, string> = { "7d": "7 ngày qua", "28d": "28 ngày qua", "90d": "90 ngày qua" };
+      const GA4_KPIS: { key: Ga4MetricKey; label: string; format: "integer" | "percent" | "duration" }[] = [
+        { key: "activeUsers", label: "Người dùng hoạt động", format: "integer" },
+        { key: "sessions", label: "Phiên", format: "integer" },
+        { key: "screenPageViews", label: "Lượt xem trang", format: "integer" },
+        { key: "engagementRate", label: "Tỷ lệ tương tác", format: "percent" },
+        { key: "averageSessionDuration", label: "Thời lượng phiên TB", format: "duration" },
+        { key: "newUsers", label: "Người dùng mới", format: "integer" },
+      ];
+      const GA4_CHANNEL_LABELS: Record<string, string> = {
+        "Organic Search": "Tìm kiếm tự nhiên",
+        Direct: "Truy cập trực tiếp",
+        Referral: "Giới thiệu",
+        "Organic Social": "Mạng xã hội tự nhiên",
+        "Paid Search": "Tìm kiếm trả phí",
+        "Paid Social": "Mạng xã hội trả phí",
+        "Paid Other": "Quảng cáo khác",
+        Email: "Email",
+        "Display": "Hiển thị",
+        Crossnetwork: "Cross-network",
+        Unassigned: "Chưa phân loại",
+      };
+      const GA4_DEVICE_LABELS: Record<string, string> = {
+        desktop: "Máy tính",
+        mobile: "Di động",
+        tablet: "Máy tính bảng",
+        smarttv: "TV thông minh",
+        console: "Console",
+        set_top_box: "Set-top box",
+        other: "Khác",
+      };
+      const GA4_COUNTRY_LABELS: Record<string, string> = {
+        Vietnam: "Việt Nam",
+        "United States": "Hoa Kỳ",
+        "United Kingdom": "Vương quốc Anh",
+        Singapore: "Singapore",
+        Japan: "Nhật Bản",
+        "South Korea": "Hàn Quốc",
+        Australia: "Úc",
+        Canada: "Canada",
+        Germany: "Đức",
+        France: "Pháp",
+        Thailand: "Thái Lan",
+        Malaysia: "Malaysia",
+        Indonesia: "Indonesia",
+        Philippines: "Philippines",
+        Taiwan: "Đài Loan",
+        China: "Trung Quốc",
+        "Hong Kong": "Hồng Kông",
+        India: "Ấn Độ",
+        Russia: "Nga",
+        Netherlands: "Hà Lan",
+        "(not set)": "Không xác định",
+      };
+
+      let ga4Range: Ga4RangeKey = "28d";
+      let ga4LastData: Ga4Data | null = null;
+      let ga4LoadedRange = "";
+      let ga4RequestSeq = 0;
+      let adminBootstrapped = false;
+
+      const formatGa4Integer = (value: number): string => new Intl.NumberFormat("vi-VN").format(Math.round(Number(value) || 0));
+      const formatGa4Metric = (value: number, format: "integer" | "percent" | "duration"): string => {
+        if (format === "percent") {
+          return `${((Number(value) || 0) * 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%`;
+        }
+        if (format === "duration") {
+          const total = Math.max(0, Math.round(Number(value) || 0));
+          const hours = Math.floor(total / 3600);
+          const minutes = Math.floor((total % 3600) / 60);
+          const seconds = total % 60;
+          if (hours > 0) return `${hours} giờ ${String(minutes).padStart(2, "0")} phút`;
+          return `${minutes} phút ${String(seconds).padStart(2, "0")} giây`;
+        }
+        return formatGa4Integer(value);
+      };
+      const formatGa4DateLabel = (raw: string): string => {
+        if (/^\d{8}$/.test(raw)) return `${raw.slice(6, 8)}/${raw.slice(4, 6)}`;
+        return raw;
+      };
+      const formatGa4DateLong = (raw: string): string => {
+        if (/^\d{8}$/.test(raw)) return `${raw.slice(6, 8)}/${raw.slice(4, 6)}/${raw.slice(0, 4)}`;
+        return raw;
+      };
+      const formatGa4Compact = (value: number): string => {
+        if (value >= 1000) return `${(value / 1000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}k`;
+        return Math.round(value).toLocaleString("vi-VN");
+      };
+      const formatGa4Updated = (iso: string): string => {
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleString("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      };
+
+      const setGa4State = (message: string): void => {
+        const stateEl = document.getElementById("ga4-state");
+        const stateText = document.getElementById("ga4-state-text");
+        const content = document.getElementById("ga4-content");
+        if (stateText) stateText.textContent = message;
+        if (stateEl) stateEl.hidden = false;
+        if (content) content.hidden = true;
+      };
+
+      const showGa4Setup = (badgeText = "Chưa cấu hình", badgeClass = "pill off"): void => {
+        const setup = document.getElementById("ga4-setup");
+        if (setup) setup.hidden = false;
+        const badge = document.getElementById("ga4-setup-badge");
+        if (badge) {
+          badge.textContent = badgeText;
+          badge.className = badgeClass;
+        }
+      };
+
+      const svgNode = (tag: string, attrs: Record<string, string | number> = {}): SVGElement => {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+        return node;
+      };
+
+      const renderGa4Chart = (daily: Ga4DailyPoint[]): void => {
+        const host = document.getElementById("ga4-chart");
+        if (!host) return;
+        host.replaceChildren();
+        if (!Array.isArray(daily) || daily.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "ga4-chart-empty";
+          empty.textContent = "Chưa có dữ liệu theo ngày trong khoảng này.";
+          host.appendChild(empty);
+          return;
+        }
+        const hasAny = daily.some((day) => (Number(day.screenPageViews) || 0) > 0 || (Number(day.activeUsers) || 0) > 0);
+        if (!hasAny) {
+          const empty = document.createElement("p");
+          empty.className = "ga4-chart-empty";
+          empty.textContent = "Chưa có lượt truy cập nào được ghi nhận trong khoảng này.";
+          host.appendChild(empty);
+          return;
+        }
+
+        const width = Math.max(300, Math.round(host.clientWidth || 720));
+        const height = 260;
+        const pad = { top: 16, right: 24, bottom: 32, left: 46 };
+        const innerW = width - pad.left - pad.right;
+        const innerH = height - pad.top - pad.bottom;
+        const maxValue = daily.reduce(
+          (max, day) => Math.max(max, Number(day.screenPageViews) || 0, Number(day.activeUsers) || 0),
+          0,
+        );
+        const rawStep = Math.max(maxValue / 4, 1);
+        const exponent = Math.floor(Math.log10(rawStep));
+        const fraction = rawStep / 10 ** exponent;
+        const nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 3 ? 3 : fraction <= 5 ? 5 : 10;
+        const step = Math.max(1, nice * 10 ** exponent);
+        const yMax = step * 4;
+        const slotW = innerW / daily.length;
+        const centerX = (index: number): number => pad.left + (index + 0.5) * slotW;
+        const y = (value: number): number => pad.top + innerH - (Math.max(0, value) / yMax) * innerH;
+
+        const svg = svgNode("svg", {
+          viewBox: `0 0 ${width} ${height}`,
+          class: "ga4-chart-svg",
+          role: "img",
+          "aria-label": `Biểu đồ lượt xem trang và người dùng hoạt động theo ngày trong ${daily.length} ngày`,
+        });
+
+        for (let tick = 0; tick <= 4; tick += 1) {
+          const tickValue = step * tick;
+          const tickY = y(tickValue);
+          svg.appendChild(
+            svgNode("line", {
+              x1: pad.left,
+              x2: width - pad.right,
+              y1: tickY,
+              y2: tickY,
+              class: "ga4-grid-line",
+            }),
+          );
+          const label = svgNode("text", {
+            x: pad.left - 8,
+            y: tickY + 4,
+            "text-anchor": "end",
+            class: "ga4-axis-label",
+          });
+          label.textContent = formatGa4Compact(tickValue);
+          svg.appendChild(label);
+        }
+
+        const barW = Math.max(1.5, Math.min(44, slotW * 0.62));
+        daily.forEach((day, index) => {
+          const xCenter = centerX(index);
+          const views = Math.max(0, Number(day.screenPageViews) || 0);
+          const users = Math.max(0, Number(day.activeUsers) || 0);
+          const topY = y(views);
+          const bar = svgNode("rect", {
+            x: xCenter - barW / 2,
+            y: topY,
+            width: barW,
+            height: Math.max(0, y(0) - topY),
+            rx: Math.min(2, barW / 2),
+            class: "ga4-bar",
+          });
+          const title = svgNode("title");
+          title.textContent = `${formatGa4DateLong(day.date)}: ${formatGa4Integer(views)} lượt xem, ${formatGa4Integer(users)} người dùng`;
+          bar.appendChild(title);
+          svg.appendChild(bar);
+        });
+
+        const linePoints = daily.map((day, index) => `${centerX(index)},${y(Number(day.activeUsers) || 0)}`).join(" ");
+        svg.appendChild(svgNode("polyline", { points: linePoints, class: "ga4-line" }));
+        if (daily.length <= 31) {
+          daily.forEach((day, index) => {
+            svg.appendChild(
+              svgNode("circle", {
+                cx: centerX(index),
+                cy: y(Number(day.activeUsers) || 0),
+                r: 2.8,
+                class: "ga4-dot",
+              }),
+            );
+          });
+        }
+
+        const labelCount = Math.min(daily.length, width < 520 ? 4 : 6);
+        let labelIndices: number[];
+        if (daily.length <= labelCount) {
+          labelIndices = daily.map((_, index) => index);
+        } else if (labelCount <= 1) {
+          labelIndices = [0];
+        } else {
+          labelIndices = Array.from({ length: labelCount }, (_, index) =>
+            Math.round((index * (daily.length - 1)) / (labelCount - 1)),
+          );
+        }
+        labelIndices.forEach((index) => {
+          const label = svgNode("text", {
+            x: Math.min(width - pad.right, Math.max(pad.left, centerX(index))),
+            y: height - 9,
+            "text-anchor": index === 0 ? "start" : index === daily.length - 1 ? "end" : "middle",
+            class: "ga4-axis-label",
+          });
+          label.textContent = formatGa4DateLabel(daily[index].date);
+          svg.appendChild(label);
+        });
+
+        host.appendChild(svg);
+      };
+
+      const renderGa4Kpis = (data: Ga4Data): void => {
+        const host = document.getElementById("ga4-kpis");
+        if (!host) return;
+        host.replaceChildren();
+        GA4_KPIS.forEach((cfg) => {
+          const currentValue = Number(data.current?.[cfg.key] ?? 0);
+          const previousValue = Number(data.previous?.[cfg.key] ?? 0);
+          const card = document.createElement("div");
+          card.className = "ga4-kpi";
+
+          const label = document.createElement("div");
+          label.className = "ga4-kpi-label";
+          label.textContent = cfg.label;
+
+          const value = document.createElement("div");
+          value.className = "ga4-kpi-value";
+          value.textContent = formatGa4Metric(currentValue, cfg.format);
+          value.title = value.textContent;
+
+          const meta = document.createElement("div");
+          meta.className = "ga4-kpi-meta";
+          const delta = document.createElement("span");
+          const deltaText = document.createElement("span");
+          if (previousValue > 0) {
+            const change = ((currentValue - previousValue) / previousValue) * 100;
+            delta.className = `ga4-delta ${Math.abs(change) < 0.05 ? "flat" : change > 0 ? "up" : "down"}`;
+            delta.textContent =
+              Math.abs(change) < 0.05
+                ? "0%"
+                : `${change > 0 ? "▲" : "▼"} ${Math.abs(change).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%`;
+            delta.title = `Kỳ trước: ${formatGa4Metric(previousValue, cfg.format)}`;
+            deltaText.textContent = "so với kỳ trước";
+          } else {
+            delta.className = "ga4-delta flat";
+            delta.textContent = "—";
+            delta.title = "Kỳ trước chưa có dữ liệu";
+            deltaText.textContent = "kỳ trước chưa có dữ liệu";
+          }
+          meta.append(delta, deltaText);
+          card.append(label, value, meta);
+          host.appendChild(card);
+        });
+      };
+
+      const renderGa4EmptyRow = (tbodyId: string, colspan: number, message: string): void => {
+        const tbody = document.getElementById(tbodyId);
+        if (!tbody) return;
+        tbody.replaceChildren();
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = colspan;
+        td.className = "empty-row";
+        td.textContent = message;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      };
+
+      const renderGa4TopPages = (pages: Ga4Data["topPages"]): void => {
+        const tbody = document.getElementById("ga4-top-pages");
+        if (!tbody) return;
+        tbody.replaceChildren();
+        if (!pages.length) {
+          renderGa4EmptyRow("ga4-top-pages", 3, "Chưa có dữ liệu trang trong khoảng này.");
+          return;
+        }
+        pages.forEach((page) => {
+          const tr = document.createElement("tr");
+          const tdPage = document.createElement("td");
+          const title = document.createElement("span");
+          title.className = "row-sub";
+          title.textContent = page.title || "";
+          if (page.path.startsWith("/")) {
+            const link = document.createElement("a");
+            link.className = "row-title";
+            link.href = `https://huong-digi.io.vn${page.path}`;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = page.path;
+            tdPage.append(link, title);
+          } else {
+            const name = document.createElement("span");
+            name.className = "row-title";
+            name.textContent = page.path;
+            tdPage.append(name, title);
+          }
+          const tdViews = document.createElement("td");
+          tdViews.className = "ga4-num";
+          tdViews.textContent = formatGa4Integer(page.views);
+          const tdUsers = document.createElement("td");
+          tdUsers.className = "ga4-num";
+          tdUsers.textContent = formatGa4Integer(page.users);
+          tr.append(tdPage, tdViews, tdUsers);
+          tbody.appendChild(tr);
+        });
+      };
+
+      const renderGa4Channels = (channels: Ga4Data["channels"]): void => {
+        const tbody = document.getElementById("ga4-channels");
+        if (!tbody) return;
+        tbody.replaceChildren();
+        if (!channels.length) {
+          renderGa4EmptyRow("ga4-channels", 3, "Chưa có dữ liệu nguồn traffic.");
+          return;
+        }
+        channels.forEach((channel) => {
+          const tr = document.createElement("tr");
+          const tdChannel = document.createElement("td");
+          tdChannel.className = "row-title";
+          tdChannel.textContent = GA4_CHANNEL_LABELS[channel.channel] || channel.channel;
+          const tdSessions = document.createElement("td");
+          tdSessions.className = "ga4-num";
+          tdSessions.textContent = formatGa4Integer(channel.sessions);
+          const tdUsers = document.createElement("td");
+          tdUsers.className = "ga4-num";
+          tdUsers.textContent = formatGa4Integer(channel.users);
+          tr.append(tdChannel, tdSessions, tdUsers);
+          tbody.appendChild(tr);
+        });
+      };
+
+      const renderGa4Devices = (devices: Ga4Data["devices"]): void => {
+        const tbody = document.getElementById("ga4-devices");
+        if (!tbody) return;
+        tbody.replaceChildren();
+        if (!devices.length) {
+          renderGa4EmptyRow("ga4-devices", 3, "Chưa có dữ liệu thiết bị.");
+          return;
+        }
+        devices.forEach((device) => {
+          const tr = document.createElement("tr");
+          const tdDevice = document.createElement("td");
+          tdDevice.className = "row-title";
+          tdDevice.textContent = GA4_DEVICE_LABELS[device.device] || device.device;
+          const tdUsers = document.createElement("td");
+          tdUsers.className = "ga4-num";
+          tdUsers.textContent = formatGa4Integer(device.users);
+          const tdSessions = document.createElement("td");
+          tdSessions.className = "ga4-num";
+          tdSessions.textContent = formatGa4Integer(device.sessions);
+          tr.append(tdDevice, tdUsers, tdSessions);
+          tbody.appendChild(tr);
+        });
+      };
+
+      const renderGa4Countries = (countries: Ga4Data["countries"]): void => {
+        const tbody = document.getElementById("ga4-countries");
+        if (!tbody) return;
+        tbody.replaceChildren();
+        if (!countries.length) {
+          renderGa4EmptyRow("ga4-countries", 3, "Chưa có dữ liệu quốc gia.");
+          return;
+        }
+        countries.forEach((country) => {
+          const tr = document.createElement("tr");
+          const tdCountry = document.createElement("td");
+          tdCountry.className = "row-title";
+          tdCountry.textContent = GA4_COUNTRY_LABELS[country.country] || country.country;
+          const tdUsers = document.createElement("td");
+          tdUsers.className = "ga4-num";
+          tdUsers.textContent = formatGa4Integer(country.users);
+          const tdSessions = document.createElement("td");
+          tdSessions.className = "ga4-num";
+          tdSessions.textContent = formatGa4Integer(country.sessions);
+          tr.append(tdCountry, tdUsers, tdSessions);
+          tbody.appendChild(tr);
+        });
+      };
+
+      const renderGa4Realtime = (realtime: NonNullable<Ga4Data["realtime"]>): void => {
+        const host = document.getElementById("ga4-realtime");
+        if (host) {
+          host.replaceChildren();
+          const dot = document.createElement("span");
+          dot.className = "ga4-live-dot";
+          dot.setAttribute("aria-hidden", "true");
+          const info = document.createElement("div");
+          const value = document.createElement("strong");
+          value.textContent = formatGa4Integer(realtime.activeUsers);
+          const label = document.createElement("span");
+          label.textContent = "người dùng đang hoạt động trong 30 phút qua";
+          info.append(value, label);
+          host.append(dot, info);
+        }
+        const tbody = document.getElementById("ga4-realtime-pages");
+        if (!tbody) return;
+        tbody.replaceChildren();
+        const pages = Array.isArray(realtime.topPages) ? realtime.topPages : [];
+        if (!pages.length) {
+          renderGa4EmptyRow("ga4-realtime-pages", 2, "Chưa có người dùng đang online.");
+          return;
+        }
+        pages.forEach((page) => {
+          const tr = document.createElement("tr");
+          const tdPage = document.createElement("td");
+          tdPage.className = "row-title";
+          tdPage.textContent = page.page;
+          const tdUsers = document.createElement("td");
+          tdUsers.className = "ga4-num";
+          tdUsers.textContent = formatGa4Integer(page.users);
+          tr.append(tdPage, tdUsers);
+          tbody.appendChild(tr);
+        });
+      };
+
+      const renderGa4Dashboard = (data: Ga4Data): void => {
+        const stateEl = document.getElementById("ga4-state");
+        const content = document.getElementById("ga4-content");
+        const setup = document.getElementById("ga4-setup");
+        const feedback = document.getElementById("ga4-feedback");
+        const updated = document.getElementById("ga4-updated");
+        if (stateEl) stateEl.hidden = true;
+        if (content) content.hidden = false;
+        if (setup) setup.hidden = true;
+        if (feedback) {
+          feedback.hidden = true;
+          feedback.className = "notice";
+          feedback.textContent = "";
+        }
+        if (updated) {
+          const stamp = formatGa4Updated(data.generatedAt);
+          updated.textContent = `Cập nhật lúc ${stamp}${data.cached ? " · bộ nhớ đệm 5 phút" : ""}`;
+        }
+
+        renderGa4Kpis(data);
+        renderGa4Chart(Array.isArray(data.daily) ? data.daily : []);
+        renderGa4TopPages(Array.isArray(data.topPages) ? data.topPages : []);
+        renderGa4Channels(Array.isArray(data.channels) ? data.channels : []);
+        renderGa4Devices(Array.isArray(data.devices) ? data.devices : []);
+        renderGa4Countries(Array.isArray(data.countries) ? data.countries : []);
+        renderGa4Realtime(data.realtime || { activeUsers: 0, topPages: [] });
+
+        const totalViews = Number(data.current?.screenPageViews || 0);
+        const totalUsers = Number(data.current?.activeUsers || 0);
+        if (feedback && totalViews === 0 && totalUsers === 0) {
+          feedback.className = "notice warn";
+          feedback.textContent = `GA4 chưa ghi nhận lượt truy cập nào trong ${data.rangeLabel || GA4_RANGE_LABELS[ga4Range]}. Số liệu có thể cần 24–48 giờ để cập nhật hoặc property chưa nhận traffic.`;
+          feedback.hidden = false;
+        }
+      };
+
+      const loadGa4Report = async (force = false): Promise<void> => {
+        if (!backendMode) {
+          setGa4State("Báo cáo GA4 cần Cloudflare Worker và phiên đăng nhập quản trị. Trang đang chạy ở chế độ tĩnh nên chưa lấy được số liệu.");
+          showGa4Setup("Cần Worker", "pill warn");
+          const feedback = document.getElementById("ga4-feedback");
+          if (feedback) feedback.hidden = true;
+          return;
+        }
+        if (!sessionAuthenticated) {
+          setGa4State("Đăng nhập quản trị để xem báo cáo GA4.");
+          return;
+        }
+        if (!force && ga4LoadedRange === ga4Range && ga4LastData) {
+          renderGa4Dashboard(ga4LastData);
+          return;
+        }
+        const seq = ++ga4RequestSeq;
+        const refreshBtn = document.getElementById("ga4-refresh") as HTMLButtonElement | null;
+        if (refreshBtn) refreshBtn.disabled = true;
+        setGa4State(`Đang tải báo cáo GA4 (${GA4_RANGE_LABELS[ga4Range]})…`);
+        const feedback = document.getElementById("ga4-feedback");
+        if (feedback) feedback.hidden = true;
+        const setup = document.getElementById("ga4-setup");
+        if (setup) setup.hidden = true;
+        try {
+          const res = await fetch(
+            `/api/analytics/ga4?range=${encodeURIComponent(ga4Range)}${force ? "&refresh=1" : ""}`,
+            {
+              method: "GET",
+              cache: "no-store",
+              credentials: "same-origin",
+              headers: { "X-Requested-With": "huong-admin" },
+            },
+          );
+          if (seq !== ga4RequestSeq) return;
+          if (res.status === 401) {
+            sessionAuthenticated = false;
+            ga4LoadedRange = "";
+            applyBackendUI();
+            setGa4State("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để xem báo cáo GA4.");
+            showLoginGate("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+            return;
+          }
+          const payload = (await res.json().catch(() => null)) as
+            | (Ga4Data & { error?: { code?: string; message?: string } })
+            | null;
+          if (seq !== ga4RequestSeq) return;
+          if (!res.ok || !payload?.ok) {
+            ga4LoadedRange = "";
+            const code = typeof payload?.error?.code === "string" ? payload.error.code : "";
+            const message =
+              typeof payload?.error?.message === "string"
+                ? payload.error.message
+                : `Không tải được báo cáo GA4 (HTTP ${res.status}).`;
+            if (feedback) {
+              feedback.className = "notice error";
+              feedback.textContent = message;
+              feedback.hidden = false;
+            }
+            setGa4State("Chưa hiển thị được báo cáo GA4. Xem thông báo và hướng dẫn kết nối bên trên.");
+            if (code === "ga4_not_configured" || code === "ga4_config_error") showGa4Setup("Chưa cấu hình", "pill off");
+            return;
+          }
+          ga4LastData = payload;
+          ga4LoadedRange = ga4Range;
+          renderGa4Dashboard(payload);
+        } catch (error) {
+          if (seq !== ga4RequestSeq) return;
+          ga4LoadedRange = "";
+          if (feedback) {
+            feedback.className = "notice error";
+            feedback.textContent = `Không kết nối được máy chủ quản trị để tải báo cáo GA4: ${error instanceof Error ? error.message : String(error)}`;
+            feedback.hidden = false;
+          }
+          setGa4State("Chưa hiển thị được báo cáo GA4.");
+        } finally {
+          if (seq === ga4RequestSeq && refreshBtn) refreshBtn.disabled = false;
+        }
+      };
+
+      const ga4RangeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-ga4-range]"));
+      const syncGa4RangeButtons = (): void => {
+        ga4RangeButtons.forEach((button) => {
+          const active = button.dataset.ga4Range === ga4Range;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      };
+      ga4RangeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const next = button.dataset.ga4Range as Ga4RangeKey | undefined;
+          if (!next || !GA4_RANGE_KEYS.includes(next) || next === ga4Range) return;
+          ga4Range = next;
+          ga4LoadedRange = "";
+          syncGa4RangeButtons();
+          if (adminBootstrapped) void loadGa4Report();
+        });
+      });
+      document.getElementById("ga4-refresh")?.addEventListener("click", () => {
+        if (adminBootstrapped) void loadGa4Report(true);
+      });
+      let ga4ResizeTimer = 0;
+      window.addEventListener("resize", () => {
+        if (!ga4LastData || ga4LoadedRange !== ga4Range) return;
+        window.clearTimeout(ga4ResizeTimer);
+        ga4ResizeTimer = window.setTimeout(() => {
+          const content = document.getElementById("ga4-content");
+          if (content && !content.hidden && ga4LastData) renderGa4Chart(ga4LastData.daily || []);
+        }, 150);
+      });
 
       // Cập nhật state ngay khi gõ để tránh mất dữ liệu nếu bấm Lưu.
       bindables().forEach((el) => {
@@ -5054,7 +6121,7 @@
       });
 
       // ── Điều hướng các mục trong trang quản trị (dạng WordPress) ───────────
-      const SECTION_IDS = ["dashboard", "posts", "content", "analytics", "settings"];
+      const SECTION_IDS = ["dashboard", "posts", "content", "analytics", "ga4", "settings"];
       const goToSection = (id: string, updateHash = true) => {
         const target = SECTION_IDS.includes(id) ? id : "dashboard";
         document.querySelectorAll<HTMLElement>(".admin-section").forEach((section) => {
@@ -5068,6 +6135,7 @@
         });
         if (updateHash) history.replaceState(null, "", `#${target}`);
         window.scrollTo(0, 0);
+        if (target === "ga4" && adminBootstrapped) void loadGa4Report();
       };
 
       document.addEventListener("click", (event) => {
@@ -5204,10 +6272,12 @@
             return;
           }
           sessionAuthenticated = true;
+          ga4LoadedRange = "";
           hideLoginGate();
           applyBackendUI();
           updateDashboards();
           setStatus("Đăng nhập quản trị thành công.", "ok");
+          if (!document.getElementById("section-ga4")?.hidden) void loadGa4Report(true);
           await refreshPostList();
           void validateToken(false);
         } catch {
@@ -5237,6 +6307,10 @@
         sessionAuthenticated = false;
         tokenCanWrite = null;
         tokenLogin = "";
+        ga4LoadedRange = "";
+        ga4LastData = null;
+        ga4RequestSeq += 1;
+        setGa4State("Phiên đăng nhập đã kết thúc. Đăng nhập lại để xem báo cáo GA4.");
         applyBackendUI();
         updateDashboards();
         showLoginGate("Bạn đã đăng xuất khỏi phiên quản trị.");
@@ -5255,6 +6329,8 @@
         resetPostForm();
         renderFields();
         updateDashboards();
+        adminBootstrapped = true;
+        if (!document.getElementById("section-ga4")?.hidden) void loadGa4Report();
         if (backendMode) {
           if (sessionAuthenticated) {
             await refreshPostList();

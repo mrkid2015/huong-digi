@@ -5,3 +5,6 @@ SESSION_SECRET=chuoi-ngau-nhien-toi-thieu-16-ky-tu
 GITHUB_TOKEN=github_pat_xxx
 API_KEY=api-key-ngau-nhien-cho-rest-va-mcp
 # SESSION_TTL_HOURS=12
+# Báo cáo GA4 trong /admin/ (tuỳ chọn — bỏ comment và điền giá trị thật)
+# GA4_PROPERTY_ID=123456789
+# GA4_SERVICE_ACCOUNT_JSON={"type":"service_account","client_email":"...","private_key":"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"}
