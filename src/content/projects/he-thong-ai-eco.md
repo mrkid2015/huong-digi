@@ -4,7 +4,7 @@ published: 2026-12-26
 draft: false
 order: 95
 description: "4 hệ thống tôi tự xây và vận hành tại ECO AGRO VN: webapp tra cứu thuốc bảo vệ thực vật, quản lý/đánh giá vùng trồng, chatbot hỗ trợ kỹ sư — nhà vườn và quy trình sản xuất video bằng AI."
-image: "/assets/images/huong/cover-3.svg"
+image: "/assets/images/huong/cover-ai-marketing.webp"
 status: "internal"
 lang: "vi"
 featured: true

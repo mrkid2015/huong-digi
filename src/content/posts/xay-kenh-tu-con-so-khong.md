@@ -3,7 +3,7 @@ title: "Xây kênh từ con số không: điều tôi học được khi xây Za
 published: 2026-12-16
 updated: 2026-12-26
 description: "Kinh nghiệm xây kênh YouTube Zares Baron - Top Bolt Baron và kênh TikTok Hay Ho Marketing: lời hứa nội dung, cấu trúc video và số liệu thật tại 25/12/2026."
-image: "/assets/images/huong/cover-4.svg"
+image: "/assets/images/huong/cover-ai-marketing.webp"
 tags: ["Xây kênh", "YouTube", "TikTok", "Nội dung"]
 category: "Xây kênh & Nghiên cứu"
 lang: "vi"

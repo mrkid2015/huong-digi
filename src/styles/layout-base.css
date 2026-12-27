@@ -81,13 +81,7 @@
   /* --content-top 由 html[data-wallpaper-mode] + body.is-home + 媒体查询解析（解析期生效，无 JS 内联 top） */
   /* banner（桌面全页 + 移动首页）：内容在横幅下方，重叠 3.5rem */
   html[data-wallpaper-mode="banner"] .content-panel {
-    --content-top: calc(var(--banner-height-home) - 3.5rem);
-  }
-  /* Mobile home: giảm độ chồng lấn để hero có đủ chỗ, không bị thẻ hồ sơ che CTA */
-  @media (max-width: 767px) {
-    html[data-wallpaper-mode="banner"] body.is-home .content-panel {
-      --content-top: calc(var(--banner-height-home) - 2rem);
-    }
+    --content-top: calc(var(--banner-height-home) - 3.5rem); /* = 65vh - 3.5rem */
   }
   /* banner 移动端非首页：横幅隐藏，内容从导航栏下方开始 */
   @media (max-width: 1023px) {
@@ -106,7 +100,7 @@
     --content-top: 100vh;
   }
 
-  /* 移动端也可通过布局变量覆盖；默认与桌面一致，由 --banner-height-home 控制 */
+  /* banner wrapper：统一顶到顶部、高 65vh（不再用 -30vh/translateY 抵消；短屏高度由 layout-styles 媒体查询覆盖） */
   html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
     position: absolute;
     top: 0;

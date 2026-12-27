@@ -3,7 +3,7 @@ title: "Từ câu hỏi thực tế đến bài báo khoa học: nghiên cứu �
 published: 2026-12-08
 updated: 2026-12-26
 description: "Thông tin thư mục và DOI của bài nghiên cứu về ý định mua hàng qua livestream TikTok trên Review of Marketing Science — cùng lý do tôi tin người làm marketing nên đọc nghiên cứu."
-image: "/assets/images/huong/cover-3.svg"
+image: "/assets/images/huong/cover-ai-marketing.webp"
 tags: ["Nghiên cứu", "TikTok", "Livestream", "Marketing"]
 category: "Xây kênh & Nghiên cứu"
 lang: "vi"

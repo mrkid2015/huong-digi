@@ -4,7 +4,7 @@ published: 2026-12-15
 draft: false
 order: 40
 description: "Ứng dụng sơ đồ tư duy chạy trên máy tính cá nhân: giao diện tối giản, bản đồ nhiều màu, hỗ trợ AI bằng khóa của người dùng và đồng bộ S3 tương thích."
-image: "/assets/images/huong/cover-7.svg"
+image: "/assets/images/huong/cover-ai-marketing.webp"
 status: "developing"
 lang: "vi"
 featured: false

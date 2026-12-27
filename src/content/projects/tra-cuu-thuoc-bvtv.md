@@ -4,7 +4,7 @@ published: 2026-12-18
 draft: false
 order: 50
 description: "Webapp tra cứu thuốc bảo vệ thực vật xây dựng từ thông tư chính thức, chạy trên Google Apps Script và Google Sheets."
-image: "/assets/images/huong/cover-6.svg"
+image: "/assets/images/huong/cover-eco-agri-tech.webp"
 status: "internal"
 lang: "vi"
 featured: false

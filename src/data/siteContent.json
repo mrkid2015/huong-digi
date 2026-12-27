@@ -161,7 +161,7 @@
 				{ "label": "Webapp tra cứu thuốc BVTV", "href": "/projects/tra-cuu-thuoc-bvtv/" }
 			],
 			"href": "/projects/#he-thong-ai",
-			"image": "/assets/images/huong/cover-eco-agri-tech.webp"
+			"image": "/assets/images/huong/cover-ai-marketing.webp"
 		},
 		{
 			"id": "hay-ho-marketing",
@@ -250,7 +250,7 @@
 		"mobile": "/assets/images/huong/banner-mobile.webp",
 		"position": "0% 20%",
 		"fullscreenPosition": "center",
-		"dimOpacity": 0.38
+		"dimOpacity": 0.2
 	},
 	"banner": {
 		"title": "Hướng Nguyễn",
