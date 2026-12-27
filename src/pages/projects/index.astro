@@ -2,194 +2,165 @@
 import { Icon } from "astro-icon/components";
 import ProjectCard from "@/components/pages/projects/ProjectCard.astro";
 import { siteConfig } from "@/config";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/common.css";
 import { getSortedProjects } from "@/utils/content-utils";
-import {
-	getProjectStatusMeta,
-	PROJECT_STATUS_KEYS,
-} from "@/utils/projects-utils";
-import { getFileDirFromPath, removeFileExtension } from "@/utils/url-utils";
-import "@/styles/pages/card-grid.css";
+import { buildBreadcrumbList } from "@/utils/schema-utils";
+import { removeFileExtension, url } from "@/utils/url-utils";
 
-// 检查页面是否启用
 if (!siteConfig.pages.projects) {
 	return Astro.redirect("/404/");
 }
 
-const title = i18n(I18nKey.projects);
-const description = i18n(I18nKey.projectsDescription);
+const title = "Dự án & case study";
+const description =
+	"Ba case study tiêu biểu của Hướng Nguyễn: kênh nội dung ECO Sầu Riêng, hệ thống AI/tự động hoá nội bộ tại ECO và kênh Hay Ho Marketing; kèm kênh YouTube và công cụ phụ.";
 
 const projects = await getSortedProjects();
-const projectMeta = projects.map((p) => ({
-	id: removeFileExtension(p.id),
-	title: p.data.title,
-	description: p.data.description,
-	image: p.data.image,
-	basePath: getFileDirFromPath(p.filePath || ""),
-	tags: p.data.tags,
-	published: p.data.published,
-	link: p.data.link,
-	status: p.data.status,
+const cards = projects.map((project) => ({
+	id: removeFileExtension(project.id),
+	title: project.data.title,
+	description: project.data.description,
+	image: project.data.image,
+	tags: project.data.tags,
+	link: project.data.link,
+	status: project.data.status,
+	featured: project.data.featured,
+	kind: project.data.kind,
+	anchor: project.data.anchor,
+	time: project.data.time,
+	role: project.data.role,
+	result: project.data.result,
 }));
 
-// 筛选：显示全部已知状态（带图标）
-const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
-	const meta = getProjectStatusMeta(key);
-	return { key, label: meta.label, icon: meta.icon };
+const primary = cards.filter((p) => p.featured || p.kind === "primary");
+const channels = cards.filter((p) => !(p.featured || p.kind === "primary") && p.kind === "channel");
+const tools = cards.filter((p) => !(p.featured || p.kind === "primary") && p.kind !== "channel");
+
+const sections = [
+	{ id: "du-an-noi-bat", label: "Dự án tiêu biểu" },
+	{ id: "kenh-noi-dung", label: "Kênh nội dung" },
+	{ id: "cong-cu-phu", label: "Công cụ phụ" },
+].filter((section) => {
+	if (section.id === "kenh-noi-dung") return channels.length > 0;
+	if (section.id === "cong-cu-phu") return tools.length > 0;
+	return true;
 });
+
+const siteRoot = new URL("/", siteConfig.site_url).toString();
+const projectsUrl = new URL(url("/projects/"), siteConfig.site_url).toString();
+const projectsJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "CollectionPage",
+			"@id": `${projectsUrl}#webpage`,
+			url: projectsUrl,
+			name: `${title} · Hướng Nguyễn`,
+			description,
+			inLanguage: "vi",
+			isPartOf: { "@id": `${siteRoot}#website` },
+			about: { "@id": `${siteRoot}#person` },
+			breadcrumb: { "@id": `${projectsUrl}#breadcrumb` },
+		},
+		{
+			...buildBreadcrumbList([
+				{ name: "Trang chủ", url: siteRoot },
+				{ name: "Dự án", url: projectsUrl },
+			]),
+			"@id": `${projectsUrl}#breadcrumb`,
+		},
+	],
+};
 ---
 
-<MainGridLayout title={title} description={description}>
-	<section class="page-shell">
-		<!-- 标题面板 -->
-		<header class="card-base page-header">
-			<div class="page-heading">
-				<div class="page-icon" aria-hidden="true">
-					<Icon name="material-symbols:rocket-launch" />
-				</div>
-				<div>
-					<h2>{title}</h2>
-					{description && <p>{description}</p>}
-				</div>
-			</div>
-			<div class="page-count" aria-label={title}>
-				<Icon name="material-symbols:rocket-launch" />
-				<strong>{projectMeta.length}</strong>
-				<span>dự án &amp; kênh</span>
-			</div>
-		<!-- 搜索 + 状态筛选（标题面板内，整行；搜索与筛选分两行） -->
-		<project-filter style="grid-column: 1 / -1">
-			<div class="relative mb-3">
-				<Icon
-					name="material-symbols:search"
-					class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 text-lg pointer-events-none"
-				/>
-				<input
-					type="text"
-					data-search
-					placeholder={i18n(I18nKey.projectSearch)}
-					class="w-full pl-10 pr-4 py-2 rounded-xl border border-(--line-divider) bg-transparent text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 focus:border-(--primary) focus:ring-1 focus:ring-(--primary) outline-none transition-all duration-200 text-sm"
-				/>
-			</div>
-			<div class="flex flex-wrap items-center gap-2">
-				<button
-					data-status="all"
-					class="category-pill cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200"
-					data-active
-				>
-					{i18n(I18nKey.all)}
-				</button>
-				{statusFilters.map((s) => (
-					<button
-						data-status={s.key}
-						class="category-pill cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 inline-flex items-center gap-1.5"
-					>
-						{s.icon && <Icon name={s.icon} class="text-base" />}
-						{s.label}
-					</button>
-				))}
-			</div>
-		</project-filter>
-		</header>
+<MainGridLayout title={`${title} · Hướng Nguyễn`} heading={title} description={description}>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(projectsJsonLd)} />
+	<section class="card-base p-6 md:p-8 mb-4 onload-animation">
+		<p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">DỰ ÁN</p>
+		<h2 class="text-3xl md:text-4xl font-extrabold mt-2 tracking-tight">Case study &amp; dự án</h2>
+		<p class="mt-3 leading-7 opacity-80 max-w-3xl">{description}</p>
+		<nav class="mt-5 flex flex-wrap items-center gap-2" aria-label="Điều hướng dự án">
+			{sections.map((section) => (
+				<a href={`#${section.id}`} class="btn-regular px-4 py-2 rounded-full text-sm font-bold no-underline">{section.label}</a>
+			))}
+		</nav>
+	</section>
 
-		<!-- 内容面板：项目卡片网格 -->
-		{projectMeta.length > 0 ? (
-			<div class="card-grid" style="--card-grid-min-width: 320px">
-				{projectMeta.map((p) => (
-					<ProjectCard
-						id={p.id}
-						title={p.title}
-						description={p.description}
-						image={p.image}
-						basePath={p.basePath}
-						tags={p.tags}
-						published={p.published}
-						link={p.link}
-						status={p.status}
-					/>
-				))}
-			</div>
-		) : (
-			<div class="card-base flex flex-col items-center justify-center py-16 text-neutral-400 dark:text-neutral-500">
-				<Icon name="material-symbols:rocket-launch" class="text-6xl mb-4 opacity-50" />
-				<p class="text-lg">{i18n(I18nKey.projectEmpty)}</p>
-			</div>
-		)}
-
-		<!-- 筛选无结果空态 -->
-		<div class="projects-empty hidden flex-col items-center justify-center py-12 text-neutral-400 dark:text-neutral-500">
-			<Icon name="material-symbols:search-off-rounded" class="text-4xl mb-3" />
-			<div class="text-sm">{i18n(I18nKey.searchNoResults)}</div>
+	<section id="du-an-noi-bat" class="mb-4">
+		<div class="flex items-center gap-2 mb-4">
+			<Icon name="material-symbols:rocket-launch-outline" class="text-2xl text-(--primary)" />
+			<h2 class="text-2xl font-extrabold">Dự án tiêu biểu</h2>
+		</div>
+		<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+			{primary.map((project) => (
+				<ProjectCard
+					id={project.id}
+					title={project.title}
+					description={project.description}
+					image={project.image}
+					tags={project.tags}
+					link={project.link}
+					status={project.status}
+					anchor={project.anchor}
+					time={project.time}
+					role={project.role}
+					result={project.result}
+				/>
+			))}
 		</div>
 	</section>
 
-	<script slot="head" is:inline>
-		if (!customElements.get("project-filter")) {
-			class ProjectFilter extends HTMLElement {
-				selectedStatus = "all";
-				connectedCallback() {
-					this.addEventListener("click", this.handleClick);
-					this.addEventListener("input", this.handleInput);
-				}
-				disconnectedCallback() {
-					this.removeEventListener("click", this.handleClick);
-					this.removeEventListener("input", this.handleInput);
-				}
-				handleClick(e) {
-					const button = e.target.closest("button");
-					if (!button) return;
-					this.selectedStatus = button.dataset.status;
-					this.querySelectorAll("button").forEach((b) =>
-						b.removeAttribute("data-active"),
-					);
-					button.setAttribute("data-active", "");
-					this.applyFilters();
-				}
-				handleInput() {
-					this.applyFilters();
-				}
-				applyFilters() {
-					const container = this.closest(".page-shell");
-					if (!container) return;
-					const input = this.querySelector("[data-search]");
-					const query = (input?.value || "").toLowerCase().trim();
-					const cards = container.querySelectorAll(".project-card");
-					let hasVisible = false;
-					cards.forEach((card) => {
-						const statusMatch =
-							this.selectedStatus === "all" ||
-							card.dataset.status === this.selectedStatus;
-						const tags = (card.dataset.tags || "").toLowerCase();
-						const title = (
-							card.querySelector(".post-card-title")?.textContent || ""
-						).toLowerCase();
-						const desc = (
-							card.querySelector(".description")?.textContent || ""
-						).toLowerCase();
-						const searchMatch =
-							!query ||
-							title.includes(query) ||
-							desc.includes(query) ||
-							tags.includes(query);
-						if (statusMatch && searchMatch) {
-							card.style.display = "";
-							hasVisible = true;
-						} else {
-							card.style.display = "none";
-						}
-					});
-					const empty = container.querySelector(".projects-empty");
-					if (empty) {
-						empty.classList.toggle("hidden", hasVisible);
-						empty.classList.toggle("flex", !hasVisible);
-					}
-				}
-			}
-			customElements.define("project-filter", ProjectFilter);
-		}
-	</script>
+	{channels.length > 0 && (
+		<section id="kenh-noi-dung" class="mb-4 scroll-mt-24">
+			<div class="flex items-center gap-2 mb-4">
+				<Icon name="material-symbols:play-circle-outline" class="text-2xl text-(--primary)" />
+				<h2 class="text-2xl font-extrabold">Kênh nội dung</h2>
+			</div>
+			<p class="text-sm leading-6 opacity-75 mb-4 max-w-3xl">Kênh YouTube cá nhân được công khai số liệu thật tại thời điểm ghi nhận. Các kênh cá nhân khác không đưa vào hồ sơ chính.</p>
+			<div class="grid gap-4 md:grid-cols-2">
+				{channels.map((project) => (
+					<ProjectCard
+						id={project.id}
+						title={project.title}
+						description={project.description}
+						image={project.image}
+						tags={project.tags}
+						link={project.link}
+						status={project.status}
+						anchor={project.anchor}
+						time={project.time}
+						role={project.role}
+						result={project.result}
+					/>
+				))}
+			</div>
+		</section>
+	)}
 
+	{tools.length > 0 && (
+		<section id="cong-cu-phu" class="mb-4 scroll-mt-24">
+			<div class="flex items-center gap-2 mb-4">
+				<Icon name="material-symbols:build-circle-outline" class="text-2xl text-(--primary)" />
+				<h2 class="text-2xl font-extrabold">Công cụ phụ</h2>
+			</div>
+			<p class="text-sm leading-6 opacity-75 mb-4 max-w-3xl">Các công cụ cá nhân/nội bộ, xếp ở nhóm phụ và không tính vào 4 hệ thống AI/tự động hoá trong case study chính.</p>
+			<div class="grid gap-4 md:grid-cols-2">
+				{tools.map((project) => (
+					<ProjectCard
+						id={project.id}
+						title={project.title}
+						description={project.description}
+						image={project.image}
+						tags={project.tags}
+						link={project.link}
+						status={project.status}
+						anchor={project.anchor}
+						time={project.time}
+						role={project.role}
+						result={project.result}
+					/>
+				))}
+			</div>
+		</section>
+	)}
 </MainGridLayout>

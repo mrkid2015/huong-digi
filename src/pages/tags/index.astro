@@ -8,16 +8,19 @@ import { getTagUrl } from "@/utils/url-utils";
 
 const tags = await getTagList();
 
-// Top 10 标签排行
+// 10 thẻ xuất hiện nhiều nhất
 const topTags = [...tags].sort((a, b) => b.count - a.count).slice(0, 10);
 const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
+const title = "Thẻ bài viết";
+const description =
+	"Tất cả thẻ bài viết của Hướng Nguyễn: xây kênh, AI, dữ liệu marketing, nông nghiệp, công cụ và nghiên cứu.";
 ---
 
-<MainGridLayout title={i18n(I18nKey.tags)} description={i18n(I18nKey.allTags)}>
-    <!-- 页面标题 -->
+<MainGridLayout title={title} heading={title} description={description}>
+    <!-- Tiêu đề trang -->
     <div class="card-base px-8 py-6 mb-4">
         <div class="text-2xl font-bold text-(--primary) mb-2">
-            {i18n(I18nKey.tags)}
+            {title}
         </div>
         <p class="text-30 text-sm">
             {i18n(I18nKey.allTags)} · {tags.length} {i18n(I18nKey.tagsCount)}
@@ -45,7 +48,7 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
         </div>
     </div>
 
-    <!-- 空状态 -->
+    <!-- Trạng thái rỗng -->
     {
         tags.length === 0 && (
             <div class="card-base px-8 py-12 text-center">
@@ -58,11 +61,11 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
         )
     }
 
-    <!-- Top 10 标签排行 -->
+    <!-- Top 10 thẻ nhiều bài nhất -->
     {topTags.length > 0 && (
         <div class="card-base px-8 py-6 mt-4">
             <h2 class="text-lg font-bold text-75 mb-4">
-                Top 10
+                10 thẻ nhiều bài nhất
             </h2>
             <div class="flex flex-col gap-3">
                 {topTags.map((t, i) => (

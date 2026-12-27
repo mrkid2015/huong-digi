@@ -184,9 +184,9 @@ const minutes = remarkPluginFrontmatter.minutes;
         {bottomTags.map((tag) => (
           <a
             href={getTagUrl(tag)}
-            aria-label={`View all posts with the ${tag.trim()} tag`}
+            aria-label={`Xem tất cả bài viết có thẻ ${tag.trim()}`}
             class:list={[
-              "transition text-xs font-medium",
+              "transition text-xs font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center",
               bottomTagsAsText
                 ? "text-50 hover:text-(--primary)"
                 : "tag-item px-2.5 py-1",

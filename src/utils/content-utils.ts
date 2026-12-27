@@ -227,10 +227,11 @@ export async function getCategoryList(): Promise<Category[]> {
  */
 function tokenizeTitle(title: string): Set<string> {
 	const tokens = new Set<string>();
-	const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
+	const segmenter = new Intl.Segmenter("vi", { granularity: "word" });
 	for (const { segment, isWordLike } of segmenter.segment(title)) {
 		if (!isWordLike) continue;
-		tokens.add(segment.toLowerCase());
+		const token = segment.trim().toLowerCase();
+		if (token) tokens.add(token);
 	}
 	return tokens;
 }
@@ -258,7 +259,7 @@ function jaccardSimilarity(a: Set<string>, b: Set<string>): number {
  */
 export async function getRelatedPosts(
 	currentPost: CollectionEntry<"posts">,
-	maxCount = 5,
+	maxCount = 3,
 ): Promise<PostForList[]> {
 	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
@@ -269,74 +270,54 @@ export async function getRelatedPosts(
 		(p) => p.id !== currentPost.id && !p.data.password,
 	);
 
-	const currentTags = new Set(currentPost.data.tags || []);
+	const currentTags = new Set(
+		(currentPost.data.tags || []).map((t) => t.toLowerCase()),
+	);
 	const currentTokens = tokenizeTitle(currentPost.data.title);
-	const currentCategory = currentPost.data.category || "";
+	const currentCategory = (currentPost.data.category || "").trim();
 	const now = Date.now();
 
-	const scored = candidates.map((post) => {
-		const postTags = new Set(post.data.tags || []);
+	const scored = candidates
+		.map((post) => {
+			const postTags = new Set(
+				(post.data.tags || []).map((t) => t.toLowerCase()),
+			);
+			let sharedTags = 0;
+			for (const tag of postTags) {
+				if (currentTags.has(tag)) sharedTags++;
+			}
+			const sameCategory =
+				!!currentCategory &&
+				(post.data.category || "").trim() === currentCategory;
+			// Chỉ coi là bài liên quan khi thật sự cùng thẻ hoặc cùng chuyên mục
+			if (sharedTags === 0 && !sameCategory) return null;
 
-		// tagMatchScore (0-100)
-		const tagMatchScore = jaccardSimilarity(currentTags, postTags) * 100;
-
-		// titleSimilarityScore (0-100)
-		const postTokens = tokenizeTitle(post.data.title);
-		const titleSimilarityScore =
-			jaccardSimilarity(currentTokens, postTokens) * 100;
-
-		// timeFreshnessScore (0-30): 6 个月半衰期
-		const daysSincePublished =
-			(now - new Date(post.data.published).getTime()) / (1000 * 60 * 60 * 24);
-		const timeFreshnessScore =
-			30 * Math.exp((-Math.LN2 * daysSincePublished) / 180);
-
-		// categoryBonus (0 or 10)
-		const postCategory = post.data.category || "";
-		const categoryBonus =
-			currentCategory && postCategory && currentCategory === postCategory
-				? 10
-				: 0;
-
-		const totalScore =
-			tagMatchScore + titleSimilarityScore + timeFreshnessScore + categoryBonus;
-
-		return {
-			post,
-			totalScore,
-			tagMatchScore,
-			timeFreshnessScore,
-			categoryBonus,
-		};
-	});
-
-	// 按总分降序排列
-	scored.sort((a, b) => b.totalScore - a.totalScore);
-
-	// 优先取有标签匹配的
-	const withTagMatch = scored.filter((s) => s.tagMatchScore > 0);
-	const withoutTagMatch = scored.filter((s) => s.tagMatchScore === 0);
-
-	const result: PostForList[] = [];
-
-	for (const s of withTagMatch) {
-		if (result.length >= maxCount) break;
-		result.push({ id: s.post.id, data: s.post.data });
-	}
-
-	// 不足时从剩余候选中按 timeFreshnessScore + categoryBonus 降序补充
-	if (result.length < maxCount) {
-		withoutTagMatch.sort(
-			(a, b) =>
-				b.timeFreshnessScore +
-				b.categoryBonus -
-				(a.timeFreshnessScore + a.categoryBonus),
+			const tagMatchScore = jaccardSimilarity(currentTags, postTags) * 100;
+			const titleSimilarityScore =
+				jaccardSimilarity(currentTokens, tokenizeTitle(post.data.title)) * 100;
+			const daysSincePublished =
+				(now - new Date(post.data.published).getTime()) / (1000 * 60 * 60 * 24);
+			const timeFreshnessScore =
+				30 * Math.exp((-Math.LN2 * daysSincePublished) / 180);
+			const totalScore =
+				tagMatchScore +
+				titleSimilarityScore +
+				timeFreshnessScore +
+				(sameCategory ? 10 : 0);
+			return { post, totalScore };
+		})
+		.filter((item): item is { post: (typeof candidates)[number]; totalScore: number } =>
+			item !== null,
 		);
-		for (const s of withoutTagMatch) {
-			if (result.length >= maxCount) break;
-			result.push({ id: s.post.id, data: s.post.data });
-		}
-	}
 
-	return result;
+	scored.sort(
+		(a, b) =>
+			b.totalScore - a.totalScore ||
+			b.post.data.published.getTime() - a.post.data.published.getTime(),
+	);
+
+	return scored.slice(0, Math.max(0, Math.min(maxCount, 3))).map((s) => ({
+		id: s.post.id,
+		data: s.post.data,
+	}));
 }

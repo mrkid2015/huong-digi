@@ -5,11 +5,13 @@ import { type ZodType, z } from "astro/zod";
 
 type PostData = {
 	title: string;
+	seoTitle: string;
 	published: Date;
 	updated?: Date;
 	draft: boolean;
 	description: string;
 	image: string;
+	imageAlt: string;
 	tags: string[];
 	category: string | null;
 	lang: string;
@@ -52,6 +54,18 @@ type ProjectData = {
 	link: ProjectLink[];
 	status: string;
 	lang: string;
+	/** Case study chính (hiển thị đầu trang Dự án) */
+	featured: boolean;
+	/** Thời gian dự án/case study */
+	time: string;
+	/** Vai trò của Hướng trong dự án */
+	role: string;
+	/** Kết quả thật, ngắn gọn */
+	result: string;
+	/** Anchor ổn định trên trang /projects/ */
+	anchor: string;
+	/** Nhóm hiển thị: primary (case study chính) | channel (kênh nội dung) | tool (công cụ phụ) */
+	kind: string;
 };
 
 type ContentCollection<T> = CollectionConfig<
@@ -63,11 +77,13 @@ const postsCollection: ContentCollection<PostData> = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
 	schema: z.object({
 		title: z.string(),
+		seoTitle: z.string().optional().default(""),
 		published: z.date(),
 		updated: z.date().optional(),
 		draft: z.boolean().optional().default(false),
 		description: z.string().optional().default(""),
 		image: z.string().optional().default(""),
+		imageAlt: z.string().optional().default(""),
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().nullable().default(""),
 		lang: z.string().optional().default(""),
@@ -127,6 +143,12 @@ const projectsCollection: ContentCollection<ProjectData> = defineCollection({
 			.default([]),
 		status: z.string().optional().default(""),
 		lang: z.string().optional().default(""),
+		featured: z.boolean().optional().default(false),
+		time: z.string().optional().default(""),
+		role: z.string().optional().default(""),
+		result: z.string().optional().default(""),
+		anchor: z.string().optional().default(""),
+		kind: z.string().optional().default("tool"),
 	}),
 });
 

@@ -1,296 +1,242 @@
 ---
-import QuickActions from "@/components/common/QuickActions.astro";
+import { Icon } from "astro-icon/components";
 import siteContent from "@/data/siteContent.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { getSortedPosts } from "@/utils/content-utils";
 import "@/styles/banner-home.css";
 
-interface CardMetric {
-	value: string;
-	label: string;
-}
-interface ProfileCard {
-	group: string;
-	year: string;
-	time: string;
-	title: string;
-	desc: string;
-	metrics: CardMetric[];
-	tags: string[];
-	href?: string;
-}
+const { summary, achievements, experience, caseStudies, skills, research, education, channels } = siteContent;
 
-const { hero, filters } = siteContent;
+const posts = (await getSortedPosts()).slice(0, 3).map((entry) => {
+	const date = new Date(entry.data.published);
+	const pad = (n: number) => String(n).padStart(2, "0");
+	return {
+		id: entry.id,
+		title: entry.data.title,
+		description: entry.data.description,
+		category: entry.data.category,
+		date: `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`,
+		href: `/posts/${entry.id.replace(/\.(md|mdx)$/i, "")}/`,
+	};
+});
 
-// Sắp xếp thẻ theo thời gian: mới/năm gần nhất trước, cũ nhất sau.
-// Trong cùng một năm, thẻ có tháng bắt đầu (mm/yyyy) mới hơn sẽ đứng trước.
-const cardSortKey = (card: ProfileCard) => {
-	const year =
-		Number.parseInt(card.year, 10) ||
-		Number.parseInt(card.time.match(/\b(19|20)\d{2}\b/)?.[0] ?? "", 10) ||
-		0;
-	const monthMatch = card.time.match(/\b(\d{1,2})\/\d{4}\b/);
-	const month = monthMatch
-		? Number.parseInt(monthMatch[1], 10)
-		: /nay/i.test(card.time)
-			? 12
-			: 0;
-	return { year, month };
-};
-
-const cards = ([...siteContent.cards] as unknown as ProfileCard[]).sort(
-	(a, b) => {
-		const ka = cardSortKey(a);
-		const kb = cardSortKey(b);
-		return kb.year - ka.year || kb.month - ka.month;
-	},
-);
+const anchors = [
+	{ label: "Kinh nghiệm", href: "#kinh-nghiem" },
+	{ label: "Dự án", href: "#du-an-noi-bat" },
+	{ label: "Kỹ năng", href: "#ky-nang" },
+	{ label: "Nghiên cứu", href: "#nghien-cuu" },
+	{ label: "Liên hệ", href: "/lien-he/" },
+];
 ---
 
-<MainGridLayout heading="Hướng Nguyễn — Marketing Manager tại ECO AGRO VN" description="Trang cá nhân của Hướng Nguyễn: kinh nghiệm marketing, dự án, kênh nội dung, nghiên cứu TikTok Livestream và blog.">
-  <section class="card-base p-6 md:p-8 mb-4 onload-animation">
-    <p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">{hero.eyebrow}</p>
-    <h2 class="text-3xl md:text-4xl font-extrabold mt-2 tracking-tight" style="font-family: var(--font-banner-title, inherit)">{hero.heading}</h2>
-    <p class="mt-4 leading-7 opacity-80">{hero.intro}</p>
-    <QuickActions class="mt-6" />
-  </section>
+<MainGridLayout
+	title="Hướng Nguyễn — Digital Marketer tại ECO AGRO VN"
+	heading="Hướng Nguyễn — Digital Marketer tại ECO AGRO VN"
+	description="Hồ sơ nghề nghiệp của Hướng Nguyễn — Digital Marketer tại ECO AGRO VN, Cần Thơ. Một mình phụ trách kênh, quảng cáo, website và Zalo; ứng dụng AI và tự động hoá vào marketing."
+>
+	<!-- Thành tích nổi bật -->
+	<section id="thanh-tich" class="mb-4 onload-animation" aria-labelledby="thanh-tich-heading">
+		<div class="flex items-center gap-2 mb-3">
+			<Icon name="material-symbols:auto-awesome" class="text-2xl text-(--primary)" />
+			<h2 id="thanh-tich-heading" class="text-2xl font-extrabold">Thành tích nổi bật</h2>
+		</div>
+		<div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+			{achievements.map((item) => (
+				<div class="card-base p-4 md:p-5">
+					<p class="text-2xl md:text-3xl font-extrabold text-(--primary) leading-tight">{item.value}</p>
+					<p class="text-[15px] font-bold mt-1">{item.label}</p>
+					<p class="text-[13px] leading-5 opacity-70 mt-1.5">{item.note}</p>
+				</div>
+			))}
+		</div>
+	</section>
 
-  <div class="flex flex-wrap gap-2 mb-4" id="profile-filters" role="group" aria-label="Lọc thẻ hồ sơ">
-    {filters.map((filter, index) => (
-      <button
-        type="button"
-        data-filter={filter}
-        aria-pressed={index === 0 ? "true" : "false"}
-        class:list={["profile-filter btn-regular px-4 py-2 rounded-full text-sm font-bold cursor-pointer select-none", index === 0 && "active"]}
-      >{filter}</button>
-    ))}
-    <span id="profile-filter-status" class="ml-auto self-center text-xs font-medium opacity-60" aria-live="polite">{cards.length} thẻ</span>
-  </div>
+	<!-- Tóm tắt hồ sơ 3–4 dòng -->
+	<section class="card-base p-5 md:p-7 mb-5 onload-animation" aria-labelledby="tom-tat-heading">
+		<h2 id="tom-tat-heading" class="text-xl md:text-2xl font-extrabold">Tóm tắt hồ sơ</h2>
+		<div class="mt-3 space-y-2 text-[15px] md:text-base leading-7 opacity-85">
+			{summary.lines.map((line) => <p>{line}</p>)}
+		</div>
+	</section>
 
-  <section id="profile-cards" class="profile-timeline flex flex-col gap-3" aria-live="polite">
-    {cards.map((card, index) => {
-      const isExternal = !!card.href && /^https?:\/\//i.test(card.href);
-      return (
-        <a
-          href={card.href || "#"}
-          data-card-href={card.href || ""}
-          data-group={card.group}
-          data-year={card.year}
-          data-time={card.time}
-          data-title={card.title}
-          data-desc={card.desc}
-          target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noopener noreferrer" : undefined}
-          aria-label={`${card.title} — xem chi tiết`}
-          class="profile-card card-base relative onload-animation group block no-underline text-inherit transition-colors hover:border-(--primary)/30"
-          style={`animation-delay: calc(var(--content-delay) + ${index * 40}ms)`}
-        >
-          <span class="profile-card-marker" aria-hidden="true"></span>
-          <div class="flex flex-col sm:grid sm:grid-cols-[92px_minmax(0,1fr)] gap-1.5 sm:gap-4 p-4 md:p-5">
-            <div class="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0">
-              <span class="text-lg md:text-xl font-extrabold leading-none text-(--primary)">{card.year}</span>
-              <span class="text-[11px] md:text-xs font-medium opacity-55 leading-snug">{card.time}</span>
-            </div>
-            <div class="min-w-0">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-(--btn-regular-bg) text-(--btn-content)">
-                {card.group}
-              </span>
-              <h3 class="text-lg md:text-xl font-extrabold mt-2 leading-snug group-hover:text-(--primary) transition-colors">
-                {card.title}
-              </h3>
-              <p class="mt-2 text-sm md:text-[15px] leading-6 opacity-80">{card.desc}</p>
+	<!-- Điều hướng nhanh trong trang -->
+	<nav class="mb-5 flex flex-wrap items-center gap-2" aria-label="Điều hướng nội dung chính">
+		{anchors.map((item) => (
+			<a href={item.href} class="btn-regular inline-flex min-h-11 items-center px-4 py-2 rounded-full text-[15px] md:text-sm font-bold no-underline">{item.label}</a>
+		))}
+	</nav>
 
-              {card.metrics && card.metrics.length > 0 && (
-                <dl class="flex flex-wrap gap-2 mt-3">
-                  {card.metrics.map((metric) => (
-                    <div class="profile-metric rounded-xl border border-black/8 dark:border-white/10 px-3 py-2">
-                      <dt class="text-[10px] uppercase tracking-wide opacity-50 leading-tight">{metric.label}</dt>
-                      <dd class="text-sm font-extrabold mt-0.5 leading-tight">{metric.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+	<!-- Kinh nghiệm -->
+	<section id="kinh-nghiem" class="card-base p-5 md:p-7 mb-4 onload-animation">
+		<div class="flex items-center gap-2 mb-4">
+			<Icon name="material-symbols:work-outline" class="text-2xl text-(--primary)" />
+			<h2 class="text-2xl font-extrabold">Kinh nghiệm</h2>
+		</div>
+		<div class="flex flex-col gap-4">
+			{experience.map((item) => {
+				const isExternal = /^https?:\/\//i.test(item.href);
+				const isSelf = item.href === "/" || item.href === "";
+				return (
+					<article class="rounded-2xl border border-black/8 dark:border-white/10 p-4 md:p-5">
+						<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+							<h3 class="text-lg font-extrabold">{item.role} <span class="text-(--primary)">· {item.company}</span></h3>
+							<span class="text-[13px] font-bold opacity-60">{item.time}</span>
+						</div>
+						<dl class="mt-3 grid gap-2 text-[15px] md:text-sm leading-7 md:leading-6">
+							<div><dt class="inline font-bold">Phạm vi: </dt><dd class="inline opacity-80">{item.scope}</dd></div>
+							<div><dt class="inline font-bold">Công việc: </dt><dd class="inline opacity-80">{item.work}</dd></div>
+							<div><dt class="inline font-bold">Kết quả: </dt><dd class="inline opacity-85">{item.result}</dd></div>
+						</dl>
+						{!isSelf && (
+							<a
+								href={item.href}
+								target={isExternal ? "_blank" : undefined}
+								rel={isExternal ? "noopener noreferrer" : undefined}
+								class="inline-flex items-center gap-1 mt-3 min-h-11 text-[15px] md:text-sm font-bold text-(--primary) no-underline"
+							>
+								Xem chi tiết <span aria-hidden="true">{isExternal ? "↗" : "→"}</span>
+							</a>
+						)}
+					</article>
+				);
+			})}
+		</div>
+	</section>
 
-              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mt-3">
-                {card.tags && card.tags.length > 0 ? (
-                  <div class="flex flex-wrap gap-x-2.5 gap-y-1 text-xs font-medium opacity-60">
-                    {card.tags.map((tag) => <span>#{tag}</span>)}
-                  </div>
-                ) : <span></span>}
-                <span class="inline-flex items-center gap-1 text-xs font-bold text-(--primary) opacity-80 group-hover:opacity-100">
-                  Xem chi tiết <span aria-hidden="true">{isExternal ? "↗" : "→"}</span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </a>
-      );
-    })}
-    <p id="profile-empty" class="hidden card-base p-6 text-center text-sm opacity-70">Chưa có nội dung trong nhóm này.</p>
-  </section>
+	<!-- Dự án tiêu biểu -->
+	<section id="du-an-noi-bat" class="mb-4 onload-animation">
+		<div class="flex items-center justify-between gap-3 mb-4">
+			<div class="flex items-center gap-2">
+				<Icon name="material-symbols:rocket-launch-outline" class="text-2xl text-(--primary)" />
+				<h2 class="text-2xl font-extrabold">Dự án tiêu biểu</h2>
+			</div>
+			<a href="/projects/" class="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-(--primary) no-underline">Tất cả dự án →</a>
+		</div>
+		<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+			{caseStudies.map((project) => (
+				<article class="card-base overflow-hidden flex flex-col">
+					<a href={project.href} class="block relative aspect-[16/9] overflow-hidden bg-(--btn-regular-bg)" aria-label={`Xem dự án: ${project.title}`}>
+						<img
+							src={project.image}
+							alt={`Minh hoạ dự án ${project.title}`}
+							loading="lazy"
+							decoding="async"
+							class="w-full h-full object-cover transition duration-300 hover:scale-[1.03]"
+						/>
+					</a>
+					<div class="p-4 flex flex-col flex-1">
+						<div class="flex flex-wrap items-center gap-2 text-[13px] md:text-xs font-bold">
+							<span class="rounded-full px-2 py-0.5 bg-(--primary)/12 text-(--primary)">{project.status}</span>
+							<span class="opacity-60">{project.time}</span>
+						</div>
+						<h3 class="text-lg font-extrabold mt-2 leading-snug">
+							<a href={project.href} class="inline-flex min-h-11 items-center no-underline text-inherit hover:text-(--primary)">{project.title}</a>
+						</h3>
+						<p class="text-[13px] font-bold opacity-60 mt-1">{project.role}</p>
+						<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-80 mt-2"><strong>Giải pháp:</strong> {project.solution}</p>
+						<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-85 mt-2"><strong>Kết quả:</strong> {project.result}</p>
+						<div class="mt-auto pt-3 flex flex-wrap items-center gap-x-3 gap-y-0 text-[13px] md:text-xs font-bold">
+							<a href={project.href} class="inline-flex min-h-11 items-center text-(--primary) no-underline">Xem case study →</a>
+							{project.evidence?.map((ev) => (
+								<a href={ev.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center opacity-70 hover:opacity-100 no-underline">{ev.label} ↗</a>
+							))}
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
 
-  <dialog id="profile-detail" class="profile-detail-dialog card-base p-0 w-[min(92vw,34rem)] rounded-2xl" aria-labelledby="profile-detail-title">
-    <div class="p-5 md:p-6">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-xs font-bold uppercase tracking-wide text-(--primary)">
-            <span id="profile-detail-group"></span> · <span id="profile-detail-time"></span>
-          </p>
-          <h3 id="profile-detail-title" class="text-xl font-extrabold mt-1 leading-snug"></h3>
-        </div>
-        <button type="button" id="profile-detail-close" aria-label="Đóng" class="btn-plain rounded-full h-9 w-9 shrink-0 font-bold">✕</button>
-      </div>
-      <p id="profile-detail-desc" class="mt-3 text-sm leading-6 opacity-80"></p>
-      <p class="mt-4 text-xs opacity-60">Thẻ này chưa có liên kết chi tiết riêng. Bạn có thể xem toàn bộ dự án hoặc liên hệ trao đổi thêm.</p>
-      <div class="flex flex-wrap gap-2 mt-4">
-        <a href="/projects/" class="btn-regular px-4 py-2 rounded-full text-sm font-bold">Xem dự án</a>
-        <a href="/lien-he/" class="btn-plain px-4 py-2 rounded-full text-sm font-bold">Liên hệ</a>
-      </div>
-    </div>
-  </dialog>
+	<!-- Kỹ năng & công cụ -->
+	<section id="ky-nang" class="card-base p-5 md:p-7 mb-4 onload-animation">
+		<div class="flex items-center gap-2 mb-4">
+			<Icon name="material-symbols:build-circle-outline" class="text-2xl text-(--primary)" />
+			<h2 class="text-2xl font-extrabold">Kỹ năng &amp; công cụ</h2>
+		</div>
+		<div class="grid md:grid-cols-2 gap-3">
+			{skills.map((group) => (
+				<div class="rounded-2xl border border-black/8 dark:border-white/10 p-4">
+					<h3 class="text-sm font-extrabold text-(--primary) uppercase tracking-wide">{group.group}</h3>
+					<p class="text-[15px] md:text-sm font-bold mt-1.5 leading-7 md:leading-6">{group.items}</p>
+					<p class="text-[13px] md:text-xs leading-5 opacity-70 mt-1.5"><strong>Bằng chứng:</strong> {group.evidence}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- Nghiên cứu -->
+	<section id="nghien-cuu" class="card-base p-5 md:p-7 mb-4 onload-animation">
+		<div class="flex items-center gap-2 mb-3">
+			<Icon name="material-symbols:menu-book-outline" class="text-2xl text-(--primary)" />
+			<h2 class="text-2xl font-extrabold">Nghiên cứu</h2>
+		</div>
+		<p class="text-[15px] md:text-sm leading-7 md:leading-6"><strong>{research.title}</strong> — <em>Review of Marketing Science</em></p>
+		<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-80 mt-1">Tác giả: {research.author} · {research.role}</p>
+		<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-70 mt-1">{research.online} · {research.issue} · DOI: {research.doi}</p>
+		<a href={research.doiUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 min-h-11 text-[15px] md:text-sm font-bold text-(--primary) no-underline">Xem DOI ↗</a>
+	</section>
+
+	<!-- Học vấn & ngôn ngữ -->
+	<section id="hoc-van" class="card-base p-5 md:p-7 mb-4 onload-animation">
+		<div class="flex items-center gap-2 mb-3">
+			<Icon name="material-symbols:school-outline" class="text-2xl text-(--primary)" />
+			<h2 class="text-2xl font-extrabold">Học vấn &amp; ngôn ngữ</h2>
+		</div>
+		<p class="text-[15px] md:text-sm leading-7 md:leading-6"><strong>{education.school}</strong> — {education.major}, {education.time}</p>
+		<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-80 mt-1">Trạng thái: {education.status} · {education.english}</p>
+	</section>
+
+	<!-- Kênh nội dung -->
+	<section id="kenh-noi-dung" class="card-base p-5 md:p-7 mb-4 onload-animation">
+		<div class="flex items-center gap-2 mb-4">
+			<Icon name="material-symbols:play-circle-outline" class="text-2xl text-(--primary)" />
+			<h2 class="text-2xl font-extrabold">Kênh nội dung</h2>
+		</div>
+		<div class="grid md:grid-cols-2 gap-3">
+			{channels.map((channel) => (
+				<a
+					href={channel.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="rounded-2xl border border-black/8 dark:border-white/10 p-4 no-underline text-inherit hover:border-(--primary)/40 transition-colors block"
+				>
+					<p class="text-[13px] md:text-xs font-bold uppercase tracking-wide text-(--primary)">{channel.platform}</p>
+					<h3 class="text-lg font-extrabold mt-1">{channel.name}</h3>
+					<p class="text-[15px] md:text-sm opacity-70 mt-0.5">{channel.handle}</p>
+					<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-80 mt-2">{channel.stats}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<!-- Bài mới nhất -->
+	<section id="bai-moi" class="card-base p-5 md:p-7 mb-4 onload-animation">
+		<div class="flex items-center justify-between gap-3 mb-4">
+			<div class="flex items-center gap-2">
+				<Icon name="material-symbols:article-outline" class="text-2xl text-(--primary)" />
+				<h2 class="text-2xl font-extrabold">Bài viết mới nhất</h2>
+			</div>
+			<a href="/blog/" class="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-(--primary) no-underline">Xem blog →</a>
+		</div>
+		<div class="grid md:grid-cols-3 gap-3">
+			{posts.map((post) => (
+				<a href={post.href} class="rounded-2xl border border-black/8 dark:border-white/10 p-4 no-underline text-inherit hover:border-(--primary)/40 transition-colors block">
+					<p class="text-[13px] md:text-xs font-bold opacity-60">{post.category} · {post.date}</p>
+					<h3 class="text-base font-extrabold mt-1.5 leading-snug">{post.title}</h3>
+					<p class="text-[15px] md:text-sm leading-7 md:leading-6 opacity-75 mt-2">{post.description}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<!-- CTA cuối trang -->
+	<section class="card-base p-6 md:p-8 onload-animation text-center">
+		<h2 class="text-2xl font-extrabold">Cần trao đổi về marketing, nội dung hoặc tự động hoá?</h2>
+		<p class="mt-2 text-[15px] md:text-base opacity-80 max-w-2xl mx-auto">Tôi nhận dự án freelance ngoài giờ khi thật sự phù hợp và phản hồi trong 1–2 ngày làm việc.</p>
+		<div class="mt-5 flex flex-wrap justify-center gap-2.5">
+			<a href="/projects/#du-an-noi-bat" class="btn-regular inline-flex min-h-11 items-center justify-center px-5 py-2.5 rounded-full font-bold no-underline">Xem dự án tiêu biểu</a>
+			<a href="/lien-he/" class="btn-regular inline-flex min-h-11 items-center justify-center px-5 py-2.5 rounded-full font-bold no-underline">Kết nối trao đổi</a>
+			<a href="/cv-huong-nguyen.pdf" target="_blank" rel="noopener noreferrer" class="btn-plain inline-flex min-h-11 items-center justify-center px-5 py-2.5 rounded-full font-bold no-underline">Tải CV</a>
+		</div>
+	</section>
 </MainGridLayout>
-
-<script>
-  // Dùng uỷ quyền sự kiện trên document: sau khi Swup thay nội dung trang,
-  // các nút lọc và thẻ mới vẫn hoạt động mà không cần gắn lại listener.
-  const win = window as typeof window & { __huongProfileDelegation?: boolean };
-
-  if (!win.__huongProfileDelegation) {
-    win.__huongProfileDelegation = true;
-
-    const getDialog = () => document.getElementById("profile-detail") as HTMLDialogElement | null;
-
-    const closeDetail = () => {
-      const dialog = getDialog();
-      if (dialog?.open) dialog.close();
-    };
-
-    const openDetail = (card: HTMLElement) => {
-      const dialog = getDialog();
-      if (!dialog || typeof dialog.showModal !== "function") return;
-      const setText = (id: string, value: string) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = value;
-      };
-      setText("profile-detail-group", card.dataset.group || "");
-      setText("profile-detail-time", card.dataset.time || "");
-      setText("profile-detail-title", card.dataset.title || "");
-      setText("profile-detail-desc", card.dataset.desc || "");
-      dialog.showModal();
-    };
-
-    const applyFilter = (bar: HTMLElement, activeButton: HTMLButtonElement) => {
-      const filter = activeButton.dataset.filter || "Tất cả";
-      bar.querySelectorAll<HTMLButtonElement>(".profile-filter").forEach((button) => {
-        const isActive = button === activeButton;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
-      });
-      let visibleCount = 0;
-      const allCards = document.querySelectorAll<HTMLElement>("#profile-cards .profile-card");
-      allCards.forEach((card) => {
-        const visible = filter === "Tất cả" || card.dataset.group === filter;
-        card.hidden = !visible;
-        if (visible) visibleCount += 1;
-      });
-      const countStatus = document.getElementById("profile-filter-status");
-      if (countStatus) {
-        countStatus.textContent = `${visibleCount}/${allCards.length} thẻ`;
-      }
-      const empty = document.getElementById("profile-empty");
-      if (empty) empty.classList.toggle("hidden", visibleCount > 0);
-    };
-
-    document.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const filterButton = target.closest<HTMLButtonElement>("#profile-filters .profile-filter");
-      if (filterButton) {
-        const bar = filterButton.closest<HTMLElement>("#profile-filters");
-        if (bar) applyFilter(bar, filterButton);
-        return;
-      }
-
-      const card = target.closest<HTMLElement>("#profile-cards .profile-card");
-      if (card) {
-        if (!card.dataset.cardHref) {
-          event.preventDefault();
-          openDetail(card);
-        }
-        return;
-      }
-
-      if (target.closest("#profile-detail-close")) {
-        closeDetail();
-        return;
-      }
-
-      const dialog = getDialog();
-      if (dialog && target === dialog) closeDetail();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeDetail();
-        return;
-      }
-      if (event.key !== "Enter" && event.key !== " ") return;
-      const target = event.target;
-      if (!(target instanceof HTMLElement)) return;
-      if (!target.matches("#profile-cards .profile-card")) return;
-      if (target.dataset.cardHref) return;
-      event.preventDefault();
-      openDetail(target);
-    });
-  }
-</script>
-
-<style>
-  .profile-filter.active {
-    background: var(--primary);
-    color: white;
-  }
-  .profile-card[hidden] {
-    display: none;
-  }
-  .profile-card {
-    padding-left: 1.35rem;
-    overflow: visible;
-  }
-  .profile-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 1.15rem;
-    bottom: 1.15rem;
-    width: 2px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--primary) 28%, transparent);
-  }
-  .profile-card-marker {
-    position: absolute;
-    left: -4px;
-    top: 1.3rem;
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--primary);
-    box-shadow: 0 0 0 3px var(--page-bg, #fff);
-  }
-  .profile-detail-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(3px);
-  }
-  @media (max-width: 640px) {
-    .profile-card {
-      padding-left: 1.1rem;
-    }
-    .profile-card::before {
-      top: 1rem;
-      bottom: 1rem;
-    }
-    .profile-card-marker {
-      top: 1.15rem;
-    }
-  }
-</style>

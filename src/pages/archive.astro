@@ -1,10 +1,12 @@
 ---
 import ArchivePanel from "@components/controls/ArchivePanel.astro";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+const title = "Lưu trữ bài viết";
+const description =
+	"Toàn bộ bài viết của Hướng Nguyễn — Digital Marketer, sắp xếp theo năm và lọc được theo chuyên mục hoặc thẻ.";
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)}>
+<MainGridLayout title={title} heading={title} description={description}>
   <ArchivePanel />
 </MainGridLayout>

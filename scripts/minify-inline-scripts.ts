@@ -67,19 +67,24 @@ async function main() {
 		const html = await fs.readFile(file, "utf-8");
 		let fileSaved = 0;
 
-		const output = html.replace(
-			SCRIPT_RE,
-			(whole, attrs: string, code: string) => {
-				if (!shouldMinify(attrs)) return whole;
-				const minified = minifyInline(code, file);
-				if (minified === code) return whole;
-				scriptCount++;
-				fileSaved +=
-					Buffer.byteLength(code, "utf-8") -
-					Buffer.byteLength(minified, "utf-8");
-				return `<script${attrs}>${minified}</script>`;
-			},
-		);
+		// Gỡ các chú thích HTML chứa chữ Hán còn sót từ theme gốc để đầu ra sạch tiếng Trung.
+		const output = html
+			.replace(
+				SCRIPT_RE,
+				(whole, attrs: string, code: string) => {
+					if (!shouldMinify(attrs)) return whole;
+					const minified = minifyInline(code, file);
+					if (minified === code) return whole;
+					scriptCount++;
+					fileSaved +=
+						Buffer.byteLength(code, "utf-8") -
+						Buffer.byteLength(minified, "utf-8");
+					return `<script${attrs}>${minified}</script>`;
+				},
+			)
+			.replace(/<!--[\s\S]*?-->/g, (comment) =>
+				/[\u4e00-\u9fff]/.test(comment) ? "" : comment,
+			);
 
 		if (fileSaved !== 0 || output !== html) {
 			await fs.writeFile(file, output);

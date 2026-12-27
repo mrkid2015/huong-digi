@@ -622,9 +622,9 @@ function portal(node: HTMLElement) {
 
 <!-- Trigger Button -->
 <button 
-  class="btn-regular rounded-lg h-12 px-6 gap-2 hover:scale-105 active:scale-95 whitespace-nowrap"
+  class="btn-regular rounded-lg min-h-11 px-5 gap-2 hover:scale-105 active:scale-95 whitespace-nowrap"
   on:click={generatePoster}
-  aria-label="Generate Share Poster"
+  aria-label="Tạo ảnh poster chia sẻ bài viết"
 >
   <Icon icon="material-symbols:share" />
   <span>{i18n(I18nKey.shareArticle)}</span>
@@ -636,12 +636,12 @@ function portal(node: HTMLElement) {
 {#if showModal}
   <!-- svelte-ignore a11y-click-events-have-key-events -->
   <!-- svelte-ignore a11y-no-static-element-interactions -->
-  <div use:portal class="fixed inset-0 z-9999 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 transition-opacity" on:click={closeModal}>
-    <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-[440px] w-full max-h-[90vh] overflow-y-auto flex flex-col shadow-2xl transform transition-all" on:click={(e) => e.stopPropagation()}>
+  <div use:portal class="fixed inset-0 z-9999 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 transition-opacity" role="presentation" on:click={closeModal}>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-[440px] w-full max-h-[90vh] overflow-y-auto flex flex-col shadow-2xl transform transition-all" role="dialog" aria-modal="true" aria-label="Chia sẻ bài viết" on:click={(e) => e.stopPropagation()}>
       
       <div class="p-6 flex justify-center bg-gray-50 dark:bg-gray-900 min-h-[200px] items-center">
         {#if posterImage}
-          <img src={posterImage} alt="Poster" class="max-w-full h-auto shadow-lg rounded-lg" />
+          <img src={posterImage} alt="Ảnh poster chia sẻ bài viết" class="max-w-full h-auto shadow-lg rounded-lg" />
         {:else}
            <div class="flex flex-col items-center gap-3">
              <div class="w-8 h-8 border-2 border-gray-200 rounded-full animate-spin" style="border-top-color: {themeColor}"></div>

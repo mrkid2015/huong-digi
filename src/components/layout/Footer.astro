@@ -1,66 +1,42 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
-import { profileConfig } from "@/config";
+import "dayjs/locale/vi";
+import { contactConfig } from "@/config/contactConfig";
+import { profileConfig } from "@/config/profileConfig";
 import { url } from "@/utils/url-utils";
 
 const currentYear = new Date().getFullYear();
-
-// 读取FooterConfig.html文件内容
-let customFooterHtml = "";
-try {
-	const footerHtmlPath = path.join(
-		process.cwd(),
-		"src",
-		"config",
-		"FooterConfig.html",
-	);
-	customFooterHtml = fs.readFileSync(footerHtmlPath, "utf-8");
-	// 移除HTML注释
-	customFooterHtml = customFooterHtml.replace(/<!--[\s\S]*?-->/g, "").trim();
-} catch (error) {
-	console.warn(
-		"FooterConfig.html 读取失败:",
-		error instanceof Error ? error.message : String(error),
-	);
-}
+const zaloUrl = contactConfig.zalo;
 ---
 
-<!-- 页脚：普通流位于文档末尾。site-footer 是 immersive-reading 的隐藏选择器，
-     pointer-events-auto 用于覆盖首页 banner 下父级的 pointer-events: none，两者勿删 -->
+<!-- Chân trang: toàn bộ nhãn tiếng Việt, link nội bộ rõ ràng -->
 <footer class="site-footer pointer-events-auto pb-4 md:pb-6">
 	<div
-		class="transition border-t border-black/10 dark:border-white/15 mt-10 mb-5 border-dashed mx-32"
+		class="transition border-t border-black/10 dark:border-white/15 mt-10 mb-5 border-dashed mx-8 md:mx-32"
 	>
 	</div>
 
-	<div class="transition flex flex-col items-center justify-center px-6">
-		<div class="transition text-50 text-sm text-center wrap">
-			<div class="mb-2">
-				{customFooterHtml && <div set:html={customFooterHtml} />}
-			</div>
-			<div class="mx-0.5 my-2.5 flex gap-x-2 gap-y-2.5 justify-center flex-wrap">
-				&copy; <span id="copyright-year">{currentYear}</span>
-				{profileConfig.name}. All Rights Reserved.
-				<span aria-hidden="true">/</span>
+	<div class="transition flex flex-col items-center justify-center px-6 gap-3">
+		<p class="text-sm text-50 text-center">
+			<span class="font-semibold text-(--primary)">{profileConfig.name}</span>
+			· Digital Marketer tại ECO AGRO VN · Cần Thơ
+		</p>
+		<nav class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm" aria-label="Liên kết chân trang">
+			<a class="transition link text-(--primary) font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center px-1.5" href={url("/projects/")}>Dự án</a>
+			<a class="transition link text-(--primary) font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center px-1.5" href={url("/blog/")}>Blog</a>
+			<a class="transition link text-(--primary) font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center px-1.5" href={url("/about/")}>Giới thiệu</a>
+			<a class="transition link text-(--primary) font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center px-1.5" href={url("/lien-he/")}>Liên hệ</a>
+			<a class="transition link text-(--primary) font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center px-1.5" href={url("/cv-huong-nguyen.pdf")}>Tải CV</a>
+			{zaloUrl && (
 				<a
-					class="transition link text-(--primary) font-medium"
+					class="transition link text-(--primary) font-medium inline-flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 items-center justify-center px-1.5"
+					href={zaloUrl}
 					target="_blank"
-					href={url("rss.xml")}>RSS</a
-				>
-				<span aria-hidden="true">/</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href={url("atom.xml")}>Atom</a
-				>
-				<span aria-hidden="true">/</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href={url("sitemap-index.xml")}>Sitemap</a
-				>
-			</div>
-		</div>
+					rel="noopener noreferrer"
+				>Zalo</a>
+			)}
+		</nav>
+		<p class="text-xs text-40 text-center">
+			&copy; {currentYear} {profileConfig.name}. Nội dung do tôi tự viết và tự chịu trách nhiệm.
+		</p>
 	</div>
 </footer>

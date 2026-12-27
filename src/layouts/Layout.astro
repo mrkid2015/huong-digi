@@ -1,5 +1,6 @@
 ---
 import CloudflareWebAnalytics from "@components/analytics/CloudflareWebAnalytics.astro";
+import GoogleTagManager from "@components/analytics/GoogleTagManager.astro";
 import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
@@ -103,8 +104,10 @@ const navbarPanelBlur = Math.max(
 );
 
 let pageTitle: string;
+const siteTitlePattern = new RegExp(`(^|\\s|—|\\||·)${siteConfig.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`);
 if (title) {
-	pageTitle = `${title} - ${siteConfig.title}`;
+	// Tránh lặp tên tác giả nếu tiêu đề trang đã có sẵn "Hướng Nguyễn".
+	pageTitle = siteTitlePattern.test(title) ? title : `${title} - ${siteConfig.title}`;
 } else {
 	pageTitle = siteConfig.subtitle
 		? `${siteConfig.title} - ${siteConfig.subtitle}`
@@ -147,10 +150,14 @@ if (isGeneratedOg) {
 	ogImageUrl = postCoverImage; // 已由文章页算成绝对 URL
 	ogImageWidth = propsOgImageWidth;
 	ogImageHeight = propsOgImageHeight;
-} else if (siteLogo?.url) {
-	ogImageUrl = siteLogo.url;
-	ogImageWidth = siteLogo.width;
-	ogImageHeight = siteLogo.height;
+} else {
+	// Ảnh chia sẻ mặc định: tên + chức danh + định vị (không dùng logo đơn lẻ).
+	ogImageUrl = new URL(
+		"/assets/images/huong/og-huong-nguyen.png",
+		Astro.site,
+	).toString();
+	ogImageWidth = 1200;
+	ogImageHeight = 630;
 }
 const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
@@ -158,7 +165,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 ---
 
 <!doctype html>
-<html lang={siteLang} class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode={backgroundWallpaper.mode} data-fullscreen-layout={fullscreenLayout} data-has-wallpaper={hasWallpaper ? "" : undefined} data-tag-style={siteConfig.tagStyle ?? "pill"} data-category-style={siteConfig.categoryStyle ?? "rectangle"}>
+<html lang={siteLang} class="bg-(--page-bg) text-[16px]" data-wallpaper-mode={backgroundWallpaper.mode} data-fullscreen-layout={fullscreenLayout} data-has-wallpaper={hasWallpaper ? "" : undefined} data-tag-style={siteConfig.tagStyle ?? "pill"} data-category-style={siteConfig.categoryStyle ?? "rectangle"}>
   <head>
     <meta charset="UTF-8" />
     <style is:inline>
@@ -166,6 +173,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 		</style>
     {analyticsConfig?.cloudflareWebAnalyticsToken && (
             <CloudflareWebAnalytics token={analyticsConfig.cloudflareWebAnalyticsToken} />
+    )}
+    {analyticsConfig?.googleTagManagerId && (
+            <GoogleTagManager gtmId={analyticsConfig.googleTagManagerId} />
     )}
     {analyticsConfig?.googleAnalyticsId && (
             <GoogleAnalytics analyticsId={analyticsConfig.googleAnalyticsId} />
@@ -526,6 +536,17 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       },
     ]}
   >
+    {analyticsConfig?.googleTagManagerId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${analyticsConfig.googleTagManagerId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        ></iframe>
+      </noscript>
+    )}
     <BrowserChrome />
     <!-- 首帧前按运行时壁纸模式翻转卡片透明类（布局已由 data-wallpaper-mode 属性规则接管） -->
     <script is:inline>
@@ -564,7 +585,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
-    <MusicManager />
+    {(musicPlayerConfig.showInNavbar ||
+      musicPlayerConfig.showInSidebar !== false ||
+      musicPlayerConfig.showFloatingLyrics !== false) && <MusicManager />}
     <slot />
 
     <!-- 播放器视图脚本：必须在 <slot /> 之后（解析到它时所有 widget 的 DOM 要已存在），

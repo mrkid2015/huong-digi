@@ -7,20 +7,23 @@ import { getCategoryList } from "@/utils/content-utils";
 
 const categories = await getCategoryList();
 const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
+const title = "Chuyên mục bài viết";
+const description =
+	"Các chuyên mục bài viết của Hướng Nguyễn: Marketing & Dữ liệu, AI & Công cụ, Xây kênh & Nghiên cứu.";
 ---
 
-<MainGridLayout title={i18n(I18nKey.categories)}>
-    <!-- 页面标题 -->
+<MainGridLayout title={title} heading={title} description={description}>
+    <!-- Tiêu đề trang -->
     <div class="card-base px-8 py-6 mb-4">
         <div class="text-2xl font-bold text-(--primary) mb-2">
-            {i18n(I18nKey.categories)}
+            {title}
         </div>
         <p class="text-30 text-sm">
             {i18n(I18nKey.allCategories)} · {totalPosts} {i18n(I18nKey.postsCount)}
         </p>
     </div>
 
-    <!-- 分类卡片列表 -->
+    <!-- Danh sách chuyên mục -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
         {
             categories.map((category, index) => (
@@ -36,7 +39,7 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
                         />
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h2 class="text-lg font-bold text-90 truncate group-hover:text-(--primary) transition-colors" title={category.name}>
+                        <h2 class="text-lg font-bold text-90 group-hover:text-(--primary) transition-colors" title={category.name}>
                             {category.name}
                         </h2>
                         <p class="text-sm text-30 mt-1 group-hover:text-(--primary)/60 transition-colors">
@@ -54,7 +57,6 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
         }
     </div>
 
-    <!-- 空状态 -->
     {
         categories.length === 0 && (
             <div class="card-base px-8 py-12 text-center">

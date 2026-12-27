@@ -1,4 +1,4 @@
----
+﻿---
 ---
 
 <!doctype html>
@@ -734,8 +734,8 @@
       }
       .post-editor {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 300px;
-        gap: 18px;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 20px;
         align-items: start;
       }
       .post-editor > * {
@@ -745,15 +745,525 @@
         margin-bottom: 18px;
       }
       .input-title {
-        font-size: 18px !important;
+        font-size: 22px !important;
         font-weight: 600;
-        padding: 7px 10px !important;
+        line-height: 1.35;
+        padding: 8px 11px !important;
       }
       .post-body-input {
         min-height: 420px !important;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12.5px !important;
         line-height: 1.6;
+      }
+
+      /* Post editor — bố cục kiểu WordPress + bảng phân tích kiểu Yoast SEO */
+      .post-editor-main,
+      .post-editor-side {
+        min-width: 0;
+      }
+      #post-panel,
+      .panel {
+        scroll-margin-top: 44px;
+      }
+      .editor-label-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 12px;
+      }
+      .editor-shell {
+        border: 1px solid #8c8f94;
+        border-radius: 3px;
+        background: #fff;
+        overflow: hidden;
+        transition: border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+      .editor-shell:focus-within {
+        border-color: var(--wp-blue);
+        box-shadow: 0 0 0 1px var(--wp-blue);
+      }
+      .editor-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3px;
+        padding: 5px 6px;
+        background: #f6f7f7;
+        border-bottom: 1px solid #dcdcde;
+      }
+      .md-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        min-height: 34px;
+        padding: 0 9px;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        background: transparent;
+        color: #2c3338;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .md-btn:hover {
+        background: #fff;
+        border-color: #c3c4c7;
+      }
+      .md-btn:focus-visible {
+        outline: 2px solid var(--wp-blue);
+        outline-offset: 1px;
+      }
+      .md-btn:active {
+        background: #e8e8e8;
+      }
+      .md-sep {
+        width: 1px;
+        height: 20px;
+        margin: 0 3px;
+        background: #dcdcde;
+      }
+      .editor-shell textarea.post-body-input {
+        display: block;
+        width: 100%;
+        min-height: 560px !important;
+        margin: 0;
+        padding: 14px 16px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff;
+        color: var(--wp-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+        resize: vertical;
+      }
+      .editor-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 12px;
+        margin-top: 6px;
+        color: var(--wp-muted);
+        font-size: 12px;
+      }
+      #post-word-count {
+        font-weight: 600;
+        color: #2c3338;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Yoast-like SEO panel */
+      .yoast-panel .panel-head {
+        align-items: center;
+      }
+      .yoast-overall {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 9px 2px 4px;
+        border: 1px solid #dcdcde;
+        border-radius: 999px;
+        background: #f6f7f7;
+        color: #2c3338;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+      .yoast-overall[data-score="good"] {
+        background: var(--wp-green-soft);
+        border-color: #b8e6bf;
+        color: #005c17;
+      }
+      .yoast-overall[data-score="warn"] {
+        background: var(--wp-yellow-soft);
+        border-color: #f0d896;
+        color: #6d4500;
+      }
+      .yoast-overall[data-score="bad"] {
+        background: var(--wp-red-soft);
+        border-color: #f1b5b7;
+        color: #8a1a1c;
+      }
+      .yoast-face {
+        display: inline-flex;
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+      }
+      .yoast-face svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .yoast-preview-tabs,
+      .yoast-tabs {
+        display: flex;
+        gap: 3px;
+        padding: 3px;
+        margin-bottom: 12px;
+        border-radius: 4px;
+        background: #f0f0f1;
+      }
+      .yoast-tab {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 30px;
+        padding: 4px 8px;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: #50575e;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .yoast-tab:hover {
+        background: rgba(255, 255, 255, 0.65);
+        color: var(--wp-text);
+      }
+      .yoast-tab:focus-visible {
+        outline: 2px solid var(--wp-blue);
+        outline-offset: 1px;
+      }
+      .yoast-tab.is-active {
+        background: #fff;
+        color: var(--wp-text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      }
+      .serp-preview {
+        margin-bottom: 14px;
+        padding: 12px 13px;
+        border: 1px solid #dcdcde;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .serp-url {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        color: #4d5156;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .serp-favicon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #1f7a3a;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .serp-site {
+        color: #202124;
+        font-size: 13px;
+      }
+      .serp-breadcrumb {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .serp-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 4px 0 2px;
+        color: #1a0dab;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.32;
+        overflow-wrap: anywhere;
+      }
+      .serp-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        color: #4d5156;
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+      .serp-title.is-placeholder,
+      .serp-desc.is-placeholder {
+        color: #70757a;
+        font-style: italic;
+      }
+      .fb-preview {
+        margin-bottom: 14px;
+        border: 1px solid #dcdcde;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .fb-cover {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1.91 / 1;
+        background: #f0f0f1;
+        color: var(--wp-muted);
+        font-size: 12px;
+        overflow: hidden;
+      }
+      .fb-cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .fb-body {
+        padding: 9px 12px 12px;
+        border-top: 1px solid #ebedf0;
+        background: #fff;
+      }
+      .fb-domain {
+        display: block;
+        color: #606770;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .fb-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 3px 0 2px;
+        color: #1c1e21;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.32;
+        overflow-wrap: anywhere;
+      }
+      .fb-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        color: #606770;
+        font-size: 12.5px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .fb-title.is-placeholder,
+      .fb-desc.is-placeholder {
+        color: #70757a;
+        font-weight: 400;
+        font-style: italic;
+      }
+      .yoast-field {
+        margin-bottom: 13px;
+      }
+      .yoast-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .yoast-char {
+        flex: 0 0 auto;
+        color: #646970;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .yoast-char[data-score="good"] {
+        color: #005c17;
+      }
+      .yoast-char[data-score="warn"] {
+        color: #6d4500;
+      }
+      .yoast-char[data-score="bad"] {
+        color: #8a1a1c;
+      }
+      .yoast-meter {
+        height: 4px;
+        margin-top: 2px;
+        border-radius: 999px;
+        background: #e2e4e7;
+        overflow: hidden;
+      }
+      .yoast-meter > span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: 999px;
+        background: #8c8f94;
+        transition: width 0.18s ease, background 0.18s ease;
+      }
+      .yoast-meter[data-score="good"] > span {
+        background: #7ad03a;
+      }
+      .yoast-meter[data-score="warn"] > span {
+        background: #ee7c1b;
+      }
+      .yoast-meter[data-score="bad"] > span {
+        background: #dc3232;
+      }
+      #post-description {
+        min-height: 84px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      #post-image-alt {
+        font-size: 12.5px;
+      }
+      .yoast-analysis {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--wp-line);
+      }
+      .yoast-result {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        border-radius: 4px;
+        background: #f6f7f7;
+      }
+      .yoast-result[data-score="good"] {
+        background: var(--wp-green-soft);
+      }
+      .yoast-result[data-score="warn"] {
+        background: var(--wp-yellow-soft);
+      }
+      .yoast-result[data-score="bad"] {
+        background: var(--wp-red-soft);
+      }
+      .yoast-result-body {
+        min-width: 0;
+      }
+      .yoast-result-label {
+        display: block;
+        color: #1d2327;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .yoast-result-note {
+        display: block;
+        margin-top: 1px;
+        color: #50575e;
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+      .yoast-check-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .yoast-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .yoast-check-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        margin-top: 1px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .yoast-check[data-score="good"] .yoast-check-dot {
+        background: #2e7d0b;
+      }
+      .yoast-check[data-score="good"] .yoast-check-dot::before {
+        content: "✓";
+      }
+      .yoast-check[data-score="warn"] .yoast-check-dot {
+        background: #c26a00;
+      }
+      .yoast-check[data-score="warn"] .yoast-check-dot::before {
+        content: "!";
+      }
+      .yoast-check[data-score="bad"] .yoast-check-dot {
+        background: #d63638;
+      }
+      .yoast-check[data-score="bad"] .yoast-check-dot::before {
+        content: "×";
+      }
+      .yoast-check-body {
+        min-width: 0;
+      }
+      .yoast-check-title {
+        display: block;
+        color: #1d2327;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .yoast-check-note {
+        display: block;
+        margin-top: 1px;
+        color: #50575e;
+        font-size: 12px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .yoast-empty {
+        margin: 0;
+        color: var(--wp-muted);
+        font-size: 12px;
+      }
+      @media (max-width: 1120px) {
+        .post-editor {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .post-editor-side .panel:last-child {
+          margin-bottom: 0;
+        }
+      }
+      @media (max-width: 782px) {
+        #post-panel,
+        .panel {
+          scroll-margin-top: 92px;
+        }
+        .editor-shell textarea.post-body-input {
+          min-height: 420px !important;
+        }
+        .md-btn {
+          min-width: 44px;
+          min-height: 44px;
+          padding: 0 10px;
+          font-size: 12.5px;
+        }
+        .yoast-tab {
+          min-height: 40px;
+          padding: 4px 5px;
+          font-size: 11.5px;
+        }
       }
       .check-stack {
         display: flex;
@@ -917,9 +1427,98 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* Cổng đăng nhập admin (khi Worker bật xác thực phiên) */
+      body.auth-locked > header,
+      body.auth-locked > nav,
+      body.auth-locked > main {
+        display: none !important;
+      }
+      .login-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: #1d2327;
+      }
+      .login-gate[hidden] {
+        display: none !important;
+      }
+      .login-card {
+        width: min(100%, 400px);
+        padding: 28px 26px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      }
+      .login-card h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .login-card p {
+        margin: 0 0 18px;
+        color: var(--wp-muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .login-card label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .login-card input[type="password"] {
+        width: 100%;
+        min-height: 44px;
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+      .login-card .btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .login-error {
+        margin: 0 0 12px;
+        padding: 9px 11px;
+        border-left: 4px solid var(--wp-red);
+        border-radius: 3px;
+        background: var(--wp-red-soft);
+        color: #8a1a1c;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      .login-error[hidden] {
+        display: none;
+      }
+      .login-foot {
+        margin-top: 14px;
+        font-size: 11.5px;
+        color: var(--wp-muted);
+        line-height: 1.5;
+      }
     </style>
   </head>
   <body data-pagefind-ignore="all">
+    <div id="admin-login" class="login-gate" hidden>
+      <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <h1 id="login-title">Đăng nhập quản trị</h1>
+        <p>Nhập mật khẩu quản trị để mở phiên làm việc an toàn. Phiên được lưu bằng cookie HttpOnly và không lưu token GitHub trên trình duyệt.</p>
+        <form id="admin-login-form" novalidate>
+          <label for="admin-password">Mật khẩu quản trị</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required minlength="1" />
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" id="login-submit">Đăng nhập</button>
+        </form>
+        <p class="login-foot">Mọi thao tác được máy chủ xác thực và ghi lên GitHub bằng token lưu ở Cloudflare Worker, không gửi xuống trình duyệt.</p>
+      </div>
+    </div>
+
     <header id="wpadminbar">
       <a class="ab-brand" href="#dashboard" data-goto="dashboard" aria-label="Về bảng điều khiển">
         <span class="ab-logo">H</span>
@@ -985,7 +1584,7 @@
               </span>
               <div>
                 <div class="stat-value" id="dash-cards">0</div>
-                <div class="stat-label">Thẻ nội dung</div>
+                <div class="stat-label">Case study</div>
               </div>
             </div>
             <div class="stat-card">
@@ -1011,7 +1610,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" /></svg>
               </span>
               <div>
-                <div class="stat-value" id="dash-analytics">0/4</div>
+                <div class="stat-value" id="dash-analytics">0/5</div>
                 <div class="stat-label">Kênh đo lường đang bật</div>
               </div>
             </div>
@@ -1133,7 +1732,7 @@
           </div>
 
           <div id="post-panel" class="post-editor">
-            <div>
+            <div class="post-editor-main">
               <div class="panel">
                 <div class="panel-head">
                   <h2 id="post-editor-title">Thêm bài viết mới</h2>
@@ -1141,13 +1740,13 @@
                 </div>
                 <div class="panel-body">
                   <div class="field">
-                    <label for="post-title">Tiêu đề</label>
+                    <label for="post-title">Tiêu đề bài viết</label>
                     <input id="post-title" class="input-title" type="text" placeholder="Nhập tiêu đề bài viết…" />
                   </div>
                   <div class="fields" style="margin-top: 14px">
                     <div class="field">
                       <label for="post-slug">Slug (tên file)</label>
-                      <input id="post-slug" type="text" placeholder="ten-bai-viet" />
+                      <input id="post-slug" type="text" placeholder="Nhập slug bài viết" />
                       <span class="hint" style="margin: 0">Lưu tại <code>src/content/posts/&lt;slug&gt;.md</code></span>
                     </div>
                     <div class="field">
@@ -1160,18 +1759,31 @@
                     </div>
                   </div>
                   <div class="field" style="margin-top: 14px">
-                    <label for="post-body">Nội dung bài viết (Markdown)</label>
-                    <textarea id="post-body" class="post-body-input" spellcheck="false" placeholder="Bắt đầu viết…"></textarea>
-                  </div>
-                </div>
-              </div>
-
-              <div class="panel">
-                <div class="panel-head"><h2>Mô tả &amp; SEO</h2></div>
-                <div class="panel-body">
-                  <div class="field">
-                    <label for="post-description">Mô tả ngắn (hiển thị trên thẻ bài viết &amp; meta description)</label>
-                    <textarea id="post-description" placeholder="Tóm tắt nội dung bài viết trong 1–2 câu…"></textarea>
+                    <div class="editor-label-row">
+                      <label for="post-body">Nội dung bài viết (Markdown)</label>
+                      <span class="hint" style="margin: 0">Dùng <code>##</code> cho tiểu mục; không viết <code>#</code> vì tiêu đề bài đã là H1.</span>
+                    </div>
+                    <div class="editor-shell">
+                      <div class="editor-toolbar" id="md-toolbar" role="toolbar" aria-label="Chèn định dạng Markdown">
+                        <button type="button" class="md-btn" data-md="h2" title="Tiểu mục H2 (##)" aria-label="Chèn tiểu mục H2">H2</button>
+                        <button type="button" class="md-btn" data-md="h3" title="Tiểu mục H3 (###)" aria-label="Chèn tiểu mục H3">H3</button>
+                        <span class="md-sep" aria-hidden="true"></span>
+                        <button type="button" class="md-btn" data-md="bold" title="In đậm (Ctrl+B)" aria-label="In đậm"><strong>B</strong></button>
+                        <button type="button" class="md-btn" data-md="italic" title="In nghiêng (Ctrl+I)" aria-label="In nghiêng"><em>I</em></button>
+                        <button type="button" class="md-btn" data-md="link" title="Chèn liên kết (Ctrl+K)" aria-label="Chèn liên kết">Liên kết</button>
+                        <span class="md-sep" aria-hidden="true"></span>
+                        <button type="button" class="md-btn" data-md="ul" title="Danh sách gạch đầu dòng" aria-label="Chèn danh sách gạch đầu dòng">• Danh sách</button>
+                        <button type="button" class="md-btn" data-md="ol" title="Danh sách đánh số" aria-label="Chèn danh sách đánh số">1. Danh sách</button>
+                        <button type="button" class="md-btn" data-md="quote" title="Trích dẫn" aria-label="Chèn trích dẫn">Trích dẫn</button>
+                        <button type="button" class="md-btn" data-md="code" title="Chèn mã / khối mã" aria-label="Chèn mã">Code</button>
+                        <button type="button" class="md-btn" data-md="hr" title="Đường kẻ ngang (---)" aria-label="Chèn đường kẻ ngang">Đường kẻ</button>
+                      </div>
+                      <textarea id="post-body" class="post-body-input" spellcheck="false" placeholder="Bắt đầu viết…"></textarea>
+                    </div>
+                    <div class="editor-footer">
+                      <span id="post-word-count">0 từ</span>
+                      <span>Chọn văn bản rồi bấm nút để bọc định dạng; ảnh bìa &amp; SEO ở cột bên phải.</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1206,6 +1818,97 @@
                 </div>
               </div>
 
+              <div class="panel yoast-panel" id="yoast-panel">
+                <div class="panel-head">
+                  <h2>SEO &amp; phân tích nội dung</h2>
+                  <span class="yoast-overall" id="yoast-overall" data-score="warn">
+                    <span class="yoast-face" id="yoast-overall-face" aria-hidden="true"></span>
+                    <span id="yoast-overall-label">Chưa phân tích</span>
+                  </span>
+                </div>
+                <div class="panel-body">
+                  <div class="yoast-preview-tabs" role="tablist" aria-label="Xem trước kết quả hiển thị">
+                    <button type="button" class="yoast-tab is-active" id="yoast-tab-google" role="tab" aria-selected="true" aria-controls="yoast-preview-google" data-preview-tab="google">Xem trước trên Google</button>
+                    <button type="button" class="yoast-tab" id="yoast-tab-facebook" role="tab" aria-selected="false" aria-controls="yoast-preview-facebook" data-preview-tab="facebook" tabindex="-1">Mạng xã hội</button>
+                  </div>
+
+                  <div id="yoast-preview-google" role="tabpanel" aria-labelledby="yoast-tab-google" class="serp-preview">
+                    <div class="serp-url">
+                      <span class="serp-favicon" aria-hidden="true">H</span>
+                      <span class="serp-site">Hướng Nguyễn</span>
+                      <span class="serp-breadcrumb" id="yoast-preview-url">huong-digi.io.vn › posts › slug-bai-viet</span>
+                    </div>
+                    <div class="serp-title is-placeholder" id="yoast-preview-title">Tiêu đề bài viết hiển thị trên Google</div>
+                    <div class="serp-desc is-placeholder" id="yoast-preview-desc">Chưa có mô tả meta. Viết 1–2 câu tóm tắt nội dung để hiển thị trên Google và mạng xã hội.</div>
+                  </div>
+
+                  <div id="yoast-preview-facebook" role="tabpanel" aria-labelledby="yoast-tab-facebook" class="fb-preview" hidden>
+                    <div class="fb-cover">
+                      <img id="yoast-preview-image" alt="Xem trước ảnh bìa trên mạng xã hội" hidden />
+                      <span id="yoast-preview-image-empty">Chưa có ảnh bìa</span>
+                    </div>
+                    <div class="fb-body">
+                      <span class="fb-domain">HUONG-DIGI.IO.VN</span>
+                      <div class="fb-title is-placeholder" id="yoast-fb-title">Tiêu đề bài viết</div>
+                      <div class="fb-desc is-placeholder" id="yoast-fb-desc">Mô tả ngắn của bài viết sẽ hiển thị tại đây.</div>
+                    </div>
+                  </div>
+
+                  <div class="field yoast-field">
+                    <div class="yoast-label-row">
+                      <label for="post-seo-title">Tiêu đề SEO</label>
+                      <span class="yoast-char" id="post-seo-title-count" data-score="bad">0/60 ký tự</span>
+                    </div>
+                    <input id="post-seo-title" type="text" maxlength="120" placeholder="Để trống để dùng tiêu đề bài viết" autocomplete="off" />
+                    <div class="yoast-meter" id="post-seo-title-meter" data-score="bad" aria-hidden="true"><span></span></div>
+                  </div>
+
+                  <div class="field yoast-field">
+                    <div class="yoast-label-row">
+                      <label for="post-description">Mô tả meta</label>
+                      <span class="yoast-char" id="post-description-count" data-score="bad">0/156 ký tự</span>
+                    </div>
+                    <textarea id="post-description" rows="3" placeholder="Tóm tắt nội dung bài viết trong 1–2 câu (120–156 ký tự)…"></textarea>
+                    <div class="yoast-meter" id="post-description-meter" data-score="bad" aria-hidden="true"><span></span></div>
+                  </div>
+
+                  <div class="field yoast-field">
+                    <label for="post-focus-keyphrase">Cụm từ khóa chính</label>
+                    <input id="post-focus-keyphrase" type="text" placeholder="Ví dụ: marketing nông nghiệp" autocomplete="off" />
+                    <p class="hint" style="margin: 0">Dùng để chấm điểm SEO và khả năng đọc hiểu. Lưu trên trình duyệt này, không ghi vào file bài viết.</p>
+                  </div>
+
+                  <div class="yoast-analysis">
+                    <div class="yoast-tabs" role="tablist" aria-label="Phân tích nội dung bài viết">
+                      <button type="button" class="yoast-tab is-active" id="yoast-tab-seo" role="tab" aria-selected="true" aria-controls="yoast-analysis-seo" data-analysis-tab="seo">Phân tích SEO</button>
+                      <button type="button" class="yoast-tab" id="yoast-tab-readability" role="tab" aria-selected="false" aria-controls="yoast-analysis-readability" data-analysis-tab="readability" tabindex="-1">Khả năng đọc hiểu</button>
+                    </div>
+
+                    <div id="yoast-analysis-seo" role="tabpanel" aria-labelledby="yoast-tab-seo">
+                      <div class="yoast-result" id="seo-result" data-score="warn">
+                        <span class="yoast-face" id="seo-score-face" aria-hidden="true"></span>
+                        <div class="yoast-result-body">
+                          <span class="yoast-result-label" id="seo-score-label">Chưa phân tích</span>
+                          <span class="yoast-result-note" id="seo-score-note">Nhập nội dung để bắt đầu chấm điểm.</span>
+                        </div>
+                      </div>
+                      <ul class="yoast-check-list" id="seo-checks"></ul>
+                    </div>
+
+                    <div id="yoast-analysis-readability" role="tabpanel" aria-labelledby="yoast-tab-readability" hidden>
+                      <div class="yoast-result" id="readability-result" data-score="warn">
+                        <span class="yoast-face" id="readability-score-face" aria-hidden="true"></span>
+                        <div class="yoast-result-body">
+                          <span class="yoast-result-label" id="readability-score-label">Chưa phân tích</span>
+                          <span class="yoast-result-note" id="readability-score-note">Nhập nội dung để bắt đầu chấm điểm.</span>
+                        </div>
+                      </div>
+                      <ul class="yoast-check-list" id="readability-checks"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="panel">
                 <div class="panel-head"><h2>Ảnh bìa</h2></div>
                 <div class="panel-body">
@@ -1218,6 +1921,10 @@
                     <input id="post-image-file" type="file" accept="image/*" />
                   </div>
                   <div class="preview"><img id="post-image-preview" alt="Xem trước ảnh bìa bài viết" /></div>
+                  <div class="field" style="margin-top: 10px">
+                    <label for="post-image-alt">Alt text ảnh bìa</label>
+                    <input id="post-image-alt" type="text" placeholder="Mô tả ảnh bìa cho người đọc và công cụ tìm kiếm" />
+                  </div>
                 </div>
               </div>
             </aside>
@@ -1245,6 +1952,38 @@
                   <label for="f-name">Tên hiển thị</label>
                   <input id="f-name" type="text" data-bind="profile.name" />
                 </div>
+                <div class="field">
+                  <label for="f-full-name">Họ tên đầy đủ</label>
+                  <input id="f-full-name" type="text" data-bind="profile.fullName" />
+                </div>
+                <div class="field">
+                  <label for="f-title">Chức danh</label>
+                  <input id="f-title" type="text" data-bind="profile.title" placeholder="Nhập chức danh ngắn" />
+                </div>
+                <div class="field">
+                  <label for="f-title-full">Chức danh đầy đủ</label>
+                  <input id="f-title-full" type="text" data-bind="profile.titleFull" placeholder="Nhập chức danh đầy đủ" />
+                </div>
+                <div class="field">
+                  <label for="f-positioning">Định vị ngắn</label>
+                  <input id="f-positioning" type="text" data-bind="profile.positioning" />
+                </div>
+                <div class="field">
+                  <label for="f-location">Địa điểm</label>
+                  <input id="f-location" type="text" data-bind="profile.location" />
+                </div>
+                <div class="field">
+                  <label for="f-birthyear">Năm sinh</label>
+                  <input id="f-birthyear" type="text" data-bind="profile.birthYear" />
+                </div>
+                <div class="field">
+                  <label for="f-workscope">Phạm vi làm việc</label>
+                  <input id="f-workscope" type="text" data-bind="profile.workScope" />
+                </div>
+                <div class="field">
+                  <label for="f-responsetime">Thời gian phản hồi</label>
+                  <input id="f-responsetime" type="text" data-bind="profile.responseTime" />
+                </div>
                 <div class="field full">
                   <label for="f-avatar">Ảnh đại diện (đường dẫn)</label>
                   <input id="f-avatar" type="text" data-bind="profile.avatar" placeholder="/assets/images/huong/avatar-huong-nguyen.webp" />
@@ -1255,7 +1994,7 @@
                   <div class="preview" style="max-height: 160px"><img id="avatar-preview" alt="Xem trước ảnh đại diện" /></div>
                 </div>
                 <div class="field full">
-                  <label for="f-bio">Giới thiệu (mỗi dòng là một ý, hiển thị canh trái dưới ảnh)</label>
+                  <label for="f-bio">Giới thiệu (mỗi dòng là một ý, hiển thị trong sidebar)</label>
                   <textarea id="f-bio" data-bind="profile.bioLines" data-type="lines"></textarea>
                 </div>
                 <div class="field">
@@ -1267,20 +2006,32 @@
                   <input id="f-phone" type="text" data-bind="contact.phone" />
                 </div>
                 <div class="field">
-                  <label for="f-zalo">Zalo (https://zalo.me/84... — không hiển thị số trên giao diện)</label>
+                  <label for="f-zalo">Zalo (https://zalo.me/84...)</label>
                   <input id="f-zalo" type="url" data-bind="contact.zalo" />
                 </div>
                 <div class="field">
-                  <label for="f-facebook">Facebook</label>
+                  <label for="f-facebook">Facebook cá nhân</label>
                   <input id="f-facebook" type="url" data-bind="contact.facebook" />
                 </div>
                 <div class="field">
-                  <label for="f-tiktok">TikTok</label>
-                  <input id="f-tiktok" type="url" data-bind="contact.tiktok" />
+                  <label for="f-facebook-fanpage">Fanpage công ty (ECO Sầu Riêng)</label>
+                  <input id="f-facebook-fanpage" type="url" data-bind="contact.facebookFanpage" />
                 </div>
                 <div class="field">
                   <label for="f-youtube">YouTube</label>
                   <input id="f-youtube" type="url" data-bind="contact.youtube" />
+                </div>
+                <div class="field">
+                  <label for="f-linkedin">LinkedIn</label>
+                  <input id="f-linkedin" type="url" data-bind="contact.linkedin" />
+                </div>
+                <div class="field">
+                  <label for="f-hayho-tiktok">TikTok Hay Ho (chỉ dùng trong case study Hay Ho)</label>
+                  <input id="f-hayho-tiktok" type="url" data-bind="contact.hayHoTiktok" />
+                </div>
+                <div class="field">
+                  <label for="f-doi">DOI nghiên cứu</label>
+                  <input id="f-doi" type="url" data-bind="contact.doi" />
                 </div>
               </div>
             </div>
@@ -1289,7 +2040,7 @@
           <div class="panel" id="content-home">
             <div class="panel-head"><h2>Trang chủ</h2></div>
             <div class="panel-body">
-              <p class="hint">Lời chào, tiêu đề lớn, đoạn giới thiệu, thông báo sidebar và các nhóm lọc thẻ.</p>
+              <p class="hint">Hero, tóm tắt, thông báo sidebar và dữ liệu thành tích / kinh nghiệm / dự án / kỹ năng / nghiên cứu / học vấn / kênh.</p>
               <div class="fields">
                 <div class="field">
                   <label for="f-hero-eyebrow">Lời chào nhỏ</label>
@@ -1300,11 +2051,23 @@
                   <input id="f-hero-heading" type="text" data-bind="hero.heading" />
                 </div>
                 <div class="field full">
-                  <label for="f-hero-intro">Đoạn giới thiệu</label>
-                  <textarea id="f-hero-intro" data-bind="hero.intro"></textarea>
+                  <label for="f-hero-role-line">Dòng chức danh trên hero</label>
+                  <input id="f-hero-role-line" type="text" data-bind="hero.roleLine" />
                 </div>
                 <div class="field full">
-                  <label for="f-announcement">Nội dung thông báo (sidebar)</label>
+                  <label for="f-hero-value">Câu định vị giá trị</label>
+                  <textarea id="f-hero-value" data-bind="hero.valueSentence"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="f-summary">Tóm tắt trang chủ (mỗi dòng một câu, 3–4 dòng)</label>
+                  <textarea id="f-summary" data-bind="summary.lines" data-type="lines"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="f-hero-marquee">Dải chữ chạy hero (tối đa 3 dòng ngắn, mỗi dòng một ý)</label>
+                  <textarea id="f-hero-marquee" data-bind="hero.marquee" data-type="lines"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="f-announcement">Nội dung thông báo (sidebar / mobile)</label>
                   <input id="f-announcement" type="text" data-bind="announcement.content" />
                 </div>
                 <div class="field">
@@ -1315,30 +2078,52 @@
                   <label for="f-announcement-url">Link nút thông báo</label>
                   <input id="f-announcement-url" type="text" data-bind="announcement.linkUrl" />
                 </div>
-                <div class="field full">
-                  <label for="f-filters">Các nhóm lọc (mỗi dòng một nhóm, nhóm đầu là “Tất cả”)</label>
-                  <textarea id="f-filters" data-bind="filters" data-type="lines"></textarea>
-                </div>
               </div>
             </div>
           </div>
 
           <div class="panel">
-            <div class="panel-head"><h2>Thẻ nội dung (kinh nghiệm, dự án, kênh, nghiên cứu, kỹ năng)</h2></div>
+            <div class="panel-head"><h2>Dữ liệu nội dung chuyên sâu (JSON)</h2></div>
             <div class="panel-body">
               <p class="hint">
-                Mỗi thẻ gồm: <code>group</code> (nhóm), <code>year</code>, <code>time</code>, <code>title</code>, <code>desc</code>,
-                <code>metrics</code> (mảng <code>&#123; "value", "label" &#125;</code>), <code>tags</code> (mảng chuỗi),
-                <code>href</code> (không bắt buộc).
+                Sửa trực tiếp các khối dữ liệu hiển thị trên trang chủ, dự án và CV. Mỗi ô phải là JSON hợp lệ trước khi lưu.
+                Không bịa số liệu/chứng chỉ; giữ đúng dữ liệu đã xác nhận.
               </p>
-              <div class="field full">
-                <label for="cards-json">Danh sách thẻ (JSON)</label>
-                <textarea id="cards-json" spellcheck="false"></textarea>
+              <div class="fields">
+                <div class="field full">
+                  <label for="json-achievements">Thành tích nổi bật (achievements)</label>
+                  <textarea id="json-achievements" data-bind="achievements" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-experience">Kinh nghiệm (experience)</label>
+                  <textarea id="json-experience" data-bind="experience" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-timeline">Dòng thời gian (timeline)</label>
+                  <textarea id="json-timeline" data-bind="timeline" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-case-studies">Case study / dự án (caseStudies)</label>
+                  <textarea id="json-case-studies" data-bind="caseStudies" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-skills">Kỹ năng (skills)</label>
+                  <textarea id="json-skills" data-bind="skills" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-channels">Kênh nội dung (channels)</label>
+                  <textarea id="json-channels" data-bind="channels" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-research">Nghiên cứu (research)</label>
+                  <textarea id="json-research" data-bind="research" data-type="json" spellcheck="false"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="json-education">Học vấn &amp; ngôn ngữ (education)</label>
+                  <textarea id="json-education" data-bind="education" data-type="json" spellcheck="false"></textarea>
+                </div>
               </div>
-              <div class="save-bar">
-                <button class="btn" type="button" id="format-cards">Định dạng JSON</button>
-                <span id="cards-state" class="hint" style="margin: 0"></span>
-              </div>
+              <p id="json-state" class="hint" style="margin: 0" role="status" aria-live="polite"></p>
             </div>
           </div>
 
@@ -1382,11 +2167,11 @@
                 </div>
                 <div class="field">
                   <label for="f-bg-position">Vị trí ảnh (object-position)</label>
-                  <input id="f-bg-position" type="text" data-bind="background.position" placeholder="0% 20%" />
+                  <input id="f-bg-position" type="text" data-bind="background.position" placeholder="Ví dụ: 0% 20%" />
                 </div>
                 <div class="field">
                   <label for="f-bg-fullscreen-position">Vị trí ảnh fullscreen</label>
-                  <input id="f-bg-fullscreen-position" type="text" data-bind="background.fullscreenPosition" placeholder="center" />
+                  <input id="f-bg-fullscreen-position" type="text" data-bind="background.fullscreenPosition" placeholder="Ví dụ: center" />
                 </div>
                 <div class="field">
                   <label for="f-bg-dim">Độ tối phủ lên ảnh (0 - 0.8)</label>
@@ -1398,7 +2183,7 @@
                 </div>
                 <div class="field full">
                   <label for="f-banner-subtitles">Các dòng phụ đề trên bìa (mỗi dòng một câu, chạy luân phiên)</label>
-                  <textarea id="f-banner-subtitles" data-bind="banner.subtitles" data-type="lines"></textarea>
+                  <textarea id="f-banner-subtitles" data-bind="banner.subtitle" data-type="lines"></textarea>
                 </div>
                 <div class="field full">
                   <label class="inline-check">
@@ -1439,9 +2224,17 @@
               <div class="panel-body">
                 <p class="hint">Đo lượt truy cập, nguồn traffic, hành vi đọc bài và chuyển đổi.</p>
                 <div class="field">
-                  <label for="f-ga-id">Measurement ID</label>
-                  <input id="f-ga-id" type="text" data-bind="analytics.googleAnalyticsId" placeholder="G-XXXXXXXXXX" spellcheck="false" />
+                  <label for="f-ga-id">Measurement ID (GA4)</label>
+                  <input id="f-ga-id" type="text" data-bind="analytics.googleAnalyticsId" placeholder="Nhập GA4 Measurement ID (G-...)" spellcheck="false" />
                 </div>
+                <div class="field">
+                  <label for="f-gtm-id">Container ID (Google Tag Manager)</label>
+                  <input id="f-gtm-id" type="text" data-bind="analytics.googleTagManagerId" placeholder="Nhập GTM Container ID (GTM-...)" spellcheck="false" />
+                </div>
+                <p class="hint" style="margin: 0">
+                  Dùng <strong>một trong hai</strong> cách: điền Measurement ID <code>G-...</code> để nhúng GA4 trực tiếp, hoặc điền Container ID
+                  <code>GTM-...</code> rồi khai báo thẻ GA4 bên trong GTM. Không bật cả hai nếu GTM cũng có thẻ GA4 (tránh đếm trùng).
+                </p>
                 <div class="card-links">
                   <a class="btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Mở Analytics ↗</a>
                   <a class="btn btn-link" href="https://support.google.com/analytics/answer/9304153" target="_blank" rel="noopener">Cách lấy ID</a>
@@ -1458,7 +2251,7 @@
                 <p class="hint">Bản đồ nhiệt, ghi lại thao tác cuộn/click để biết người đọc dừng ở đâu.</p>
                 <div class="field">
                   <label for="f-clarity-id">Project ID</label>
-                  <input id="f-clarity-id" type="text" data-bind="analytics.microsoftClarityId" placeholder="abcdefghij" spellcheck="false" />
+                  <input id="f-clarity-id" type="text" data-bind="analytics.microsoftClarityId" placeholder="Nhập Project ID của Clarity" spellcheck="false" />
                 </div>
                 <div class="card-links">
                   <a class="btn" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Mở Clarity ↗</a>
@@ -1494,7 +2287,7 @@
                 <p class="hint">Analytics mã nguồn mở, gọn nhẹ; dùng cloud.umami.is hoặc server tự dựng.</p>
                 <div class="field">
                   <label for="f-umami-website-id">Website ID</label>
-                  <input id="f-umami-website-id" type="text" data-bind="analytics.umamiWebsiteId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false" />
+                  <input id="f-umami-website-id" type="text" data-bind="analytics.umamiWebsiteId" placeholder="Nhập Website ID của Umami" spellcheck="false" />
                 </div>
                 <div class="field">
                   <label for="f-umami-script-url">Script URL</label>
@@ -1550,8 +2343,24 @@
             </div>
           </div>
 
+          <div class="panel" id="backend-session-panel" hidden>
+            <div class="panel-head">
+              <h2>Phiên quản trị an toàn</h2>
+              <span class="pill on" id="session-badge">Đã đăng nhập</span>
+            </div>
+            <div class="panel-body">
+              <p class="hint" style="margin-top: 0">
+                Bạn đang đăng nhập bằng mật khẩu quản trị qua Cloudflare Worker. Token GitHub được lưu ở máy chủ và không bao giờ gửi xuống trình duyệt.
+                Phiên dùng cookie <code>HttpOnly; SameSite=Strict</code> và tự hết hạn.
+              </p>
+              <div class="save-bar" style="margin-top: 10px">
+                <button class="btn btn-danger" type="button" id="logout-btn">Đăng xuất</button>
+              </div>
+            </div>
+          </div>
+
           <div class="dashboard-columns">
-            <div class="panel">
+            <div class="panel" id="github-token-panel">
               <div class="panel-head">
                 <h2>Kết nối GitHub</h2>
                 <span class="pill off" id="token-badge">Chưa lưu token</span>
@@ -1566,7 +2375,7 @@
                 </p>
                 <div class="field">
                   <label for="gh-token">GitHub token</label>
-                  <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_..." />
+                  <input id="gh-token" type="password" autocomplete="off" placeholder="Nhập GitHub PAT (không bắt buộc khi dùng Worker)" />
                 </div>
                 <div class="save-bar">
                   <button class="btn btn-primary" type="button" id="save-token">Lưu token vào trình duyệt</button>
@@ -1626,13 +2435,32 @@
       import seedContent from "@/data/siteContent.json";
 
       type SiteData = {
-        profile: { avatar: string; name: string; bioLines: string[] };
+        profile: {
+          avatar: string;
+          name: string;
+          fullName: string;
+          title: string;
+          titleFull: string;
+          positioning: string;
+          location: string;
+          birthYear: string;
+          workScope: string;
+          responseTime: string;
+          bioLines: string[];
+        };
         branding: { logo: string };
         contact: Record<string, string>;
         announcement: { content: string; linkText: string; linkUrl: string };
-        hero: { eyebrow: string; heading: string; intro: string };
-        filters: string[];
-        cards: unknown[];
+        hero: { eyebrow: string; heading: string; roleLine: string; valueSentence: string; marquee: string[]; ctas: unknown[] };
+        summary: { lines: string[] };
+        achievements: unknown[];
+        experience: unknown[];
+        timeline: unknown[];
+        caseStudies: unknown[];
+        skills: unknown[];
+        channels: unknown[];
+        research: Record<string, unknown>;
+        education: Record<string, unknown>;
         background: {
           mode: string;
           desktop: string;
@@ -1643,16 +2471,18 @@
         };
         analytics?: {
           googleAnalyticsId?: string;
+          googleTagManagerId?: string;
           microsoftClarityId?: string;
           cloudflareWebAnalyticsToken?: string;
           umamiWebsiteId?: string;
           umamiScriptUrl?: string;
         };
-        banner: { title: string; subtitles: string[]; carousel: boolean };
+        banner: { title: string; subtitle: string[]; carousel: boolean };
       };
 
       type AnalyticsState = {
         googleAnalyticsId: string;
+        googleTagManagerId: string;
         microsoftClarityId: string;
         cloudflareWebAnalyticsToken: string;
         umamiWebsiteId: string;
@@ -1665,10 +2495,13 @@
       const JSON_PATH = "src/data/siteContent.json";
       const TOKEN_KEY = "huong-admin-gh-token";
       const UPLOAD_DIR = "public/assets/images/huong/uploads";
+      let backendMode = false;
+      let sessionAuthenticated = false;
 
       const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
       const defaultAnalytics: AnalyticsState = {
         googleAnalyticsId: "",
+        googleTagManagerId: "",
         microsoftClarityId: "",
         cloudflareWebAnalyticsToken: "",
         umamiWebsiteId: "",
@@ -1699,6 +2532,31 @@
         statusEl.className = `status ${kind}`.trim();
       };
 
+      const adminLogin = document.getElementById("admin-login") as HTMLElement | null;
+      const adminLoginForm = document.getElementById("admin-login-form") as HTMLFormElement | null;
+      const adminPassword = document.getElementById("admin-password") as HTMLInputElement | null;
+      const loginError = document.getElementById("login-error") as HTMLElement | null;
+      const loginSubmit = document.getElementById("login-submit") as HTMLButtonElement | null;
+      const showLoginGate = (message = ""): void => {
+        if (!adminLogin) return;
+        document.body.classList.add("auth-locked");
+        adminLogin.hidden = false;
+        if (loginError) {
+          loginError.textContent = message;
+          loginError.hidden = !message;
+        }
+        if (adminPassword) {
+          adminPassword.value = "";
+          window.setTimeout(() => adminPassword.focus(), 50);
+        }
+      };
+      const hideLoginGate = (): void => {
+        if (!adminLogin) return;
+        adminLogin.hidden = true;
+        document.body.classList.remove("auth-locked");
+        if (loginError) loginError.hidden = true;
+      };
+
       const getAt = (path: string): unknown =>
         path.split(".").reduce<unknown>((obj, key) => {
           if (obj && typeof obj === "object") return (obj as Record<string, unknown>)[key];
@@ -1717,19 +2575,35 @@
       const bindables = () =>
         Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[data-bind]"));
 
+      const JSON_BINDINGS = [
+        "achievements",
+        "experience",
+        "timeline",
+        "caseStudies",
+        "skills",
+        "channels",
+        "research",
+        "education",
+      ] as const;
+
       const renderFields = () => {
         bindables().forEach((el) => {
           const value = getAt(el.dataset.bind || "");
           if (el.dataset.type === "lines") {
             (el as HTMLTextAreaElement).value = Array.isArray(value) ? value.join("\n") : "";
+          } else if (el.dataset.type === "json") {
+            (el as HTMLTextAreaElement).value = JSON.stringify(value ?? null, null, 2);
           } else if (el.type === "checkbox") {
             (el as HTMLInputElement).checked = Boolean(value);
           } else {
             el.value = value === undefined || value === null ? "" : String(value);
           }
         });
-        $<HTMLTextAreaElement>("cards-json").value = JSON.stringify(state.cards, null, 2);
-        $<HTMLElement>("cards-state").textContent = "";
+        const jsonState = $<HTMLElement>("json-state");
+        if (jsonState) {
+          jsonState.textContent = "";
+          jsonState.style.color = "";
+        }
         updatePreviews();
         updateAnalyticsUI();
         updateDashboards();
@@ -1737,6 +2611,7 @@
 
       const readFields = () => {
         bindables().forEach((el) => {
+          if (el.dataset.type === "json") return;
           const path = el.dataset.bind || "";
           let value: unknown;
           if (el.dataset.type === "lines") {
@@ -1750,6 +2625,32 @@
           }
           setAt(path, value);
         });
+      };
+
+      const validateJsonFields = (): boolean => {
+        const errors: string[] = [];
+        JSON_BINDINGS.forEach((path) => {
+          const el = document.querySelector<HTMLTextAreaElement>(`[data-bind="${path}"]`);
+          if (!el) return;
+          try {
+            const parsed = JSON.parse(el.value);
+            setAt(path, parsed);
+            el.removeAttribute("aria-invalid");
+          } catch (error) {
+            el.setAttribute("aria-invalid", "true");
+            errors.push(`${path}: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        });
+        const stateEl = document.getElementById("json-state");
+        if (stateEl) {
+          stateEl.textContent = errors.length ? `✗ JSON lỗi — ${errors[0]}` : "✓ JSON hợp lệ";
+          stateEl.style.color = errors.length ? "var(--wp-red)" : "var(--wp-green)";
+        }
+        if (errors.length) {
+          setStatus(`Dữ liệu JSON chưa hợp lệ: ${errors[0]}`, "error");
+          return false;
+        }
+        return true;
       };
 
       const updatePreviews = () => {
@@ -1770,6 +2671,13 @@
           name: "Google Analytics 4",
           where: "Mọi trang · gtag.js",
           href: "https://analytics.google.com/",
+        },
+        {
+          key: "gtm",
+          field: "googleTagManagerId",
+          name: "Google Tag Manager",
+          where: "Mọi trang · gtm.js",
+          href: "https://tagmanager.google.com/",
         },
         {
           key: "clarity",
@@ -1865,16 +2773,29 @@
 
       const updateDashboards = () => {
         const cardsEl = document.getElementById("dash-cards");
-        if (cardsEl) cardsEl.textContent = String(state.cards.length);
+        if (cardsEl) cardsEl.textContent = String(Array.isArray(state.caseStudies) ? state.caseStudies.length : 0);
         const tokenEl = document.getElementById("gh-token") as HTMLInputElement | null;
-        const hasToken = Boolean(tokenEl?.value.trim());
+        const hasToken = backendMode ? sessionAuthenticated : Boolean(tokenEl?.value.trim());
         const dashToken = document.getElementById("dash-token");
         if (dashToken) {
-          dashToken.textContent = hasToken ? (tokenLogin ? `@${tokenLogin}` : "Đã lưu token") : "Chưa kết nối";
+          dashToken.textContent = backendMode
+            ? sessionAuthenticated
+              ? "Phiên an toàn"
+              : "Chưa đăng nhập"
+            : hasToken
+              ? tokenLogin
+                ? `@${tokenLogin}`
+                : "Đã lưu token"
+              : "Chưa kết nối";
         }
         const tokenBadge = document.getElementById("token-badge");
         if (tokenBadge) {
-          if (!hasToken) {
+          if (backendMode) {
+            tokenBadge.textContent = sessionAuthenticated
+              ? `Phiên hợp lệ${tokenLogin ? ` · @${tokenLogin}` : ""}${tokenCanWrite === true ? " · ghi được" : ""}`
+              : "Chưa đăng nhập";
+            tokenBadge.className = `pill ${sessionAuthenticated ? "on" : "off"}`;
+          } else if (!hasToken) {
             tokenBadge.textContent = "Chưa lưu token";
             tokenBadge.className = "pill off";
           } else if (tokenCanWrite === true) {
@@ -1893,41 +2814,30 @@
       // Cập nhật state ngay khi gõ để tránh mất dữ liệu nếu bấm Lưu.
       bindables().forEach((el) => {
         const handler = () => {
+          if (el.dataset.type === "json") {
+            const stateEl = document.getElementById("json-state");
+            try {
+              JSON.parse(el.value);
+              el.removeAttribute("aria-invalid");
+              if (stateEl) {
+                stateEl.textContent = "✓ JSON hợp lệ";
+                stateEl.style.color = "var(--wp-green)";
+              }
+            } catch (error) {
+              el.setAttribute("aria-invalid", "true");
+              if (stateEl) {
+                stateEl.textContent = `✗ JSON lỗi: ${error instanceof Error ? error.message : String(error)}`;
+                stateEl.style.color = "var(--wp-red)";
+              }
+            }
+            return;
+          }
           readFields();
           if (el.dataset.bind?.startsWith("background.")) updatePreviews();
           if (el.dataset.bind?.startsWith("analytics.")) updateAnalyticsUI();
         };
         el.addEventListener("input", handler);
         el.addEventListener("change", handler);
-      });
-
-      const cardsTextarea = $<HTMLTextAreaElement>("cards-json");
-      const cardsState = $<HTMLElement>("cards-state");
-      const parseCards = (): boolean => {
-        try {
-          const parsed = JSON.parse(cardsTextarea.value);
-          if (!Array.isArray(parsed)) throw new Error("phải là một mảng JSON");
-          state.cards = parsed;
-          cardsState.textContent = `✓ Hợp lệ (${parsed.length} thẻ)`;
-          cardsState.className = "hint";
-          return true;
-        } catch (error) {
-          cardsState.textContent = `✗ Lỗi JSON: ${error instanceof Error ? error.message : String(error)}`;
-          cardsState.className = "hint";
-          return false;
-        }
-      };
-      cardsTextarea.addEventListener("input", () => {
-        cardsState.textContent = "Đang kiểm tra...";
-        parseCards();
-      });
-      $("format-cards").addEventListener("click", () => {
-        if (!parseCards()) {
-          setStatus("JSON thẻ nội dung chưa hợp lệ, hãy sửa trước khi định dạng.", "error");
-          return;
-        }
-        cardsTextarea.value = JSON.stringify(state.cards, null, 2);
-        cardsState.textContent = `✓ Đã định dạng (${state.cards.length} thẻ)`;
       });
 
       const bindFileInput = (
@@ -2160,24 +3070,47 @@
         return hint ? `${raw} — ${hint}` : raw;
       };
 
+      const activeToken = (): string => {
+        if (backendMode) return sessionAuthenticated ? "session" : "";
+        return tokenInput.value.trim();
+      };
+
+      const requireActiveToken = (): string => {
+        const token = activeToken();
+        if (token) return token;
+        if (backendMode) {
+          showLoginGate("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+        } else {
+          setStatus("Bạn chưa nhập GitHub token. Nhập token ở mục Cài đặt & kết nối rồi thử lại.", "error");
+          goToSection("settings");
+          tokenInput.focus();
+        }
+        return "";
+      };
+
       const ghApi = async (method: string, apiPath: string, token: string | null, body?: unknown): Promise<any> => {
         const headers: Record<string, string> = {
           Accept: "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
         };
-        if (token) headers.Authorization = `Bearer ${token}`;
+        if (!backendMode && token) headers.Authorization = `Bearer ${token}`;
         if (body !== undefined) headers["Content-Type"] = "application/json";
+        if (backendMode) headers["X-Requested-With"] = "huong-admin";
         let res: Response;
+        const url = backendMode ? `/api/github${apiPath}` : `https://api.github.com${apiPath}`;
         try {
-          res = await fetch(`https://api.github.com${apiPath}`, {
+          res = await fetch(url, {
             method,
             headers,
             body: body !== undefined ? JSON.stringify(body) : undefined,
             cache: "no-store",
+            credentials: backendMode ? "same-origin" : "same-origin",
           });
         } catch (error) {
           const err = new Error(
-            `Không kết nối được GitHub API: ${error instanceof Error ? error.message : String(error)}`,
+            backendMode
+              ? `Không kết nối được máy chủ quản trị: ${error instanceof Error ? error.message : String(error)}`
+              : `Không kết nối được GitHub API: ${error instanceof Error ? error.message : String(error)}`,
           ) as GhFailure;
           err.status = 0;
           err.path = apiPath;
@@ -2194,12 +3127,18 @@
         }
         if (!res.ok) {
           const detail =
-            (data && typeof data === "object" && typeof data.message === "string" ? data.message : text) ||
+            (data && typeof data === "object" && typeof data.message === "string" ? data.message : "") ||
+            (data && typeof data === "object" && data.error && typeof data.error.message === "string" ? data.error.message : "") ||
+            text ||
             `HTTP ${res.status}`;
-          const err = new Error(`GitHub API ${res.status}: ${detail}`) as GhFailure;
+          const err = new Error(`${backendMode ? "Máy chủ GitHub" : "GitHub API"} ${res.status}: ${detail}`) as GhFailure;
           err.status = res.status;
           err.accepted = res.headers.get("x-accepted-github-permissions") || "";
           err.path = apiPath;
+          if (backendMode && res.status === 401 && apiPath !== "/user") {
+            sessionAuthenticated = false;
+            showLoginGate("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+          }
           throw err;
         }
         return data;
@@ -2207,6 +3146,9 @@
 
       /** GET ưu tiên dùng token; nếu token thiếu quyền thì thử lại công khai (repo public). */
       const ghRead = async (apiPath: string, token: string): Promise<{ data: any; publicFallback: boolean }> => {
+        if (backendMode) {
+          return { data: await ghApi("GET", apiPath, "session"), publicFallback: false };
+        }
         if (token) {
           try {
             return { data: await ghApi("GET", apiPath, token), publicFallback: false };
@@ -2235,6 +3177,58 @@
       };
 
       const validateToken = async (announce = true): Promise<void> => {
+        if (backendMode) {
+          if (!sessionAuthenticated) {
+            tokenCanWrite = null;
+            tokenLogin = "";
+            updateDashboards();
+            return;
+          }
+          tokenCanWrite = null;
+          tokenLogin = "";
+          renderTokenCheck([{ kind: "warn", text: "Đang kiểm tra phiên quản trị & quyền GitHub qua máy chủ..." }]);
+          if (announce) setStatus("Đang kiểm tra phiên quản trị...");
+          const lines: { kind: "ok" | "bad" | "warn"; text: string }[] = [];
+          const rawMsg = (error: unknown) => (error instanceof Error ? error.message : String(error));
+          let firstFailure: unknown = null;
+          try {
+            const me = await ghApi("GET", "/user", "session");
+            tokenLogin = String(me?.login || "");
+            lines.push({ kind: "ok", text: `Phiên quản trị hợp lệ — token máy chủ @${tokenLogin || "?"}` });
+          } catch (error) {
+            firstFailure = error;
+            lines.push({ kind: "bad", text: `Không xác thực được token máy chủ: ${rawMsg(error)}` });
+          }
+          try {
+            const repo = await ghApi("GET", `/repos/${OWNER}/${REPO}`, "session");
+            lines.push({ kind: "ok", text: `Kết nối repo ${repo?.full_name || `${OWNER}/${REPO}`}${repo?.private ? " (private)" : ""}` });
+          } catch (error) {
+            firstFailure ??= error;
+            lines.push({ kind: "bad", text: `Không truy cập được repo ${OWNER}/${REPO}: ${rawMsg(error)}` });
+          }
+          try {
+            await ghApi("POST", `/repos/${OWNER}/${REPO}/git/blobs`, "session", { content: "huong-admin-permission-check", encoding: "utf-8" });
+            tokenCanWrite = true;
+            lines.push({ kind: "ok", text: "Quyền ghi repo: OK — lưu bài & nội dung được." });
+          } catch (error) {
+            tokenCanWrite = false;
+            firstFailure ??= error;
+            lines.push({ kind: "bad", text: `Quyền ghi thất bại: ${rawMsg(error)}` });
+          }
+          if (firstFailure) {
+            const hint = ghHint(firstFailure);
+            if (hint) lines.push({ kind: "warn", text: hint });
+          }
+          renderTokenCheck(lines);
+          updateDashboards();
+          if (announce) {
+            setStatus(
+              tokenCanWrite ? "Phiên quản trị hợp lệ, có quyền đọc & ghi repo." : "Phiên hợp lệ nhưng token máy chủ chưa đủ quyền — xem chi tiết.",
+              tokenCanWrite ? "ok" : "error",
+            );
+          }
+          return;
+        }
         const token = tokenInput.value.trim();
         if (!token) {
           tokenCanWrite = null;
@@ -2398,26 +3392,12 @@
 
       $("save-all").addEventListener("click", async () => {
         if (saving) return;
-        if (!parseCards()) {
-          setStatus("JSON thẻ nội dung chưa hợp lệ, hãy sửa trước khi lưu.", "error");
-          return;
-        }
+        if (!validateJsonFields()) return;
         readFields();
-        // Đọc lại lần cuối từ textarea để chắc chắn state.cards khớp.
-        state.cards = JSON.parse(cardsTextarea.value);
+        if (!validateJsonFields()) return;
 
-        const token = tokenInput.value.trim();
-        if (!token) {
-          setStatus("Bạn chưa nhập GitHub token. Nhập token ở mục Cài đặt & kết nối rồi thử lại.", "error");
-          goToSection("settings");
-          tokenInput.focus();
-          return;
-        }
-        if (!Array.isArray(state.filters) || state.filters.length === 0) {
-          setStatus("Cần ít nhất một nhóm lọc (mục 3).", "error");
-          return;
-        }
-
+        const token = requireActiveToken();
+        if (!token) return;
         saving = true;
         const saveBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".js-save-all"));
         saveBtns.forEach((btn) => {
@@ -2504,6 +3484,10 @@
       const postDraft = $<HTMLInputElement>("post-draft");
       const postPinned = $<HTMLInputElement>("post-pinned");
       const postImagePreview = $<HTMLImageElement>("post-image-preview");
+      const postSeoTitle = $<HTMLInputElement>("post-seo-title");
+      const postImageAlt = $<HTMLInputElement>("post-image-alt");
+      const postFocusKeyphrase = $<HTMLInputElement>("post-focus-keyphrase");
+      const postWordCount = $<HTMLElement>("post-word-count");
 
       let postMode: "new" | "edit" = "new";
       let editingPostPath = "";
@@ -2542,6 +3526,793 @@
           .replace(/^-+|-+$/g, "")
           .slice(0, 90);
 
+      // ── Phân tích SEO & khả năng đọc hiểu kiểu Yoast ─────────────────────
+      type AnalysisScore = "good" | "warn" | "bad";
+      type AnalysisCheck = { score: AnalysisScore; title: string; note?: string };
+      type AnalysisSummary = {
+        result: AnalysisScore;
+        label: string;
+        good: number;
+        warn: number;
+        bad: number;
+        total: number;
+      };
+
+      const ANALYSIS_FACES: Record<AnalysisScore, string> = {
+        good: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#7ad03a"/><circle cx="8.5" cy="9.6" r="1.45" fill="#fff"/><circle cx="15.5" cy="9.6" r="1.45" fill="#fff"/><path d="M7.2 13.4c1.2 2.4 2.9 3.5 4.8 3.5s3.6-1.1 4.8-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+        warn: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#ee7c1b"/><circle cx="8.5" cy="9.6" r="1.45" fill="#fff"/><circle cx="15.5" cy="9.6" r="1.45" fill="#fff"/><path d="M7.5 15.2h9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+        bad: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#dc3232"/><circle cx="8.5" cy="9.6" r="1.45" fill="#fff"/><circle cx="15.5" cy="9.6" r="1.45" fill="#fff"/><path d="M7.2 16.8c1.2-2.4 2.9-3.5 4.8-3.5s3.6 1.1 4.8 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+      };
+
+      const TRANSITION_WORDS = Array.from(
+        new Set([
+          "tuy nhien", "vi vay", "boi vi", "do do", "ngoai ra", "ben canh do", "hon nua",
+          "mat khac", "nguoc lai", "mac du", "du vay", "vi the", "thu nhat", "thu hai",
+          "dau tien", "tiep theo", "cuoi cung", "tom lai", "do vay", "chinh vi the",
+          "khong nhung", "ma con", "khong chi", "dong thoi", "sau do", "truoc tien",
+          "ket qua la", "cu the la", "vi du", "chang han", "tuc la", "nho do", "tu do",
+          "trong khi do", "boi the", "theo do", "cung nhu", "noi cach khac",
+        ]),
+      );
+      const CONJUNCTION_WORDS = ["va", "nhung", "hoac", "vi", "nen", "neu", "ma", "roi", "voi", "hay", "cung"];
+
+      const analysisNorm = (value: string): string =>
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "d")
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const analysisWords = (plain: string): string[] => {
+        const cleaned = plain.trim();
+        return cleaned ? cleaned.split(/\s+/).filter(Boolean) : [];
+      };
+
+      const countPhrase = (normalizedText: string, normalizedPhrase: string): number => {
+        if (!normalizedPhrase) return 0;
+        let count = 0;
+        let from = 0;
+        while (from <= normalizedText.length) {
+          const idx = normalizedText.indexOf(normalizedPhrase, from);
+          if (idx === -1) break;
+          const before = idx === 0 ? "" : normalizedText[idx - 1];
+          const after = normalizedText[idx + normalizedPhrase.length] ?? "";
+          const boundaryBefore = !before || !/[a-z0-9]/.test(before);
+          const boundaryAfter = !after || !/[a-z0-9]/.test(after);
+          if (boundaryBefore && boundaryAfter) count += 1;
+          from = idx + normalizedPhrase.length;
+        }
+        return count;
+      };
+
+      const markdownToPlainText = (source: string): string =>
+        source
+          .replace(/```[\s\S]*?```/g, " ")
+          .replace(/~~~[\s\S]*?~~~/g, " ")
+          .replace(/`[^`\n]*`/g, " ")
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+          .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+          .replace(/<[^>\n]+>/g, " ")
+          .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+          .replace(/^\s{0,3}>\s?/gm, "")
+          .replace(/^\s*[-*+]\s+/gm, "")
+          .replace(/^\s*\d+[.)]\s+/gm, "")
+          .replace(/[*_~]{1,3}/g, "")
+          .replace(/\|/g, " ")
+          .replace(/[ \t]+/g, " ")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+
+      const getProseParagraphs = (source: string): string[] => {
+        const blocks = source.replace(/\r\n/g, "\n").split(/\n\s*\n/);
+        const paragraphs: string[] = [];
+        blocks.forEach((block) => {
+          const cleaned = block
+            .split("\n")
+            .filter((line) => {
+              const trimmed = line.trim();
+              return (
+                trimmed.length > 0 &&
+                !/^(#{1,6}\s|```|~~~|\||!\[|<\/?(?:div|figure|table|ul|ol|li|img|picture|iframe)\b)/i.test(trimmed)
+              );
+            })
+            .map((line) => line.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "").trim())
+            .filter(Boolean)
+            .join(" ");
+          if (!cleaned) return;
+          const plain = markdownToPlainText(cleaned);
+          if (plain) paragraphs.push(plain);
+        });
+        return paragraphs;
+      };
+
+      const splitSentences = (paragraphs: string[]): string[] => {
+        const out: string[] = [];
+        paragraphs.forEach((paragraph) => {
+          const parts = paragraph.replace(/([.!?…])\s+/g, "$1\u0001").split("\u0001");
+          parts.forEach((part) => {
+            const trimmed = part.trim();
+            if (trimmed && analysisWords(trimmed).length > 0) out.push(trimmed);
+          });
+        });
+        return out;
+      };
+
+      const getFirstParagraph = (source: string): string => getProseParagraphs(source)[0] || "";
+
+      const getHeadingLines = (source: string): string[] =>
+        Array.from(source.matchAll(/^\s{0,3}#{2,3}\s+(.+?)\s*#*\s*$/gm)).map((match) => match[1]);
+
+      const extractMarkdownLinks = (source: string): string[] => {
+        const links: string[] = [];
+        const markdown = /\]\(\s*<?([^)\s>]+)>?[^)]*\)/g;
+        let match: RegExpExecArray | null = markdown.exec(source);
+        while (match) {
+          links.push(match[1]);
+          match = markdown.exec(source);
+        }
+        const html = /href\s*=\s*["']([^"']+)["']/gi;
+        match = html.exec(source);
+        while (match) {
+          links.push(match[1]);
+          match = html.exec(source);
+        }
+        return links;
+      };
+
+      const summarizeChecks = (checks: AnalysisCheck[]): AnalysisSummary => {
+        const total = checks.length || 1;
+        const good = checks.filter((check) => check.score === "good").length;
+        const warn = checks.filter((check) => check.score === "warn").length;
+        const bad = checks.filter((check) => check.score === "bad").length;
+        const goodRatio = good / total;
+        const badRatio = bad / total;
+        let result: AnalysisScore = "warn";
+        if (goodRatio >= 0.7 && bad === 0) result = "good";
+        else if (goodRatio < 0.4 || badRatio >= 0.35) result = "bad";
+        const label = result === "good" ? "Tốt" : result === "warn" ? "Cần cải thiện" : "Kém";
+        return { result, label, good, warn, bad, total: checks.length };
+      };
+
+      const setScoreFace = (el: HTMLElement, result: AnalysisScore) => {
+        el.dataset.score = result;
+        el.innerHTML = ANALYSIS_FACES[result];
+      };
+
+      const renderCheckList = (list: HTMLElement, checks: AnalysisCheck[]) => {
+        const fragment = document.createDocumentFragment();
+        checks.forEach((check) => {
+          const item = document.createElement("li");
+          item.className = "yoast-check";
+          item.dataset.score = check.score;
+          const dot = document.createElement("span");
+          dot.className = "yoast-check-dot";
+          dot.setAttribute("aria-hidden", "true");
+          const body = document.createElement("div");
+          body.className = "yoast-check-body";
+          const title = document.createElement("span");
+          title.className = "yoast-check-title";
+          title.textContent = check.title;
+          body.appendChild(title);
+          if (check.note) {
+            const note = document.createElement("span");
+            note.className = "yoast-check-note";
+            note.textContent = check.note;
+            body.appendChild(note);
+          }
+          item.append(dot, body);
+          fragment.appendChild(item);
+        });
+        list.replaceChildren(fragment);
+      };
+
+      const applyAnalysisSummary = (prefix: "seo" | "readability" | "overall", summary: AnalysisSummary) => {
+        if (prefix === "overall") {
+          setScoreFace($("yoast-overall-face"), summary.result);
+          $<HTMLElement>("yoast-overall").dataset.score = summary.result;
+          $("yoast-overall-label").textContent = summary.label;
+          return;
+        }
+        setScoreFace($(`${prefix}-score-face`), summary.result);
+        $<HTMLElement>(`${prefix}-result`).dataset.score = summary.result;
+        $(`${prefix}-score-label`).textContent = summary.label;
+        const parts = [`Đạt ${summary.good}/${summary.total} tiêu chí`];
+        if (summary.warn) parts.push(`${summary.warn} cần cải thiện`);
+        if (summary.bad) parts.push(`${summary.bad} chưa đạt`);
+        $(`${prefix}-score-note`).textContent = parts.join(" · ");
+      };
+
+      const setYoastMeter = (
+        meterId: string,
+        countId: string,
+        length: number,
+        goodMin: number,
+        goodMax: number,
+      ) => {
+        let score: AnalysisScore = "good";
+        if (length === 0 || length > goodMax) score = "bad";
+        else if (length < goodMin) score = "warn";
+        const meter = $<HTMLElement>(meterId);
+        meter.dataset.score = score;
+        const fill = meter.firstElementChild as HTMLElement | null;
+        if (fill) fill.style.width = `${Math.min(100, Math.round((length / goodMax) * 100))}%`;
+        const count = $<HTMLElement>(countId);
+        count.dataset.score = score;
+        count.textContent = `${length}/${goodMax} ký tự`;
+      };
+
+      const updateYoastPreview = (displayTitle: string, description: string, slug: string) => {
+        $("yoast-preview-url").textContent = `huong-digi.io.vn › posts › ${slug || "slug-bai-viet"}`;
+        const titleEl = $("yoast-preview-title");
+        titleEl.textContent = displayTitle || "Tiêu đề bài viết hiển thị trên Google";
+        titleEl.classList.toggle("is-placeholder", !displayTitle);
+        const descEl = $("yoast-preview-desc");
+        descEl.textContent =
+          description || "Chưa có mô tả meta. Viết 1–2 câu tóm tắt nội dung để hiển thị trên Google và mạng xã hội.";
+        descEl.classList.toggle("is-placeholder", !description);
+
+        const fbTitle = $("yoast-fb-title");
+        fbTitle.textContent = displayTitle || "Tiêu đề bài viết";
+        fbTitle.classList.toggle("is-placeholder", !displayTitle);
+        const fbDesc = $("yoast-fb-desc");
+        fbDesc.textContent = description || "Mô tả ngắn của bài viết sẽ hiển thị tại đây.";
+        fbDesc.classList.toggle("is-placeholder", !description);
+        const fbImage = $<HTMLImageElement>("yoast-preview-image");
+        const fbEmpty = $("yoast-preview-image-empty");
+        const imageSrc = postImageObjectUrl || postImage.value.trim();
+        if (imageSrc) {
+          fbImage.src = imageSrc;
+          fbImage.hidden = false;
+          fbEmpty.hidden = true;
+        } else {
+          fbImage.removeAttribute("src");
+          fbImage.hidden = true;
+          fbEmpty.hidden = false;
+        }
+      };
+
+      const runPostAnalysis = () => {
+        const title = postTitle.value.trim();
+        const seoTitleValue = postSeoTitle.value.trim();
+        const displayTitle = seoTitleValue || title;
+        const description = postDescription.value.trim();
+        const slug = postSlug.value.trim() || slugify(title);
+        const keyphraseRaw = postFocusKeyphrase.value.trim();
+        const keyphrase = analysisNorm(keyphraseRaw);
+        const body = postBody.value.replace(/\r\n/g, "\n");
+        const plain = markdownToPlainText(body);
+        const words = analysisWords(plain);
+        const wordCount = words.length;
+        const normalizedPlain = analysisNorm(plain);
+        const headings = getHeadingLines(body);
+        const missingKeyphraseNote = "Nhập “Cụm từ khóa chính” ở trên để chấm điểm tiêu chí này.";
+
+        const seoChecks: AnalysisCheck[] = [];
+        const readChecks: AnalysisCheck[] = [];
+
+        // 1. Độ dài tiêu đề SEO
+        const titleLength = displayTitle.length;
+        const titleSourceNote = seoTitleValue ? "" : " (đang dùng tiêu đề bài viết)";
+        if (!displayTitle) {
+          seoChecks.push({
+            score: "bad",
+            title: "Độ dài tiêu đề SEO",
+            note: "Chưa có tiêu đề. Nhập tiêu đề bài viết hoặc tiêu đề SEO.",
+          });
+        } else if (titleLength < 30) {
+          seoChecks.push({
+            score: "warn",
+            title: "Độ dài tiêu đề SEO",
+            note: `${titleLength}/60 ký tự${titleSourceNote} — nên dài 30–60 ký tự để hiển thị đầy đủ trên Google.`,
+          });
+        } else if (titleLength > 60) {
+          seoChecks.push({
+            score: "bad",
+            title: "Độ dài tiêu đề SEO",
+            note: `${titleLength}/60 ký tự${titleSourceNote} — vượt quá 60 ký tự, Google có thể cắt bớt.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "good",
+            title: "Độ dài tiêu đề SEO",
+            note: `${titleLength}/60 ký tự${titleSourceNote}.`,
+          });
+        }
+
+        // 2. Cụm từ khóa trong tiêu đề SEO
+        const titleNorm = analysisNorm(displayTitle);
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Cụm từ khóa trong tiêu đề SEO", note: missingKeyphraseNote });
+        } else if (!titleNorm) {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong tiêu đề SEO",
+            note: "Chưa có tiêu đề để đặt cụm từ khóa.",
+          });
+        } else if (countPhrase(titleNorm, keyphrase) === 0) {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong tiêu đề SEO",
+            note: `Thêm “${keyphraseRaw}” vào tiêu đề SEO.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "good",
+            title: "Cụm từ khóa trong tiêu đề SEO",
+            note: titleNorm.startsWith(keyphrase)
+              ? "Cụm từ khóa nằm ở đầu tiêu đề — rất tốt cho SEO."
+              : "Có trong tiêu đề; nên đưa cụm từ khóa lên gần đầu tiêu đề nếu có thể.",
+          });
+        }
+
+        // 3. Độ dài mô tả meta
+        const descLength = description.length;
+        if (!description) {
+          seoChecks.push({
+            score: "bad",
+            title: "Độ dài mô tả meta",
+            note: "Chưa có mô tả meta — nên viết 120–156 ký tự.",
+          });
+        } else if (descLength < 120) {
+          seoChecks.push({
+            score: "warn",
+            title: "Độ dài mô tả meta",
+            note: `${descLength}/156 ký tự — nên dài 120–156 ký tự.`,
+          });
+        } else if (descLength > 156) {
+          seoChecks.push({
+            score: "bad",
+            title: "Độ dài mô tả meta",
+            note: `${descLength}/156 ký tự — vượt quá 156 ký tự, Google có thể cắt bớt.`,
+          });
+        } else {
+          seoChecks.push({ score: "good", title: "Độ dài mô tả meta", note: `${descLength}/156 ký tự.` });
+        }
+
+        // 4. Cụm từ khóa trong mô tả meta
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Cụm từ khóa trong mô tả meta", note: missingKeyphraseNote });
+        } else if (!description) {
+          seoChecks.push({
+            score: "warn",
+            title: "Cụm từ khóa trong mô tả meta",
+            note: "Chưa có mô tả meta để chứa cụm từ khóa.",
+          });
+        } else if (countPhrase(analysisNorm(description), keyphrase) === 0) {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong mô tả meta",
+            note: `Thêm “${keyphraseRaw}” vào mô tả meta.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "good",
+            title: "Cụm từ khóa trong mô tả meta",
+            note: "Cụm từ khóa xuất hiện trong mô tả meta.",
+          });
+        }
+
+        // 5. Cụm từ khóa trong slug
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Cụm từ khóa trong đường dẫn (slug)", note: missingKeyphraseNote });
+        } else if (!slug) {
+          seoChecks.push({
+            score: "warn",
+            title: "Cụm từ khóa trong đường dẫn (slug)",
+            note: "Chưa có slug — sẽ tự tạo từ tiêu đề khi lưu.",
+          });
+        } else if (countPhrase(analysisNorm(slug.replace(/[-_]+/g, " ")), keyphrase) > 0) {
+          seoChecks.push({
+            score: "good",
+            title: "Cụm từ khóa trong đường dẫn (slug)",
+            note: `Slug “${slug}” có chứa cụm từ khóa.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong đường dẫn (slug)",
+            note: `Thêm cụm từ khóa vào slug “${slug}” (các từ nối bằng dấu gạch ngang).`,
+          });
+        }
+
+        // 6. Cụm từ khóa trong đoạn mở đầu
+        const intro = getFirstParagraph(body);
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Cụm từ khóa trong đoạn mở đầu", note: missingKeyphraseNote });
+        } else if (!intro) {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong đoạn mở đầu",
+            note: "Chưa có đoạn mở đầu — viết 1–2 câu giới thiệu có cụm từ khóa.",
+          });
+        } else if (countPhrase(analysisNorm(intro), keyphrase) > 0) {
+          seoChecks.push({
+            score: "good",
+            title: "Cụm từ khóa trong đoạn mở đầu",
+            note: "Cụm từ khóa xuất hiện trong đoạn mở đầu.",
+          });
+        } else {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong đoạn mở đầu",
+            note: `Nhắc “${keyphraseRaw}” trong đoạn mở đầu (hiện dài ${analysisWords(intro).length} từ).`,
+          });
+        }
+
+        // 7. Mật độ cụm từ khóa
+        const occurrences = keyphrase ? countPhrase(normalizedPlain, keyphrase) : 0;
+        const density = wordCount > 0 ? (occurrences / wordCount) * 100 : 0;
+        const densityLabel = `${density.toFixed(1).replace(".", ",")}%`;
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Mật độ cụm từ khóa", note: missingKeyphraseNote });
+        } else if (wordCount === 0) {
+          seoChecks.push({ score: "warn", title: "Mật độ cụm từ khóa", note: "Chưa có nội dung để tính mật độ." });
+        } else if (density >= 0.5 && density <= 3) {
+          seoChecks.push({
+            score: "good",
+            title: "Mật độ cụm từ khóa",
+            note: `Xuất hiện ${occurrences} lần trong ${wordCount} từ (${densityLabel}) — trong khoảng khuyến nghị 0,5–3%.`,
+          });
+        } else if (occurrences === 0) {
+          seoChecks.push({
+            score: "bad",
+            title: "Mật độ cụm từ khóa",
+            note: `Cụm từ khóa chưa xuất hiện trong nội dung (0 lần · ${densityLabel}).`,
+          });
+        } else if (density > 3.5) {
+          seoChecks.push({
+            score: "bad",
+            title: "Mật độ cụm từ khóa",
+            note: `Xuất hiện ${occurrences} lần (${densityLabel}) — hơi nhồi nhét, nên giữ 0,5–3%.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "warn",
+            title: "Mật độ cụm từ khóa",
+            note: `Xuất hiện ${occurrences} lần (${densityLabel}) — nên đưa về khoảng 0,5–3%.`,
+          });
+        }
+
+        // 8. Cụm từ khóa trong tiểu mục
+        const headingsWithKeyphrase = keyphrase
+          ? headings.filter((heading) => countPhrase(analysisNorm(heading), keyphrase) > 0).length
+          : 0;
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Cụm từ khóa trong tiểu mục H2/H3", note: missingKeyphraseNote });
+        } else if (headings.length === 0) {
+          seoChecks.push({
+            score: "warn",
+            title: "Cụm từ khóa trong tiểu mục H2/H3",
+            note: "Chưa có tiểu mục H2/H3 — thêm tiểu mục chứa cụm từ khóa.",
+          });
+        } else if (headingsWithKeyphrase === 0) {
+          seoChecks.push({
+            score: "bad",
+            title: "Cụm từ khóa trong tiểu mục H2/H3",
+            note: `Chưa tiểu mục nào chứa “${keyphraseRaw}”. Thêm cụm từ khóa vào ít nhất 1 tiểu mục H2/H3.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "good",
+            title: "Cụm từ khóa trong tiểu mục H2/H3",
+            note: `Cụm từ khóa có trong ${headingsWithKeyphrase}/${headings.length} tiểu mục H2/H3.`,
+          });
+        }
+
+        // 9. Cụm từ khóa trong ảnh bìa (alt / tên file)
+        const imagePath = postImage.value.trim();
+        const imageAlt = postImageAlt.value.trim();
+        const imageFileName = imagePath.split("/").pop()?.replace(/[-_]+/g, " ") || "";
+        if (!keyphrase) {
+          seoChecks.push({ score: "warn", title: "Cụm từ khóa trong ảnh bìa (alt / tên file)", note: missingKeyphraseNote });
+        } else if (!imagePath && !imageAlt) {
+          seoChecks.push({
+            score: "warn",
+            title: "Cụm từ khóa trong ảnh bìa (alt / tên file)",
+            note: "Chưa có ảnh bìa hoặc alt text — thêm ảnh và mô tả có cụm từ khóa.",
+          });
+        } else if (countPhrase(analysisNorm(`${imageAlt} ${imageFileName}`), keyphrase) > 0) {
+          seoChecks.push({
+            score: "good",
+            title: "Cụm từ khóa trong ảnh bìa (alt / tên file)",
+            note: "Cụm từ khóa xuất hiện trong alt text hoặc tên file ảnh bìa.",
+          });
+        } else {
+          seoChecks.push({
+            score: "warn",
+            title: "Cụm từ khóa trong ảnh bìa (alt / tên file)",
+            note: `Thêm “${keyphraseRaw}” vào alt text ảnh bìa${imageAlt ? "" : " (chưa có alt text)"} hoặc đặt tên file ảnh chứa cụm từ khóa.`,
+          });
+        }
+
+        // 10. Độ dài nội dung
+        if (wordCount === 0) {
+          seoChecks.push({ score: "bad", title: "Độ dài nội dung", note: "Chưa có nội dung." });
+        } else if (wordCount < 150) {
+          seoChecks.push({
+            score: "bad",
+            title: "Độ dài nội dung",
+            note: `${wordCount} từ — bài còn ngắn, nên đạt tối thiểu 300 từ cho bài chuyên sâu.`,
+          });
+        } else if (wordCount < 300) {
+          seoChecks.push({
+            score: "warn",
+            title: "Độ dài nội dung",
+            note: `${wordCount} từ — nên đạt tối thiểu 300 từ cho bài chuyên sâu.`,
+          });
+        } else {
+          seoChecks.push({
+            score: "good",
+            title: "Độ dài nội dung",
+            note: `${wordCount} từ — đủ dài cho bài chuyên sâu (từ 300 từ).`,
+          });
+        }
+
+        // 11-12. Liên kết nội bộ / ra ngoài
+        const allLinks = extractMarkdownLinks(body);
+        const ownHost = /^https?:\/\/(?:www\.)?huong-digi\.io\.vn(?:[/?#]|$)/i;
+        const internalLinks = allLinks.filter(
+          (link) =>
+            ownHost.test(link) ||
+            (!/^[a-z][a-z0-9+.-]*:/i.test(link) && !link.startsWith("//") && !link.startsWith("#")),
+        );
+        const externalLinks = allLinks.filter(
+          (link) => /^https?:\/\//i.test(link) && !ownHost.test(link),
+        );
+        seoChecks.push(
+          internalLinks.length > 0
+            ? {
+                score: "good",
+                title: "Liên kết nội bộ",
+                note: `Có ${internalLinks.length} liên kết nội bộ trong bài.`,
+              }
+            : {
+                score: "warn",
+                title: "Liên kết nội bộ",
+                note: "Chưa có liên kết nội bộ — thêm link tới bài viết, dự án hoặc trang Giới thiệu (dạng /posts/..., /projects/...).",
+              },
+        );
+        seoChecks.push(
+          externalLinks.length > 0
+            ? {
+                score: "good",
+                title: "Liên kết ra ngoài",
+                note: `Có ${externalLinks.length} liên kết ra ngoài.`,
+              }
+            : {
+                score: "warn",
+                title: "Liên kết ra ngoài",
+                note: "Chưa có liên kết nguồn tham khảo bên ngoài (thêm nếu bài có dẫn nguồn).",
+              },
+        );
+
+        // 13. H1 thủ công trong markdown
+        if (/^\s{0,3}#\s+\S/m.test(body)) {
+          seoChecks.push({
+            score: "bad",
+            title: "Thẻ H1 trong nội dung",
+            note: "Nội dung có tiêu đề H1 (#). Tiêu đề bài viết đã là H1 — hãy đổi sang ## cho tiểu mục.",
+          });
+        } else {
+          seoChecks.push({
+            score: "good",
+            title: "Thẻ H1 trong nội dung",
+            note: "Không có H1 thủ công trong nội dung.",
+          });
+        }
+
+        // 14. Cấu trúc tiểu mục
+        if (headings.length === 0) {
+          seoChecks.push({
+            score: wordCount >= 300 ? "bad" : "warn",
+            title: "Cấu trúc tiểu mục",
+            note:
+              wordCount >= 300
+                ? "Chưa có tiểu mục H2/H3 — bài dài nên chia thành các phần."
+                : "Chưa có tiểu mục H2/H3 — thêm tiêu đề phụ để người đọc dễ quét.",
+          });
+        } else if (headings.length === 1) {
+          seoChecks.push({
+            score: "warn",
+            title: "Cấu trúc tiểu mục",
+            note: "Mới có 1 tiểu mục — nên có ít nhất 2 tiểu mục H2/H3.",
+          });
+        } else {
+          seoChecks.push({ score: "good", title: "Cấu trúc tiểu mục", note: `Có ${headings.length} tiểu mục H2/H3.` });
+        }
+
+        // 15. Chuyên mục
+        const category = postCategory.value.trim();
+        seoChecks.push(
+          category
+            ? { score: "good", title: "Chuyên mục bài viết", note: `Chuyên mục: ${category}.` }
+            : {
+                score: "warn",
+                title: "Chuyên mục bài viết",
+                note: "Chưa chọn chuyên mục — dùng để nhóm bài và hiển thị breadcrumb.",
+              },
+        );
+
+        // 16. Ảnh bìa
+        const hasCover = Boolean(postImage.value.trim() || postImageFile.files?.length || pendingPostImage);
+        seoChecks.push(
+          hasCover
+            ? { score: "good", title: "Ảnh bìa", note: "Đã có ảnh bìa cho bài viết." }
+            : {
+                score: "warn",
+                title: "Ảnh bìa",
+                note: "Chưa có ảnh bìa — thẻ bài viết và khi chia sẻ sẽ kém nổi bật.",
+              },
+        );
+
+        // ── Khả năng đọc hiểu ─────────────────────────────────────────────
+        const paragraphs = getProseParagraphs(body);
+        const sentences = splitSentences(paragraphs.length ? paragraphs : plain ? [plain] : []);
+        const totalSentences = sentences.length;
+        const sentenceNorms = sentences.map((sentence) => analysisNorm(sentence));
+
+        // 1. Độ dài câu (tiếng Việt tách theo âm tiết nên ngưỡng rộng hơn tiếng Anh)
+        if (totalSentences === 0) {
+          readChecks.push({ score: "warn", title: "Độ dài câu", note: "Chưa có câu nào để đánh giá." });
+        } else {
+          const longCount = sentences.filter((sentence) => analysisWords(sentence).length > 30).length;
+          const longRatio = longCount / totalSentences;
+          readChecks.push({
+            score: longRatio <= 0.25 ? "good" : longRatio <= 0.35 ? "warn" : "bad",
+            title: "Độ dài câu",
+            note: `${longCount}/${totalSentences} câu dài hơn 30 từ (${Math.round(longRatio * 100)}%). Khuyến nghị ≤25% câu quá dài — tách câu dài thành 2 câu ngắn.`,
+          });
+        }
+
+        // 2. Độ dài đoạn văn
+        if (paragraphs.length === 0) {
+          readChecks.push({ score: "warn", title: "Độ dài đoạn văn", note: "Chưa có đoạn văn để đánh giá." });
+        } else {
+          const longestParagraph = Math.max(...paragraphs.map((paragraph) => analysisWords(paragraph).length));
+          readChecks.push({
+            score: longestParagraph <= 120 ? "good" : longestParagraph <= 150 ? "warn" : "bad",
+            title: "Độ dài đoạn văn",
+            note:
+              longestParagraph <= 120
+                ? `Đoạn dài nhất ${longestParagraph} từ — trong ngưỡng khuyến nghị ≤120 từ.`
+                : `Đoạn dài nhất ${longestParagraph} từ — nên tách đoạn còn ≤120 từ.`,
+          });
+        }
+
+        // 3. Từ nối
+        const countSentencesWith = (phrases: string[]): number =>
+          sentenceNorms.filter((sentence) => phrases.some((phrase) => countPhrase(sentence, phrase) > 0)).length;
+        if (totalSentences === 0) {
+          readChecks.push({ score: "warn", title: "Từ nối giữa các câu", note: "Chưa có câu nào để đánh giá." });
+        } else {
+          const withTransition = countSentencesWith(TRANSITION_WORDS);
+          const transitionRatio = withTransition / totalSentences;
+          readChecks.push({
+            score: transitionRatio >= 0.25 ? "good" : transitionRatio >= 0.12 ? "warn" : "bad",
+            title: "Từ nối giữa các câu",
+            note: `${withTransition}/${totalSentences} câu có từ nối (${Math.round(transitionRatio * 100)}%). Khuyến nghị ≥25% câu có từ nối như “tuy nhiên”, “vì vậy”, “ngoài ra”, “bên cạnh đó”…`,
+          });
+        }
+
+        // 4. Liên từ
+        if (totalSentences === 0) {
+          readChecks.push({ score: "warn", title: "Liên từ", note: "Chưa có câu nào để đánh giá." });
+        } else {
+          const withConjunction = countSentencesWith(CONJUNCTION_WORDS);
+          const conjunctionRatio = withConjunction / totalSentences;
+          readChecks.push({
+            score: conjunctionRatio >= 0.3 ? "good" : conjunctionRatio >= 0.2 ? "warn" : "bad",
+            title: "Liên từ",
+            note: `${withConjunction}/${totalSentences} câu có liên từ (${Math.round(conjunctionRatio * 100)}%). Khuyến nghị ≥30%.`,
+          });
+        }
+
+        // 5. Câu bị động (ước lượng theo “bị/được”)
+        if (totalSentences === 0) {
+          readChecks.push({ score: "warn", title: "Câu bị động (ước lượng)", note: "Chưa có câu nào để đánh giá." });
+        } else {
+          const withPassive = countSentencesWith(["bi", "duoc"]);
+          const passiveRatio = withPassive / totalSentences;
+          readChecks.push({
+            score: passiveRatio <= 0.15 ? "good" : passiveRatio <= 0.25 ? "warn" : "bad",
+            title: "Câu bị động (ước lượng)",
+            note: `${withPassive}/${totalSentences} câu có “bị/được” (${Math.round(passiveRatio * 100)}%). Ước lượng theo từ khóa — chỉ nên dùng “bị/được” khi thật sự cần, khuyến nghị ≤15%.`,
+          });
+        }
+
+        // 6. Phân bổ tiểu mục
+        const segments = body
+          .split(/^\s{0,3}#{2,6}\s+.*$/m)
+          .map((segment) => analysisWords(markdownToPlainText(segment)).length);
+        const longestSegment = segments.length ? Math.max(...segments) : wordCount;
+        if (wordCount >= 300 && headings.length === 0) {
+          readChecks.push({
+            score: "bad",
+            title: "Phân bổ tiểu mục",
+            note: `Bài dài ${wordCount} từ nhưng chưa có tiểu mục H2/H3 — chia nội dung giúp người đọc theo dõi.`,
+          });
+        } else if (longestSegment > 300) {
+          readChecks.push({
+            score: "warn",
+            title: "Phân bổ tiểu mục",
+            note: `Có phần dài ${longestSegment} từ chưa có tiểu mục (khuyến nghị ≤300 từ mỗi phần).`,
+          });
+        } else {
+          readChecks.push({
+            score: "good",
+            title: "Phân bổ tiểu mục",
+            note:
+              headings.length > 0
+                ? `Các phần được chia đều (phần dài nhất ${longestSegment} từ, khuyến nghị ≤300 từ).`
+                : `Bài ngắn (${wordCount} từ) nên chưa cần chia nhiều tiểu mục.`,
+          });
+        }
+
+        // 7. Danh sách
+        const hasLists = /^\s{0,3}(?:[-*+]|\d+[.)])\s+\S/m.test(body);
+        readChecks.push(
+          hasLists
+            ? { score: "good", title: "Danh sách", note: "Có sử dụng danh sách gạch đầu dòng hoặc đánh số." }
+            : {
+                score: "warn",
+                title: "Danh sách",
+                note: "Chưa có danh sách — thêm gạch đầu dòng cho các ý chính để người đọc dễ quét hơn.",
+              },
+        );
+
+        // ── Cập nhật giao diện ────────────────────────────────────────────
+        const seoSummary = summarizeChecks(seoChecks);
+        const readSummary = summarizeChecks(readChecks);
+        const overallSummary = summarizeChecks([...seoChecks, ...readChecks]);
+        applyAnalysisSummary("seo", seoSummary);
+        applyAnalysisSummary("readability", readSummary);
+        applyAnalysisSummary("overall", overallSummary);
+        renderCheckList($("seo-checks"), seoChecks);
+        renderCheckList($("readability-checks"), readChecks);
+
+        setYoastMeter("post-seo-title-meter", "post-seo-title-count", titleLength, 30, 60);
+        setYoastMeter("post-description-meter", "post-description-count", descLength, 120, 156);
+        updateYoastPreview(displayTitle, description, slug);
+
+        if (postWordCount) {
+          postWordCount.textContent = wordCount
+            ? `${wordCount} từ · ~${Math.max(1, Math.ceil(wordCount / 200))} phút đọc · ${plain.length} ký tự`
+            : "0 từ";
+        }
+      };
+
+      let analysisTimer: number | null = null;
+      const schedulePostAnalysis = () => {
+        if (analysisTimer !== null) window.clearTimeout(analysisTimer);
+        analysisTimer = window.setTimeout(() => {
+          analysisTimer = null;
+          runPostAnalysis();
+        }, 180);
+      };
+
+      const focusKeyphraseStorageKey = (): string =>
+        `huong-admin-focus-keyphrase:${postMode === "edit" && editingPostPath ? editingPostPath : "__new__"}`;
+
+      const loadFocusKeyphrase = (): string => {
+        try {
+          return window.localStorage.getItem(focusKeyphraseStorageKey()) || "";
+        } catch {
+          return "";
+        }
+      };
+
+      const saveFocusKeyphrase = (value: string) => {
+        try {
+          if (value) window.localStorage.setItem(focusKeyphraseStorageKey(), value);
+          else window.localStorage.removeItem(focusKeyphraseStorageKey());
+        } catch {
+          // Trình duyệt chặn localStorage — bỏ qua, không ảnh hưởng việc lưu bài.
+        }
+      };
+
       const updatePostImagePreview = () => {
         const src = postImage.value.trim();
         postImagePreview.src = postImageObjectUrl || src;
@@ -2565,6 +4336,10 @@
         postTags.value = "";
         postImage.value = "";
         postDescription.value = "";
+        postSeoTitle.value = "";
+        postImageAlt.value = "";
+        postFocusKeyphrase.value = "";
+        saveFocusKeyphrase("");
         postBody.value = "";
         postDraft.checked = false;
         postPinned.checked = false;
@@ -2581,6 +4356,7 @@
           ghLink.href = `https://github.com/${OWNER}/${REPO}/tree/${BRANCH}/${POSTS_DIR}`;
           ghLink.textContent = "Mở thư mục bài viết trên GitHub ↗";
         }
+        runPostAnalysis();
       };
 
       const parsePostFile = (raw: string) => {
@@ -2639,6 +4415,8 @@
         postTitle.value = unquotePostValue(data.title || "");
         postPublished.value = (data.published || "").slice(0, 10);
         postDescription.value = unquotePostValue(data.description || "");
+        postSeoTitle.value = unquotePostValue(data.seoTitle || "");
+        postImageAlt.value = unquotePostValue(data.imageAlt || "");
         postImage.value = unquotePostValue(data.image || "");
         postCategory.value = unquotePostValue(data.category || "");
         postTags.value = parsePostTags(data.tags || "").join(", ");
@@ -2646,6 +4424,7 @@
         postPinned.checked = (data.pinned || "false") === "true";
         postBody.value = body.replace(/^\n+/, "");
         updatePostImagePreview();
+        runPostAnalysis();
       };
 
       const decodeBase64Utf8 = (base64: string): string => {
@@ -2780,7 +4559,7 @@
       };
 
       const refreshPostList = async (): Promise<void> => {
-        const token = tokenInput.value.trim();
+        const token = activeToken();
         const dashPosts = document.getElementById("dash-posts");
         setPostState("Đang tải danh sách bài viết từ GitHub...");
         try {
@@ -2844,7 +4623,7 @@
       };
 
       const openPost = async (name: string): Promise<void> => {
-        const token = tokenInput.value.trim();
+        const token = activeToken();
         setPostState(`Đang đọc ${name}...`);
         try {
           let raw = "";
@@ -2877,6 +4656,8 @@
           postSlug.value = name.replace(/\.(md|mdx)$/i, "");
           postSlug.readOnly = true;
           fillPostForm(raw);
+          postFocusKeyphrase.value = loadFocusKeyphrase();
+          runPostAnalysis();
           const meta = readPostMeta(raw, name);
           postMeta.set(name, meta);
           const editorTitle = document.getElementById("post-editor-title");
@@ -2939,18 +4720,229 @@
         if (postImageObjectUrl) URL.revokeObjectURL(postImageObjectUrl);
         postImageObjectUrl = file ? URL.createObjectURL(file) : "";
         updatePostImagePreview();
+        schedulePostAnalysis();
         if (file) {
           setPostState(`Đã chọn ảnh bìa: ${file.name}. Bấm “Lưu bài viết lên GitHub” để tải lên.`, "warn");
         }
       });
 
+      postFocusKeyphrase.addEventListener("input", () => {
+        saveFocusKeyphrase(postFocusKeyphrase.value.trim());
+        schedulePostAnalysis();
+      });
+
+      [postTitle, postSeoTitle, postSlug, postImage, postImageAlt, postDescription, postCategory, postTags, postBody].forEach(
+        (el) => {
+          el.addEventListener("input", schedulePostAnalysis);
+        },
+      );
+
+      // Đổi tab xem trước Google / Mạng xã hội và tab phân tích SEO / Đọc hiểu
+      const previewTabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-preview-tab]"));
+      const analysisTabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-analysis-tab]"));
+
+      const setPreviewTab = (key: string) => {
+        previewTabs.forEach((tab) => {
+          const active = tab.dataset.previewTab === key;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.tabIndex = active ? 0 : -1;
+        });
+        $("yoast-preview-google").hidden = key !== "google";
+        $("yoast-preview-facebook").hidden = key !== "facebook";
+      };
+
+      const setAnalysisTab = (key: string) => {
+        analysisTabs.forEach((tab) => {
+          const active = tab.dataset.analysisTab === key;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.tabIndex = active ? 0 : -1;
+        });
+        $("yoast-analysis-seo").hidden = key !== "seo";
+        $("yoast-analysis-readability").hidden = key !== "readability";
+      };
+
+      const bindTabs = (
+        tabs: HTMLButtonElement[],
+        keyAttr: "previewTab" | "analysisTab",
+        activate: (key: string) => void,
+      ) => {
+        if (!tabs.length) return;
+        const firstKey = tabs[0].dataset[keyAttr] || "";
+        activate(firstKey);
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => activate(tab.dataset[keyAttr] || firstKey));
+          tab.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const step = event.key === "ArrowRight" ? 1 : -1;
+            const next = tabs[(index + step + tabs.length) % tabs.length];
+            activate(next.dataset[keyAttr] || firstKey);
+            next.focus();
+          });
+        });
+      };
+
+      bindTabs(previewTabs, "previewTab", setPreviewTab);
+      bindTabs(analysisTabs, "analysisTab", setAnalysisTab);
+
+      // Thanh công cụ Markdown + phím tắt soạn bài
+      const replacePostSelection = (
+        textarea: HTMLTextAreaElement,
+        text: string,
+        selectionStart: number,
+        selectionEnd: number,
+      ) => {
+        textarea.value = text;
+        textarea.focus();
+        textarea.setSelectionRange(selectionStart, selectionEnd);
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+
+      const applyMarkdownFormat = (action: string) => {
+        const textarea = postBody;
+        const value = textarea.value;
+        const start = textarea.selectionStart ?? value.length;
+        const end = textarea.selectionEnd ?? start;
+        const selected = value.slice(start, end);
+        const before = value.slice(0, start);
+        const after = value.slice(end);
+
+        const wrapInline = (left: string, right: string, placeholder: string) => {
+          const inner = selected || placeholder;
+          const text = `${before}${left}${inner}${right}${after}`;
+          const innerStart = before.length + left.length;
+          replacePostSelection(textarea, text, innerStart, innerStart + inner.length);
+        };
+
+        if (action === "bold") {
+          wrapInline("**", "**", "chữ đậm");
+          return;
+        }
+        if (action === "italic") {
+          wrapInline("*", "*", "chữ nghiêng");
+          return;
+        }
+        if (action === "code") {
+          if (selected.includes("\n")) {
+            const inner = selected || "mã";
+            const text = `${before}\`\`\`\n${inner}\n\`\`\`${after}`;
+            const innerStart = before.length + 4;
+            replacePostSelection(textarea, text, innerStart, innerStart + inner.length);
+          } else {
+            wrapInline("`", "`", "mã");
+          }
+          return;
+        }
+        if (action === "link") {
+          const label = selected || "văn bản liên kết";
+          const url = "https://";
+          const text = `${before}[${label}](${url})${after}`;
+          const urlStart = before.length + label.length + 3;
+          replacePostSelection(textarea, text, urlStart, urlStart + url.length);
+          return;
+        }
+        if (action === "hr") {
+          const prefix = before && !before.endsWith("\n") ? "\n\n" : "";
+          const suffix = after && !after.startsWith("\n") ? "\n\n" : "\n";
+          const insert = `${prefix}---${suffix}`;
+          const text = `${value.slice(0, start)}${insert}${after}`;
+          const cursor = start + insert.length;
+          replacePostSelection(textarea, text, cursor, cursor);
+          return;
+        }
+
+        // Thao tác theo dòng hiện tại (hoặc các dòng được chọn)
+        const lineStart = before.lastIndexOf("\n") + 1;
+        const lineEndIndex = value.indexOf("\n", end);
+        const lineEnd = lineEndIndex === -1 ? value.length : lineEndIndex;
+        const block = value.slice(lineStart, lineEnd);
+        const lines = block.split("\n");
+        const emptyBlock = block.trim() === "";
+        let newLines = lines;
+
+        if (action === "h2" || action === "h3") {
+          const marker = action === "h2" ? "## " : "### ";
+          const cleaned = block.replace(/^\s{0,3}#{1,6}\s+/, "").trim() || "Tiểu mục";
+          newLines = [`${marker}${cleaned}`];
+        } else if (action === "ul") {
+          if (emptyBlock) {
+            newLines = ["- Mục"];
+          } else {
+            const allPrefixed = lines.every((line) => !line.trim() || /^\s*[-*+]\s+/.test(line));
+            newLines = allPrefixed
+              ? lines.map((line) => line.replace(/^(\s*)[-*+]\s+/, "$1"))
+              : lines.map((line) =>
+                  line.trim() ? `- ${line.replace(/^(\s*)(?:[-*+]|\d+[.)])\s+/, "$1")}` : line,
+                );
+          }
+        } else if (action === "ol") {
+          if (emptyBlock) {
+            newLines = ["1. Mục"];
+          } else {
+            const allPrefixed = lines.every((line) => !line.trim() || /^\s*\d+[.)]\s+/.test(line));
+            let counter = 0;
+            newLines = lines.map((line) => {
+              if (!line.trim()) return line;
+              if (allPrefixed) return line.replace(/^(\s*)\d+[.)]\s+/, "$1");
+              counter += 1;
+              return `${counter}. ${line.replace(/^(\s*)(?:[-*+]|\d+[.)])\s+/, "$1")}`;
+            });
+          }
+        } else if (action === "quote") {
+          if (emptyBlock) {
+            newLines = ["> Trích dẫn"];
+          } else {
+            const allPrefixed = lines.every((line) => !line.trim() || /^\s*>\s?/.test(line));
+            newLines = allPrefixed
+              ? lines.map((line) => line.replace(/^(\s*)>\s?/, "$1"))
+              : lines.map((line) => (line.trim() ? `> ${line}` : line));
+          }
+        } else {
+          return;
+        }
+
+        const updatedBlock = newLines.join("\n");
+        const text = `${value.slice(0, lineStart)}${updatedBlock}${value.slice(lineEnd)}`;
+        const delta = updatedBlock.length - block.length;
+        let selectionStart = lineStart + updatedBlock.length;
+        let selectionEnd = selectionStart;
+        if (end > lineEnd) {
+          selectionStart = start + delta;
+          selectionEnd = end + delta;
+        }
+        replacePostSelection(textarea, text, selectionStart, selectionEnd);
+      };
+
+      const markdownToolbar = document.getElementById("md-toolbar");
+      if (markdownToolbar) {
+        markdownToolbar.addEventListener("click", (event) => {
+          const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("[data-md]") : null;
+          if (!target) return;
+          applyMarkdownFormat(target.dataset.md || "");
+        });
+      }
+
+      postBody.addEventListener("keydown", (event) => {
+        if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+        const key = event.key.toLowerCase();
+        const action = key === "b" ? "bold" : key === "i" ? "italic" : key === "k" ? "link" : "";
+        if (!action) return;
+        event.preventDefault();
+        applyMarkdownFormat(action);
+      });
+
       $("save-post").addEventListener("click", async () => {
         if (savingPost) return;
-        const token = tokenInput.value.trim();
+        const token = activeToken();
         if (!token) {
-          setPostState("Bạn chưa nhập GitHub token. Nhập token ở mục Cài đặt & kết nối rồi thử lại.", "error");
-          goToSection("settings");
-          tokenInput.focus();
+          if (backendMode) showLoginGate("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+          else {
+            setPostState("Bạn chưa nhập GitHub token. Nhập token ở mục Cài đặt & kết nối rồi thử lại.", "error");
+            goToSection("settings");
+            tokenInput.focus();
+          }
           return;
         }
         const title = postTitle.value.trim();
@@ -2997,12 +4989,16 @@
             .map((t) => t.trim())
             .filter(Boolean);
           const body = postBody.value.replace(/\r\n/g, "\n").trim();
+          const seoTitleValue = postSeoTitle.value.trim();
+          const imageAltValue = postImageAlt.value.trim();
           const markdown = [
             "---",
             `title: ${JSON.stringify(title)}`,
             `published: ${published}`,
             `description: ${JSON.stringify(postDescription.value.trim())}`,
+            ...(seoTitleValue ? [`seoTitle: ${JSON.stringify(seoTitleValue)}`] : []),
             `image: ${JSON.stringify(imagePath)}`,
+            ...(imageAltValue ? [`imageAlt: ${JSON.stringify(imageAltValue)}`] : []),
             `tags: ${JSON.stringify(tags)}`,
             `category: ${JSON.stringify(postCategory.value.trim())}`,
             'lang: "vi"',
@@ -3026,6 +5022,7 @@
 
           postMode = "edit";
           editingPostPath = targetPath;
+          saveFocusKeyphrase(postFocusKeyphrase.value.trim());
           postSlug.value = slug;
           postSlug.readOnly = true;
           pendingPostImage = null;
@@ -3033,6 +5030,7 @@
           postImageObjectUrl = "";
           postImageFile.value = "";
           updatePostImagePreview();
+          runPostAnalysis();
           await refreshPostList();
           postSelect.value = targetPath.split("/").pop() || fileName;
           const editorTitle = document.getElementById("post-editor-title");
@@ -3120,11 +5118,156 @@
       const initialSection = location.hash.replace(/^#/, "");
       goToSection(SECTION_IDS.includes(initialSection) ? initialSection : "dashboard", false);
 
-      resetPostForm();
-      renderFields();
-      // Luôn tải danh sách bài cũ (kể cả chưa có token: đọc công khai, chỉ cần token khi lưu).
-      void refreshPostList();
-      if (tokenInput.value.trim()) void validateToken(false);
+      const applyBackendUI = (): void => {
+        const tokenPanel = document.getElementById("github-token-panel");
+        const sessionPanel = document.getElementById("backend-session-panel");
+        if (tokenPanel) tokenPanel.hidden = backendMode;
+        if (sessionPanel) sessionPanel.hidden = !backendMode;
+        const badge = document.getElementById("session-badge");
+        if (badge) badge.textContent = sessionAuthenticated ? "Đã đăng nhập" : "Chưa đăng nhập";
+      };
+
+      const refreshSession = async (): Promise<void> => {
+        try {
+          const res = await fetch("/api/auth/session", {
+            method: "GET",
+            cache: "no-store",
+            credentials: "same-origin",
+          });
+          if (!res.ok) {
+            sessionAuthenticated = false;
+            return;
+          }
+          const data = (await res.json()) as { authenticated?: boolean };
+          sessionAuthenticated = Boolean(data?.authenticated);
+        } catch {
+          sessionAuthenticated = false;
+        }
+      };
+
+      const detectBackend = async (): Promise<boolean> => {
+        try {
+          const res = await fetch("/api/health", {
+            method: "GET",
+            cache: "no-store",
+            credentials: "same-origin",
+          });
+          if (!res.ok) return false;
+          const data = (await res.json()) as { service?: string };
+          return data?.service === "huong-digi-admin-api";
+        } catch {
+          return false;
+        }
+      };
+
+      adminLoginForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!adminPassword) return;
+        const password = adminPassword.value;
+        if (!password) {
+          if (loginError) {
+            loginError.textContent = "Vui lòng nhập mật khẩu quản trị.";
+            loginError.hidden = false;
+          }
+          adminPassword.focus();
+          return;
+        }
+        if (loginSubmit) {
+          loginSubmit.disabled = true;
+          loginSubmit.textContent = "Đang đăng nhập...";
+        }
+        if (loginError) loginError.hidden = true;
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Requested-With": "huong-admin" },
+            body: JSON.stringify({ password }),
+            cache: "no-store",
+            credentials: "same-origin",
+          });
+          const data = (await res.json().catch(() => null)) as
+            | { ok?: boolean; authenticated?: boolean; expiresAt?: number; error?: { message?: string } }
+            | null;
+          if (!res.ok || !data?.ok) {
+            if (loginError) {
+              loginError.textContent =
+                data?.error?.message ||
+                (res.status === 429
+                  ? "Đã thử sai quá nhiều lần. Vui lòng đợi vài phút rồi thử lại."
+                  : "Mật khẩu không đúng.");
+              loginError.hidden = false;
+            }
+            if (adminPassword) {
+              adminPassword.value = "";
+              adminPassword.focus();
+            }
+            return;
+          }
+          sessionAuthenticated = true;
+          hideLoginGate();
+          applyBackendUI();
+          updateDashboards();
+          setStatus("Đăng nhập quản trị thành công.", "ok");
+          await refreshPostList();
+          void validateToken(false);
+        } catch {
+          if (loginError) {
+            loginError.textContent = "Không kết nối được máy chủ quản trị. Vui lòng thử lại.";
+            loginError.hidden = false;
+          }
+        } finally {
+          if (loginSubmit) {
+            loginSubmit.disabled = false;
+            loginSubmit.textContent = "Đăng nhập";
+          }
+        }
+      });
+
+      document.getElementById("logout-btn")?.addEventListener("click", async () => {
+        try {
+          await fetch("/api/auth/logout", {
+            method: "POST",
+            headers: { "X-Requested-With": "huong-admin" },
+            cache: "no-store",
+            credentials: "same-origin",
+          });
+        } catch {
+          // Vẫn khoá giao diện phía trình duyệt nếu mất mạng.
+        }
+        sessionAuthenticated = false;
+        tokenCanWrite = null;
+        tokenLogin = "";
+        applyBackendUI();
+        updateDashboards();
+        showLoginGate("Bạn đã đăng xuất khỏi phiên quản trị.");
+      });
+
+      const bootstrapAdmin = async (): Promise<void> => {
+        backendMode = await detectBackend();
+        if (backendMode) {
+          await refreshSession();
+          applyBackendUI();
+          if (sessionAuthenticated) hideLoginGate();
+          else showLoginGate();
+        } else {
+          hideLoginGate();
+        }
+        resetPostForm();
+        renderFields();
+        updateDashboards();
+        if (backendMode) {
+          if (sessionAuthenticated) {
+            await refreshPostList();
+            void validateToken(false);
+          }
+          return;
+        }
+        // Fallback không có Worker: luôn tải danh sách bài cũ (kể cả chưa có token: đọc công khai, chỉ cần token khi lưu).
+        void refreshPostList();
+        if (activeToken()) void validateToken(false);
+      };
+
+      void bootstrapAdmin();
     </script>
   </body>
 </html>

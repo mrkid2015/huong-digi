@@ -222,13 +222,13 @@ const logoVariants = await Promise.all(
                     </button>
                 )}
                 {hasDisplaySettings && (
-                        <button aria-label="Display Settings" aria-controls="display-setting" aria-expanded="false" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
+                        <button aria-label="Cài đặt hiển thị" title="Cài đặt hiển thị" aria-controls="display-setting" aria-expanded="false" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
                             <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
                         </button>
                 )}
                 {/* @ts-ignore */}
                 <LightDarkSwitch client:load></LightDarkSwitch>
-                <button aria-label="Menu" aria-controls="nav-menu-panel" aria-expanded="false" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
+                <button aria-label="Mở menu" title="Mở menu" aria-controls="nav-menu-panel" aria-expanded="false" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
                     <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
                 </button>
             </div>
@@ -244,12 +244,21 @@ const logoVariants = await Promise.all(
 
 <script>
 function loadButtonScript() {
+    function setPanelState(panel: HTMLElement | null, button: HTMLElement | null) {
+        if (!panel) return;
+        const isOpen = !panel.classList.contains("float-panel-closed");
+        panel.inert = !isOpen;
+        panel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        if (button) button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
     let settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {
         settingBtn.onclick = function () {
             let settingPanel = document.getElementById("display-setting");
             if (settingPanel) {
                 settingPanel.classList.toggle("float-panel-closed");
+                setPanelState(settingPanel, settingBtn);
             }
         };
     }
@@ -260,8 +269,15 @@ function loadButtonScript() {
             let menuPanel = document.getElementById("nav-menu-panel");
             if (menuPanel) {
                 menuPanel.classList.toggle("float-panel-closed");
+                setPanelState(menuPanel, menuBtn);
             }
         };
+        // Đồng bộ aria khi panel được đóng bằng nút X / phím Escape / chọn link
+        const menuPanel = document.getElementById("nav-menu-panel");
+        menuPanel?.addEventListener("transitionend", () => setPanelState(menuPanel, menuBtn));
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setPanelState(document.getElementById("nav-menu-panel"), menuBtn);
+        });
     }
 
     let musicBtn = document.getElementById("music-player-switch");
@@ -270,6 +286,7 @@ function loadButtonScript() {
             let musicPanel = document.getElementById("music-nav-panel");
             if (musicPanel) {
                 musicPanel.classList.toggle("float-panel-closed");
+                setPanelState(musicPanel, musicBtn);
             }
         };
     }
@@ -324,6 +341,7 @@ function loadButtonScript() {
             let themePanel = document.getElementById("theme-mode-panel");
             if (themePanel) {
                 themePanel.classList.toggle("float-panel-closed");
+                setPanelState(themePanel, themeSwitchBtn);
             }
         };
     }
@@ -340,6 +358,7 @@ function loadButtonScript() {
             if (panel && button && !panel.classList.contains("float-panel-closed")) {
                 if (event.target instanceof Node && !panel.contains(event.target) && !button.contains(event.target)) {
                     panel.classList.add("float-panel-closed");
+                    setPanelState(panel, button);
                 }
             }
         });

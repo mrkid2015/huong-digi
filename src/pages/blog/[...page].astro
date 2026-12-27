@@ -6,6 +6,7 @@ import PostPage from "@/components/layout/PostPage.astro";
 import { siteConfig } from "@/config";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@/utils/content-utils";
+import { buildBreadcrumbList } from "@/utils/schema-utils";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const allBlogPosts = await getSortedPosts();
@@ -15,13 +16,44 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 const len = page.data.length;
 const heading = page.currentPage === 1 ? "Blog của Hướng Nguyễn" : `Blog · Trang ${page.currentPage}`;
+const pageTitle = page.currentPage === 1 ? "Blog · Hướng Nguyễn — Digital Marketer" : `Blog · Trang ${page.currentPage} · Hướng Nguyễn`;
+const description = "Blog của Hướng Nguyễn — Digital Marketer: ghi chép thực tế về xây kênh nội dung, ứng dụng AI và tự động hoá, dữ liệu marketing và nghiên cứu hành vi mua hàng.";
+
+const siteRoot = new URL("/", siteConfig.site_url).toString();
+const blogUrl = new URL(Astro.url.pathname, siteConfig.site_url).toString();
+const blogJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${blogUrl}#webpage`,
+      url: blogUrl,
+      name: pageTitle,
+      description,
+      inLanguage: "vi",
+      isPartOf: { "@id": `${siteRoot}#website` },
+      about: { "@id": `${siteRoot}#person` },
+      breadcrumb: { "@id": `${blogUrl}#breadcrumb` },
+    },
+    {
+      ...buildBreadcrumbList([
+        { name: "Trang chủ", url: siteRoot },
+        { name: "Blog", url: blogUrl },
+      ]),
+      "@id": `${blogUrl}#breadcrumb`,
+    },
+  ],
+};
 ---
-<MainGridLayout title="Blog" heading={heading} description="Blog của Hướng Nguyễn về marketing, xây kênh, AI, dữ liệu và nghiên cứu hành vi mua hàng.">
+
+<MainGridLayout title={pageTitle} heading={heading} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(blogJsonLd)} />
   <section class="card-base p-6 md:p-8 mb-4 onload-animation">
     <p class="text-sm font-bold tracking-wide text-(--primary)">BLOG</p>
     <h2 class="text-3xl font-extrabold mt-2">Ghi lại cách mình làm marketing và xây công cụ</h2>
-    <p class="mt-3 leading-7 opacity-80">Mỗi bài là một URL riêng, tập trung vào trải nghiệm thật: ECO, xây kênh, AI, dữ liệu và TikTok Livestream.</p>
-    <QuickActions class="mt-5" active="blog" />
+    <p class="mt-3 leading-7 opacity-80">Mỗi bài là một URL riêng, tập trung vào trải nghiệm thật: xây kênh, ứng dụng AI và tự động hoá, dữ liệu và nghiên cứu hành vi mua hàng.</p>
+    <p class="mt-2 text-sm opacity-70"><strong>Hướng Nguyễn</strong> — Digital Marketer tại ECO AGRO VN</p>
+    <QuickActions class="mt-5" active="blog" currentPath={Astro.url.pathname} />
   </section>
   <PostPage page={page} />
   {page.total > page.size && <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${len * 50}ms)`} />}

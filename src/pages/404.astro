@@ -1,74 +1,46 @@
 ---
 import { Icon } from "astro-icon/components";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
+
+const title = "Không tìm thấy trang";
+const description =
+	"Trang bạn tìm không tồn tại hoặc đã được di chuyển. Tiếp tục xem dự án, CV, blog hoặc liên hệ với Hướng Nguyễn.";
+
+const links = [
+	{ href: url("/"), label: "Trang chủ", icon: "material-symbols:home-rounded", primary: true },
+	{ href: url("/projects/"), label: "Dự án", icon: "material-symbols:rocket-launch", primary: false },
+	{ href: url("/cv-huong-nguyen.pdf"), label: "Tải CV", icon: "fa7-solid:file-arrow-down", primary: false, external: true },
+	{ href: url("/lien-he/"), label: "Liên hệ", icon: "fa7-solid:envelope", primary: false },
+];
 ---
 
-<MainGridLayout title={i18n(I18nKey.notFound)} description={i18n(I18nKey.notFoundDescription)}>
-    <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-96">
-        <div class="card-base z-10 px-9 py-12 relative w-full flex flex-col items-center justify-center text-center">
-            <!-- 404 大号数字 -->
-            <div class="text-8xl md:text-9xl font-bold text-(--primary) opacity-20 mb-4">
-                {i18n(I18nKey.notFound)}
-            </div>
-            
-            <!-- 404 图标 -->
-            <div class="mb-6">
-                <Icon name="material-symbols:error-outline" class="text-6xl text-(--primary)" />
-            </div>
-            
-            <!-- 标题 -->
-            <div class="text-3xl md:text-4xl font-bold mb-4 text-90">
-                {i18n(I18nKey.notFoundTitle)}
-            </div>
-            
-            <!-- 描述 -->
-            <p class="text-lg text-75 mb-8 max-w-md">
-                {i18n(I18nKey.notFoundDescription)}
-            </p>
-            
-            <!-- 返回首页按钮 -->
-            <a 
-                href={url("/")}
-                class="inline-flex items-center gap-2 px-6 py-3 bg-(--primary) text-white rounded-(--radius-large) hover:bg-(--btn-content) transition-colors duration-200 font-medium"
-            >
-                <Icon name="material-symbols:home" class="text-xl" />
-                {i18n(I18nKey.backToHome)}
-            </a>
-            
-            <!-- 装饰性元素 -->
-            <div class="absolute top-4 left-4 opacity-10">
-                <Icon name="material-symbols:sentiment-sad" class="text-4xl text-(--primary)" />
-            </div>
-            <div class="absolute bottom-4 right-4 opacity-10">
-                <Icon name="material-symbols:search-off" class="text-4xl text-(--primary)" />
-            </div>
-        </div>
-    </div>
-</MainGridLayout>
+<MainGridLayout title={title} description={description} heading={title}>
+	<meta slot="head" name="robots" content="noindex, follow" />
+	<div class="card-base px-6 py-12 md:px-10 md:py-16 text-center onload-animation" data-pagefind-ignore>
+		<p class="text-7xl md:text-9xl font-extrabold leading-none text-(--primary)/25" aria-hidden="true">404</p>
+		<h2 class="mt-4 text-2xl md:text-3xl font-extrabold text-90">
+			Không tìm thấy trang này
+		</h2>
+		<p class="mx-auto mt-3 max-w-lg text-base leading-7 text-75">
+			Đường dẫn bạn mở không còn tồn tại hoặc đã được chuyển sang địa chỉ khác. Bạn có thể tiếp tục từ một trong các trang dưới đây.
+		</p>
 
-<style>
-    /* 添加一些动画效果 */
-    .card-base {
-        animation: fadeInUp 0.6s ease-out;
-    }
-    
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    /* 按钮悬停效果 */
-    a:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.3);
-    }
-</style>
+		<nav class="mt-7 flex flex-wrap items-center justify-center gap-3" aria-label="Điều hướng từ trang 404">
+			{links.map((link) => (
+				<a
+					href={link.href}
+					target={link.external ? "_blank" : undefined}
+					rel={link.external ? "noopener noreferrer" : undefined}
+					class:list={[
+						"inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold no-underline transition",
+						link.primary ? "btn-regular" : "btn-plain",
+					]}
+				>
+					<Icon name={link.icon} class="text-base" />
+					{link.label}
+				</a>
+			))}
+		</nav>
+	</div>
+</MainGridLayout>

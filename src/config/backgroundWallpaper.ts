@@ -58,50 +58,25 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		playerMode: "random",
 		// 主页横幅文字
 		homeText: {
-			// 是否启用主页横幅文字
 			enable: true,
-			// 主页横幅主标题
 			title: contentBanner.title,
-			// 主页横幅主标题字体大小
-			titleSize: "4.5rem",
-			// 主页横幅副标题
-			subtitle: contentBanner.subtitles,
-			// 主页横幅副标题字体大小
-			subtitleSize: "1.5rem",
+			titleSize: "3rem",
+			subtitle: contentBanner.subtitle,
+			subtitleSize: "1rem",
 			typewriter: {
-				// 是否启用打字机效果
-				// 打字机开启 → 循环显示所有副标题
-				// 打字机关闭 → 每次刷新随机显示一条副标题
-				enable: true,
-				// 打字速度（毫秒）
+				enable: false,
 				speed: 100,
-				// 删除速度（毫秒）
 				deleteSpeed: 50,
-				// 完全显示后的暂停时间（毫秒）
 				pauseTime: 2000,
 			},
-			// 是否显示标题下方的链接图标
 			linksEnable: true,
-			// 首页横幅标题下方的链接图标（可选，支持 showName 显示文字）
-			// 图标支持 Iconify 格式：fa7-brands:github、fa7-solid:envelope、mdi:rss 等
 			links: [
 				...contactBannerLinks,
 				{
 					name: "Tải CV",
 					icon: "fa7-solid:file-arrow-down",
 					url: "/cv-huong-nguyen.pdf",
-					showName: false,
-				},
-				{
-					name: "Blog",
-					icon: "material-symbols:article",
-					url: "/blog/",
-					showName: false,
-				},
-				{
-					name: "RSS",
-					icon: "fa7-solid:rss",
-					url: "/rss/",
+					showName: true,
 				},
 			],
 		},

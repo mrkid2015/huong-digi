@@ -58,11 +58,29 @@ function filterAbsoluteLinks(links: ProfileConfig["links"]): string[] {
 	return (links ?? [])
 		.map((l) => l?.url)
 		.filter(
-			(u): u is string =>
-				!!u &&
-				(u.startsWith("http://") ||
-					u.startsWith("https://") ||
-					u.startsWith("//")),
+			(u): u is string => {
+				if (
+					!u ||
+					!(u.startsWith("http://") || u.startsWith("https://") || u.startsWith("//"))
+				) {
+					return false;
+				}
+				try {
+					const host = new URL(u).hostname.replace(/^www\./, "");
+					return (
+						host === "facebook.com" ||
+						host.endsWith(".facebook.com") ||
+						host === "youtube.com" ||
+						host.endsWith(".youtube.com") ||
+						host === "linkedin.com" ||
+						host.endsWith(".linkedin.com") ||
+						host === "tiktok.com" ||
+						host.endsWith(".tiktok.com")
+					);
+				} catch {
+					return false;
+				}
+			},
 		);
 }
 

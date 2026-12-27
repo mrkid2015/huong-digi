@@ -6,7 +6,7 @@ import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
 import { FLOATING_PANEL_CLOSE_EVENT } from "@/utils/floating-panel-utils";
-import { url as formatUrl, getSearchUrl } from "@/utils/url-utils";
+import { getSearchUrl } from "@/utils/url-utils";
 
 // --- State ---
 let keywordDesktop = "";
@@ -17,26 +17,13 @@ let initialized = false;
 let debounceTimer: NodeJS.Timeout;
 let searchRequestId = 0;
 
-// --- Mocks for Dev Mode ---
-const fakeResult: SearchResult[] = [
-	{
-		url: formatUrl("/"),
-		meta: { title: "This Is a Fake Search Result" },
-		excerpt:
-			"Because Pagefind cannot work in the <mark>dev</mark> environment.",
-	},
-	{
-		url: formatUrl("/"),
-		meta: { title: "If You Want to Test the Search" },
-		excerpt: "Try running <mark>npm build && npm preview</mark> instead.",
-	},
-];
-
 // --- UI Logic ---
 // pagefind.js 是按需加载的（见 Navbar.astro），搜索 UI 一被碰到就触发。
 // 幂等，重复调用只会拿到同一个 promise。
 const requestPagefind = (): void => {
-	window.__loadPagefind?.();
+	window.__loadPagefind?.()?.then(() => {
+		if (!initialized) initializePagefind();
+	});
 };
 
 const togglePanel = () => {
@@ -99,7 +86,10 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 		result = [];
 		return;
 	}
-	if (!initialized) return;
+	if (!initialized) {
+		requestPagefind();
+		return;
+	}
 
 	clearTimeout(debounceTimer);
 	const requestId = ++searchRequestId;
@@ -114,8 +104,6 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 				searchResults = await Promise.all(
 					response.results.map((item) => item.data()),
 				);
-			} else if (import.meta.env.DEV) {
-				searchResults = fakeResult;
 			}
 
 			if (requestId !== searchRequestId) return;
@@ -137,29 +125,39 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 };
 
 // --- Initialization onMount ---
-onMount(() => {
-	const initializePagefind = () => {
-		initialized = true;
-		if (keywordDesktop) search(keywordDesktop, true);
-		if (keywordMobile) search(keywordMobile, false);
-	};
+const initializePagefind = (): void => {
+	if (initialized) return;
+	initialized = true;
+	// Đọc trực tiếp giá trị ô nhập để không mất từ khoá khi Pagefind tải xong
+	// trước khi binding Svelte kịp cập nhật.
+	const desktopInput = document.getElementById(
+		"search-input-desktop",
+	) as HTMLInputElement | null;
+	const mobileInput = document.querySelector<HTMLInputElement>(
+		"#search-bar-inside input",
+	);
+	const desktopValue = desktopInput?.value ?? keywordDesktop;
+	const mobileValue = mobileInput?.value ?? keywordMobile;
+	if (desktopValue !== keywordDesktop) keywordDesktop = desktopValue;
+	if (mobileValue !== keywordMobile) keywordMobile = mobileValue;
+	if (desktopValue) search(desktopValue, true);
+	if (mobileValue) search(mobileValue, false);
+};
 
+onMount(() => {
 	if (import.meta.env.DEV) {
-		console.log("Pagefind mock enabled in development mode.");
+		initializePagefind();
+	} else if (window.pagefind) {
+		// Nếu script đã tải sẵn
 		initializePagefind();
 	} else {
-		if (window.pagefind) {
-			// If script already loaded
-			initializePagefind();
-		} else {
-			// Listen for the event
-			document.addEventListener("pagefindready", initializePagefind, {
-				once: true,
-			});
-			document.addEventListener("pagefindloaderror", initializePagefind, {
-				once: true,
-			});
-		}
+		// Lắng nghe sự kiện Pagefind sẵn sàng
+		document.addEventListener("pagefindready", initializePagefind, {
+			once: true,
+		});
+		document.addEventListener("pagefindloaderror", initializePagefind, {
+			once: true,
+		});
 	}
 
 	const panel = document.getElementById("search-panel");
@@ -189,7 +187,7 @@ $: if (initialized && (keywordMobile || keywordMobile === "")) {
 ">
     <Icon icon="material-symbols:search"
           class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-    <input id="search-input-desktop" placeholder="{i18n(I18nKey.search)}" bind:value={keywordDesktop}
+    <input id="search-input-desktop" placeholder="{i18n(I18nKey.search)}" aria-label={i18n(I18nKey.search)} bind:value={keywordDesktop}
            aria-controls="search-panel" data-floating-panel-no-expanded
            on:focus={handleDesktopFocus}
            class="transition-all pl-10 text-sm bg-transparent outline-0
@@ -198,7 +196,7 @@ $: if (initialized && (keywordMobile || keywordMobile === "")) {
 </div>
 
 <!-- toggle btn for phone/tablet view -->
-<button on:click={togglePanel} aria-label="Search Panel" aria-controls="search-panel" aria-expanded="false" id="search-switch"
+<button on:click={togglePanel} aria-label="Mở tìm kiếm" aria-controls="search-panel" aria-expanded="false" id="search-switch"
 		class="btn-plain scale-animation lg:hidden! rounded-lg w-11 h-11 active:scale-90">
     <Icon icon="material-symbols:search" class="text-[1.25rem]"></Icon>
 </button>
@@ -215,7 +213,7 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2"
   ">
         <Icon icon="material-symbols:search"
               class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-        <input placeholder={i18n(I18nKey.search)} bind:value={keywordMobile}
+        <input placeholder={i18n(I18nKey.search)} aria-label={i18n(I18nKey.search)} bind:value={keywordMobile}
                on:focus={requestPagefind}
                class="pl-10 absolute inset-0 text-sm bg-transparent outline-0
                focus:w-60 text-black/50 dark:text-white/50"

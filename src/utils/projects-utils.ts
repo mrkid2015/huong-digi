@@ -78,6 +78,30 @@ const PROJECT_STATUS_META: Record<
 	string,
 	{ key: I18nKey; icon: string; className: string; coverClassName: string }
 > = {
+	active: {
+		key: I18nKey.projectStatusPublished,
+		icon: "material-symbols:rocket-launch",
+		className: "bg-green-500/15 text-green-700 dark:text-green-400",
+		coverClassName: "bg-green-600/90 text-white dark:bg-green-700/90",
+	},
+	internal: {
+		key: I18nKey.projectStatusPublished,
+		icon: "material-symbols:verified-outline-rounded",
+		className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+		coverClassName: "bg-emerald-600/90 text-white dark:bg-emerald-700/90",
+	},
+	"handed-over": {
+		key: I18nKey.projectStatusArchived,
+		icon: "material-symbols:handshake-outline-rounded",
+		className: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
+		coverClassName: "bg-sky-600/90 text-white dark:bg-sky-700/90",
+	},
+	personal: {
+		key: I18nKey.projectStatusPublished,
+		icon: "material-symbols:smart-display-outline-rounded",
+		className: "bg-teal-500/15 text-teal-700 dark:text-teal-400",
+		coverClassName: "bg-teal-600/90 text-white dark:bg-sky-700/90",
+	},
 	planning: {
 		key: I18nKey.projectStatusPlanning,
 		icon: "material-symbols:schedule",
@@ -89,7 +113,7 @@ const PROJECT_STATUS_META: Record<
 	developing: {
 		key: I18nKey.projectStatusDeveloping,
 		icon: "material-symbols:code",
-		className: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+		className: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
 		coverClassName: "bg-amber-500/90 text-white dark:bg-amber-600/90",
 	},
 	published: {
@@ -106,9 +130,6 @@ const PROJECT_STATUS_META: Record<
 		coverClassName: "bg-neutral-500/85 text-white dark:bg-neutral-600/85",
 	},
 };
-
-// 已知状态 key 列表（供列表页生成筛选按钮）
-export const PROJECT_STATUS_KEYS: string[] = Object.keys(PROJECT_STATUS_META);
 
 const NEUTRAL_STATUS_CLASS =
 	"bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300";
@@ -133,20 +154,53 @@ export function getProjectStatusMeta(status: string): {
 			coverClassName: NEUTRAL_COVER_CLASS,
 			known: false,
 		};
-	const meta = PROJECT_STATUS_META[status];
-	if (!meta)
+	if (status === "active")
 		return {
-			label: status,
-			icon: "",
-			className: NEUTRAL_STATUS_CLASS,
-			coverClassName: NEUTRAL_COVER_CLASS,
-			known: false,
+			label: "Đang vận hành",
+			icon: PROJECT_STATUS_META.active.icon,
+			className: PROJECT_STATUS_META.active.className,
+			coverClassName: PROJECT_STATUS_META.active.coverClassName,
+			known: true,
 		};
+	if (status === "internal")
+		return {
+			label: "Đang vận hành nội bộ",
+			icon: PROJECT_STATUS_META.internal.icon,
+			className: PROJECT_STATUS_META.internal.className,
+			coverClassName: PROJECT_STATUS_META.internal.coverClassName,
+			known: true,
+		};
+	if (status === "handed-over")
+		return {
+			label: "Đã bàn giao nội dung",
+			icon: PROJECT_STATUS_META["handed-over"].icon,
+			className: PROJECT_STATUS_META["handed-over"].className,
+			coverClassName: PROJECT_STATUS_META["handed-over"].coverClassName,
+			known: true,
+		};
+	if (status === "personal")
+		return {
+			label: "Kênh cá nhân",
+			icon: PROJECT_STATUS_META.personal.icon,
+			className: PROJECT_STATUS_META.personal.className,
+			coverClassName: PROJECT_STATUS_META.personal.coverClassName,
+			known: true,
+		};
+	const meta = PROJECT_STATUS_META[status];
+	if (meta) {
+		return {
+			label: i18n(meta.key),
+			icon: meta.icon,
+			className: meta.className,
+			coverClassName: meta.coverClassName,
+			known: true,
+		};
+	}
 	return {
-		label: i18n(meta.key),
-		icon: meta.icon,
-		className: meta.className,
-		coverClassName: meta.coverClassName,
-		known: true,
+		label: status,
+		icon: "material-symbols:info-outline-rounded",
+		className: NEUTRAL_STATUS_CLASS,
+		coverClassName: NEUTRAL_COVER_CLASS,
+		known: false,
 	};
 }

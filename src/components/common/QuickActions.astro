@@ -5,9 +5,11 @@ interface Props {
 	class?: string;
 	/** Nút đang được nhấn mạnh (trang hiện tại). */
 	active?: "cv" | "blog" | "contact";
+	/** Ẩn nút trỏ về chính trang hiện tại để tránh self-link. */
+	currentPath?: string;
 }
 
-const { class: className = "", active } = Astro.props;
+const { class: className = "", active, currentPath } = Astro.props;
 
 const actions = [
 	{
@@ -15,34 +17,49 @@ const actions = [
 		label: "Tải CV",
 		href: "/cv-huong-nguyen.pdf",
 		icon: "fa7-solid:file-arrow-down",
+		external: true,
 	},
 	{
 		key: "blog" as const,
 		label: "Đọc Blog",
 		href: "/blog/",
 		icon: "material-symbols:article",
+		external: false,
 	},
 	{
 		key: "contact" as const,
 		label: "Liên hệ",
 		href: "/lien-he/",
 		icon: "fa7-solid:envelope",
+		external: false,
 	},
 ];
+
+const normalize = (value: string) => {
+	const withSlash = value.endsWith("/") ? value : `${value}/`;
+	return withSlash.replace(/\/+$/, "") || "/";
+};
+const visibleActions = actions.filter(
+	(action) => !currentPath || normalize(action.href) !== normalize(currentPath),
+);
 ---
 
-<div class:list={["quick-actions flex flex-wrap items-center gap-2.5", className]}>
-	{actions.map((action) => (
-		<a
-			href={action.href}
-			class:list={[
-				action.key === "cv" || action.key === active ? "btn-regular" : "btn-plain",
-				"px-5 py-2.5 rounded-full font-bold inline-flex items-center gap-2 whitespace-nowrap",
-			]}
-			aria-current={action.key === active ? "page" : undefined}
-		>
-			<Icon name={action.icon} class="text-base" />
-			<span>{action.label}</span>
-		</a>
-	))}
-</div>
+{visibleActions.length > 0 && (
+	<div class:list={["quick-actions flex flex-wrap items-center gap-2.5", className]}>
+		{visibleActions.map((action) => (
+			<a
+				href={action.href}
+				target={action.external ? "_blank" : undefined}
+				rel={action.external ? "noopener noreferrer" : undefined}
+				class:list={[
+					action.key === "cv" || action.key === active ? "btn-regular" : "btn-plain",
+					"min-h-11 px-5 py-2.5 rounded-full font-bold inline-flex items-center gap-2 whitespace-nowrap",
+				]}
+				aria-current={action.key === active ? "page" : undefined}
+			>
+				<Icon name={action.icon} class="text-base" />
+				<span>{action.label}</span>
+			</a>
+		))}
+	</div>
+)}

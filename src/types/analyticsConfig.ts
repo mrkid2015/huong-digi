@@ -1,5 +1,6 @@
 export type AnalyticsConfig = {
-	googleAnalyticsId?: string; // Google Analytics ID
+	googleAnalyticsId?: string; // Google Analytics 4 Measurement ID (G-XXXXXXXXXX)
+	googleTagManagerId?: string; // Google Tag Manager container ID (GTM-XXXXXXX)
 	microsoftClarityId?: string; // Microsoft Clarity ID
 	cloudflareWebAnalyticsToken?: string; // Cloudflare Web Analytics beacon token
 	umamiAnalytics?: {

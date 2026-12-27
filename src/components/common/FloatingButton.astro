@@ -150,36 +150,19 @@ const {
 
 @media (max-width: 480px)
     .floating-btn
-        width: 2.5rem
-        height: 2.5rem
+        /* Vùng bấm tối thiểu 44×44px (trừ viền 1px mỗi cạnh) */
+        width: 2.875rem
+        height: 2.875rem
         font-size: 1.25rem
-        border-radius: 0.5rem
+        border-radius: 0.75rem
         :global(svg)
             font-size: 1.2rem
-
-@media (max-width: 360px)
-    .floating-btn
-        width: 2rem
-        height: 2rem
-        font-size: 1rem
-        border-radius: 0.375rem
-        :global(svg)
-            font-size: 1rem
-
-@media (max-width: 320px)
-    .floating-btn
-        width: 1.75rem
-        height: 1.75rem
-        font-size: 0.875rem
-        border-radius: 0.25rem
-        :global(svg)
-            font-size: 0.875rem
 
 /* 确保按钮始终在可视区域内 */
 .floating-btn
     min-width: 0
     min-height: 0
-    padding: 0.25rem
+    padding: 0
     border-radius: 1rem !important
     
     &.hide

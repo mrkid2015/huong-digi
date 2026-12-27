@@ -681,3 +681,22 @@ html {
 .pagination-info {
   @apply text-sm text-(--text-secondary) text-center mb-2;
 }
+
+/* Mobile: nút và liên kết điều hướng/chips đạt vùng bấm tối thiểu 44×44px (WCAG 2.5.5).
+   Liên kết nằm trong đoạn văn prose không bị áp dụng để không phá nhịp dòng chữ. */
+@media (max-width: 767px) {
+  a.btn-regular,
+  button.btn-regular,
+  a.btn-plain,
+  button.btn-plain {
+    min-height: 44px;
+  }
+
+  a.link-lg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

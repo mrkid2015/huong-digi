@@ -1,423 +1,264 @@
 {
-  "profile": {
-    "avatar": "/assets/images/huong/avatar-huong-nguyen.webp",
-    "name": "Hướng Nguyễn",
-    "bioLines": [
-      "Digital-Marketer tại ECO AGRO VN"
-    ]
-  },
-  "branding": {
-    "logo": "/assets/images/huong/logo.png"
-  },
-  "contact": {
-    "email": "trihuong.bussiness2002@gmail.com",
-    "phone": "0812618267",
-    "zalo": "https://zalo.me/84812618267",
-    "facebook": "https://www.facebook.com/huongnguyenk2",
-    "tiktok": "[CẦN ANH CHỐT_TIKTOK]",
-    "youtube": "https://www.youtube.com/@topboltbaron"
-  },
-  "announcement": {
-    "content": "Marketing Manager tại ECO AGRO VN · Cần Thơ",
-    "linkText": "Tìm hiểu thêm",
-    "linkUrl": "/about/"
-  },
-  "hero": {
-    "eyebrow": "XIN CHÀO, TÔI LÀ",
-    "heading": "NGUYỄN TRÍ HƯỚNG",
-    "intro": "Digital-Marketer tại ECO AGRO VN."
-  },
-  "filters": [
-    "Tất cả",
-    "Kinh nghiệm",
-    "Dự án",
-    "Kênh nội dung",
-    "Học tập & nghiên cứu",
-    "Kỹ năng"
-  ],
-  "cards": [
-    {
-      "group": "Kinh nghiệm",
-      "year": "2025",
-      "time": "01/2025 — nay",
-      "title": "Marketing Manager tại ECO AGRO VN",
-      "desc": "Lập kế hoạch và triển khai marketing tổng thể; tự động hóa quy trình và xây công cụ AI phục vụ vận hành tại Cần Thơ.",
-      "metrics": [
-        {
-          "value": "01/2025",
-          "label": "bắt đầu đến nay"
-        },
-        {
-          "value": "Webapp",
-          "label": "quản lý vùng trồng"
-        },
-        {
-          "value": "Chatbot AI",
-          "label": "hỗ trợ kỹ sư & nhà vườn"
-        }
-      ],
-      "tags": [
-        "Marketing",
-        "Automation",
-        "AI"
-      ],
-      "href": "/projects/eco-sau-rieng/"
-    },
-    {
-      "group": "Học tập & nghiên cứu",
-      "year": "2026",
-      "time": "2026",
-      "title": "Bài báo quốc tế về TikTok Livestream",
-      "desc": "Đồng tác giả Tri Huong Nguyen, Review of Marketing Science 2026, 24(1), 137–165. Affiliation: FPT University, Cần Thơ.",
-      "metrics": [
-        {
-          "value": "24(1)",
-          "label": "Review of Marketing Science"
-        },
-        {
-          "value": "137–165",
-          "label": "trang"
-        },
-        {
-          "value": "DOI",
-          "label": "10.1515/roms-2025-0054"
-        }
-      ],
-      "tags": [
-        "TikTok Livestream",
-        "Consumer behavior",
-        "FPT University"
-      ],
-      "href": "https://doi.org/10.1515/roms-2025-0054"
-    },
-    {
-      "group": "Dự án",
-      "year": "2026",
-      "time": "Công cụ nội bộ",
-      "title": "Webapp tra cứu thuốc BVTV",
-      "desc": "Công cụ tra cứu dữ liệu thuốc bảo vệ thực vật phục vụ tra cứu nhanh và chính xác cho kỹ sư và nhà vườn.",
-      "metrics": [
-        {
-          "value": "5.968",
-          "label": "loại thuốc BVTV"
-        },
-        {
-          "value": "Tra cứu tức thì",
-          "label": "theo tên & hoạt chất"
-        }
-      ],
-      "tags": [
-        "BVTV",
-        "Dữ liệu",
-        "Webapp"
-      ],
-      "href": "/projects/tra-cuu-thuoc-bvtv/"
-    },
-    {
-      "group": "Dự án",
-      "year": "2026",
-      "time": "Sản phẩm cá nhân",
-      "title": "My MindMap",
-      "desc": "Ứng dụng sơ đồ tư duy tối giản, nhiều màu theo nhánh, hướng tới ghi chú và hệ thống hóa ý tưởng.",
-      "metrics": [
-        {
-          "value": "Đa nhánh",
-          "label": "nhiều màu"
-        },
-        {
-          "value": "Desktop",
-          "label": "ứng dụng"
-        }
-      ],
-      "tags": [
-        "MindMap",
-        "Desktop app",
-        "AI"
-      ],
-      "href": "/projects/my-mindmap/"
-    },
-    {
-      "group": "Dự án",
-      "year": "2025",
-      "time": "ECO",
-      "title": "ECO Sầu Riêng & công cụ nội bộ",
-      "desc": "Nội dung, kênh truyền thông và các công cụ hỗ trợ vận hành marketing cho hệ sinh thái ECO.",
-      "metrics": [
-        {
-          "value": "Fanpage",
-          "label": "ECO Sầu Riêng"
-        },
-        {
-          "value": "Hệ sinh thái",
-          "label": "nội dung + công cụ"
-        }
-      ],
-      "tags": [
-        "ECO Sầu Riêng",
-        "Content",
-        "Tools"
-      ],
-      "href": "/projects/eco-sau-rieng/"
-    },
-    {
-      "group": "Kênh nội dung",
-      "year": "2022",
-      "time": "Từ 2022",
-      "title": "Top Bolt Baron",
-      "desc": "Kênh YouTube Liên Quân tập trung vào một tướng Bolt Baron, kịch bản và thumbnail theo hệ thống riêng.",
-      "metrics": [
-        {
-          "value": "Từ 2022",
-          "label": "tự vận hành"
-        },
-        {
-          "value": "100%",
-          "label": "video tự dựng"
-        }
-      ],
-      "tags": [
-        "YouTube",
-        "Gaming",
-        "Retention"
-      ],
-      "href": "/projects/top-bolt-baron/"
-    },
-    {
-      "group": "Kênh nội dung",
-      "year": "2022",
-      "time": "Từ 2022",
-      "title": "1 Phút Liên Quân",
-      "desc": "Kênh nội dung game ngắn, cô đọng kiến thức và tình huống trong thời lượng ngắn.",
-      "metrics": [
-        {
-          "value": "Short-form",
-          "label": "Liên Quân Mobile"
-        },
-        {
-          "value": "Từ 2022",
-          "label": "tự vận hành"
-        }
-      ],
-      "tags": [
-        "YouTube",
-        "Short-form",
-        "Gaming"
-      ],
-      "href": "/projects/1-phut-lien-quan/"
-    },
-    {
-      "group": "Kênh nội dung",
-      "year": "2024",
-      "time": "TikTok",
-      "title": "Hay Ho Marketing",
-      "desc": "Chia sẻ góc nhìn, công cụ và cách ứng dụng AI trong marketing thực tế.",
-      "metrics": [
-        {
-          "value": "TikTok",
-          "label": "kiến thức marketing"
-        },
-        {
-          "value": "AI",
-          "label": "ứng dụng thực tế"
-        }
-      ],
-      "tags": [
-        "TikTok",
-        "Marketing",
-        "AI"
-      ],
-      "href": "/projects/hay-ho-marketing/"
-    },
-    {
-      "group": "Kênh nội dung",
-      "year": "2024",
-      "time": "YouTube",
-      "title": "Kể Để Hiểu",
-      "desc": "Kênh kể chuyện luyện EQ, dùng câu chuyện để hiểu người và hiểu mình.",
-      "metrics": [
-        {
-          "value": "EQ",
-          "label": "kể chuyện"
-        },
-        {
-          "value": "YouTube",
-          "label": "series"
-        }
-      ],
-      "tags": [
-        "YouTube",
-        "Storytelling",
-        "EQ"
-      ],
-      "href": "/projects/ke-de-hieu/"
-    },
-    {
-      "group": "Kênh nội dung",
-      "year": "2024",
-      "time": "Lịch sử",
-      "title": "In The Past",
-      "desc": "Kênh lịch sử hoạt hình, biến sự kiện quá khứ thành câu chuyện trực quan.",
-      "metrics": [
-        {
-          "value": "Lịch sử",
-          "label": "hoạt hình"
-        },
-        {
-          "value": "YouTube",
-          "label": "kể chuyện trực quan"
-        }
-      ],
-      "tags": [
-        "YouTube",
-        "History",
-        "Animation"
-      ],
-      "href": "/projects/in-the-past/"
-    },
-    {
-      "group": "Kinh nghiệm",
-      "year": "2024",
-      "time": "11/2024 — 02/2025",
-      "title": "Marketing Team Leader tại WZ Team",
-      "desc": "Dẫn dắt hoạt động marketing theo nhóm, phối hợp nội dung và triển khai chiến dịch.",
-      "metrics": [
-        {
-          "value": "Team Leader",
-          "label": "marketing"
-        },
-        {
-          "value": "Freelance",
-          "label": "điều phối job cho khách"
-        }
-      ],
-      "tags": [
-        "Team Leader",
-        "Campaign",
-        "WZ Team"
-      ],
-      "href": "/about/"
-    },
-    {
-      "group": "Kinh nghiệm",
-      "year": "2023",
-      "time": "08/2023 — 03/2024",
-      "title": "Digital Marketer tại LANA Digital",
-      "desc": "Triển khai digital marketing, quảng cáo, nội dung và đo lường hiệu quả.",
-      "metrics": [
-        {
-          "value": "Facebook & Google",
-          "label": "Ads"
-        },
-        {
-          "value": "TikTok",
-          "label": "leader build kênh"
-        }
-      ],
-      "tags": [
-        "Ads",
-        "Content",
-        "Performance"
-      ],
-      "href": "/about/"
-    },
-    {
-      "group": "Kinh nghiệm",
-      "year": "2022",
-      "time": "01/2022 — 04/2022",
-      "title": "Content Writer Collaborator tại FPT University",
-      "desc": "Cộng tác viết nội dung trong môi trường đại học, nền tảng cho hành trình content và marketing.",
-      "metrics": [
-        {
-          "value": "SEO Content",
-          "label": "Đại học FPT Cần Thơ"
-        },
-        {
-          "value": "2022",
-          "label": "content collaborator"
-        }
-      ],
-      "tags": [
-        "Content",
-        "SEO",
-        "FPT University"
-      ],
-      "href": "/about/"
-    },
-    {
-      "group": "Kinh nghiệm",
-      "year": "2022",
-      "time": "Từ 2022",
-      "title": "Freelancer & Game YouTuber",
-      "desc": "Ads, design, edit video và xây kênh YouTube/TikTok từ năm 2022.",
-      "metrics": [
-        {
-          "value": "4+ năm",
-          "label": "tự xây kênh"
-        },
-        {
-          "value": "100%",
-          "label": "video tự dựng"
-        },
-        {
-          "value": "2 kênh",
-          "label": "YouTube gaming"
-        }
-      ],
-      "tags": [
-        "Freelance",
-        "Design",
-        "Edit video"
-      ],
-      "href": "/about/"
-    },
-    {
-      "group": "Kỹ năng",
-      "year": "2026",
-      "time": "Chuyên môn",
-      "title": "SEO · Performance · Automation · AI",
-      "desc": "SEO Strategy, Performance Marketing, Automation, Design/Edit, AI tools và tư duy hệ thống.",
-      "metrics": [
-        {
-          "value": "6 nhóm",
-          "label": "kỹ năng chính"
-        },
-        {
-          "value": "AI & Automation",
-          "label": "ứng dụng hằng ngày"
-        }
-      ],
-      "tags": [
-        "SEO",
-        "Performance",
-        "Automation",
-        "AI tools"
-      ],
-      "href": "/about/"
-    }
-  ],
-  "analytics": {
-    "googleAnalyticsId": "",
-    "microsoftClarityId": "",
-    "cloudflareWebAnalyticsToken": "",
-    "umamiWebsiteId": "",
-    "umamiScriptUrl": "https://cloud.umami.is/script.js"
-  },
-  "background": {
-    "mode": "banner",
-    "desktop": "/assets/images/huong/banner-desktop.webp",
-    "mobile": "/assets/images/huong/banner-mobile.webp",
-    "position": "0% 20%",
-    "fullscreenPosition": "center",
-    "dimOpacity": 0.2
-  },
-  "banner": {
-    "title": "Hướng Nguyễn",
-    "subtitles": [
-      "Xây kênh. Xây công cụ. Đo bằng kết quả.",
-      "Marketing Manager tại ECO AGRO VN",
-      "Biến dữ liệu thành quyết định marketing",
-      "Nghiên cứu hành vi mua hàng trên TikTok Livestream"
-    ],
-    "carousel": false
-  }
+	"profile": {
+		"avatar": "/assets/images/huong/avatar-huong-nguyen.webp",
+		"name": "Hướng Nguyễn",
+		"fullName": "Nguyễn Trí Hướng",
+		"title": "Digital Marketer",
+		"titleFull": "Digital Marketer tại ECO AGRO VN",
+		"positioning": "Ứng dụng AI và tự động hoá vào marketing",
+		"location": "Cần Thơ, Việt Nam",
+		"birthYear": "2002",
+		"workScope": "Làm việc từ xa toàn quốc",
+		"responseTime": "Phản hồi trong 1–2 ngày làm việc",
+		"bioLines": [
+			"Digital Marketer tại ECO AGRO VN",
+			"Cần Thơ · Làm việc từ xa toàn quốc",
+			"Ứng dụng AI và tự động hoá vào marketing"
+		]
+	},
+	"branding": {
+		"logo": "/assets/images/huong/logo.png"
+	},
+	"contact": {
+		"email": "trihuong.bussiness2002@gmail.com",
+		"phone": "0812618267",
+		"zalo": "https://zalo.me/84812618267",
+		"facebook": "https://www.facebook.com/huongnguyenk2",
+		"facebookFanpage": "https://www.facebook.com/ECOSauRieng",
+		"youtube": "https://www.youtube.com/@topboltbaron",
+		"linkedin": "https://www.linkedin.com/in/nguyenhuong-k2/",
+		"hayHoTiktok": "https://www.tiktok.com/@hay.ho.marketing",
+		"doi": "https://doi.org/10.1515/roms-2025-0054"
+	},
+	"announcement": {
+		"content": "Digital Marketer tại ECO AGRO VN · Cần Thơ · Làm việc từ xa toàn quốc",
+		"linkText": "Xem hồ sơ",
+		"linkUrl": "/about/"
+	},
+	"hero": {
+		"eyebrow": "HỒ SƠ NGHỀ NGHIỆP",
+		"heading": "Hướng Nguyễn",
+		"roleLine": "Digital Marketer tại ECO AGRO VN | Ứng dụng AI và tự động hoá vào marketing",
+		"valueSentence": "Một mình phụ trách marketing tại ECO, tôi ứng dụng AI và tự động hoá để vận hành toàn bộ kênh, quảng cáo, website và Zalo.",
+		"marquee": [
+			"ECO AGRO VN · phụ trách toàn bộ kênh, quảng cáo, website và Zalo",
+			"30 lead trong 2 tuần từ chiến dịch Test Cadimi miễn phí",
+			"4 hệ thống AI/tự động hoá dùng nội bộ cho khoảng 2–5 người"
+		],
+		"ctas": [
+			{ "label": "Xem dự án tiêu biểu", "href": "/projects/#du-an-noi-bat", "primary": true },
+			{ "label": "Kết nối trao đổi", "href": "/lien-he/", "primary": false },
+			{ "label": "Tải CV", "href": "/cv-huong-nguyen.pdf", "primary": false }
+		]
+	},
+	"summary": {
+		"lines": [
+			"Tôi là Hướng Nguyễn — Digital Marketer tại ECO AGRO VN, Cần Thơ.",
+			"Hiện tôi một mình phụ trách toàn bộ kênh nội dung, quảng cáo, website và Zalo cho ECO, đồng thời xây các hệ thống AI/tự động hoá phục vụ công việc hằng ngày.",
+			"Thế mạnh của tôi là biến quy trình marketing thủ công thành hệ thống có thể lặp lại: nội dung, dữ liệu và công cụ.",
+			"Tôi chỉ nhận dự án freelance ngoài giờ khi thật sự phù hợp: ứng dụng AI/tự động hoá marketing, xây kênh TikTok/YouTube, chạy Facebook Ads hoặc Google Ads."
+		]
+	},
+	"achievements": [
+		{ "value": "30 lead", "label": "trong 2 tuần", "note": "Chiến dịch “Test Cadimi miễn phí” tại ECO" },
+		{ "value": "30.000+", "label": "lượt xem tự nhiên", "note": "Nhiều clip ngắn trên kênh ECO" },
+		{ "value": "4 hệ thống", "label": "AI/tự động hoá", "note": "Dùng nội bộ cho khoảng 2–5 người" },
+		{ "value": "2.198.939", "label": "lượt xem", "note": "Zares Baron - Top Bolt Baron, 25/12/2026" }
+	],
+	"experience": [
+		{
+			"role": "Digital Marketer",
+			"company": "ECO AGRO VN",
+			"time": "01/2025 — nay",
+			"scope": "Một mình phụ trách toàn bộ kênh, quảng cáo, website và Zalo; chưa có nhân sự quản lý trực tiếp; không công khai ngân sách.",
+			"work": "Lập kế hoạch và vận hành nội dung đa kênh, quảng cáo, website, Zalo; xây các hệ thống AI/tự động hoá phục vụ công việc marketing và kỹ thuật nội bộ.",
+			"result": "Nhiều clip ngắn đạt trên 30.000 lượt xem tự nhiên; chiến dịch “Test Cadimi miễn phí” kéo dài 2 tuần thu về 30 lead; TikTok ECO khoảng 1.000 follower tại 25/12/2026; 4 hệ thống AI/tự động hoá dùng nội bộ.",
+			"href": "/projects/#du-an-noi-bat"
+		},
+		{
+			"role": "Marketing Teamleader",
+			"company": "WZ Team",
+			"time": "11/2024 — 02/2025",
+			"scope": "Nhóm tự lập khoảng 2–3 người, hoạt động như agency tìm khách hàng và nhận dịch vụ marketing.",
+			"work": "Điều phối hoạt động marketing, nhận và triển khai job cho khách hàng.",
+			"result": "Vận hành nhóm nhỏ từ lúc thành lập đến khi kết thúc hợp tác.",
+			"href": ""
+		},
+		{
+			"role": "Digital Marketing / Ads",
+			"company": "LANA Digital",
+			"time": "08/2023 — 03/2024",
+			"scope": "Làm marketing cho công ty và chạy quảng cáo cho khách hàng của LANA.",
+			"work": "Facebook Ads cho Haci-Haci, Mr.Chef (F&B), Bệnh viện Hòa Hảo, DV Center (dịch vụ game); Google Ads cho Cân Cửu Long.",
+			"result": "Đã triển khai chiến dịch cho các khách hàng trên; không còn lưu chỉ số ROAS/CPL/CPA nên không công bố.",
+			"href": ""
+		},
+		{
+			"role": "Content Writer Collaborator",
+			"company": "FPT University Cần Thơ",
+			"time": "2022",
+			"scope": "Vừa học vừa làm nội dung trong môi trường đại học.",
+			"work": "Viết nội dung, làm quen SEO content và quy trình xuất bản.",
+			"result": "Nền tảng ban đầu cho công việc content và marketing.",
+			"href": ""
+		},
+		{
+			"role": "Freelancer ngoài giờ",
+			"company": "Tự do",
+			"time": "Từ 2022 — nay",
+			"scope": "Chỉ nhận dự án thật sự phù hợp, làm ngoài giờ.",
+			"work": "Thiết kế, dựng video, xây kênh và chạy quảng cáo; hiện tập trung AI/tự động hoá marketing, xây kênh TikTok/YouTube, Facebook/Google Ads.",
+			"result": "Duy trì kênh cá nhân Zares Baron - Top Bolt Baron và đồng xây Hay Ho Marketing.",
+			"href": "/projects/"
+		}
+	],
+	"education": {
+		"school": "Đại học FPT Cần Thơ",
+		"major": "Digital Marketing",
+		"time": "2020 — 2024",
+		"status": "Đã tốt nghiệp",
+		"english": "Tiếng Anh giao tiếp cơ bản",
+		"note": "Không hiển thị chứng chỉ trên web/CV."
+	},
+	"timeline": [
+		{ "time": "2020 — 2024", "text": "Học Digital Marketing tại Đại học FPT Cần Thơ." },
+		{ "time": "2022 — 2023", "text": "Vừa học vừa làm; giai đoạn 04/2022–08/2023 bắt đầu làm content và freelance." },
+		{ "time": "08/2023 — 03/2024", "text": "Làm marketing và chạy Facebook/Google Ads tại LANA Digital." },
+		{ "time": "03/2024 — 11/2024", "text": "Học, làm đồ án và cùng bạn bè hình thành WZ Team." },
+		{ "time": "11/2024 — 02/2025", "text": "Marketing Teamleader tại WZ Team — nhóm tự lập 2–3 người hoạt động như agency." },
+		{ "time": "01/2025 — nay", "text": "Digital Marketer tại ECO AGRO VN; một mình phụ trách marketing toàn hệ thống." }
+	],
+	"caseStudies": [
+		{
+			"id": "eco-sau-rieng",
+			"title": "ECO Sầu Riêng — kênh nội dung và chiến dịch lead",
+			"status": "Đang vận hành",
+			"time": "01/2025 — nay",
+			"role": "Digital Marketer duy nhất phụ trách nội dung, kênh và chiến dịch",
+			"problem": "Nhà vườn cần nội dung kỹ thuật đáng tin cậy về chăm sóc sầu riêng, xử lý cadmium, mã số vùng trồng và kết nối xuất khẩu.",
+			"solution": "Xây nội dung video ngắn và bài đăng theo hướng giải pháp kỹ thuật; vận hành TikTok/Facebook và website; triển khai chiến dịch “Test Cadimi miễn phí” trong 2 tuần.",
+			"tools": "Facebook, TikTok, nội dung video, quy trình sản xuất nội dung bằng AI",
+			"scale": "Một mình phụ trách toàn bộ kênh, quảng cáo, website và Zalo",
+			"result": "30 lead trong 2 tuần; nhiều clip ngắn trên 30.000 lượt xem tự nhiên; TikTok ECO khoảng 1.000 follower tại 25/12/2026.",
+			"evidence": [
+				{ "label": "Fanpage ECO Sầu Riêng", "href": "https://www.facebook.com/ECOSauRieng" }
+			],
+			"href": "/projects/eco-sau-rieng/",
+			"image": "/assets/images/huong/cover-eco-agri-tech.webp"
+		},
+		{
+			"id": "he-thong-ai-eco",
+			"title": "Hệ thống AI/tự động hoá nội bộ tại ECO",
+			"status": "Đang vận hành nội bộ",
+			"time": "2025 — nay",
+			"role": "Người xây dựng và vận hành các công cụ phục vụ công việc marketing/kỹ thuật",
+			"problem": "Công việc tra cứu thuốc BVTV, quản lý vùng trồng, hỗ trợ kỹ sư/nhà vườn và sản xuất video cần quy trình nhanh, nhất quán hơn.",
+			"solution": "Tự xây 4 hệ thống: webapp tra cứu thuốc BVTV; hệ thống quản lý/đánh giá vùng trồng; chatbot hỗ trợ kỹ sư và nhà vườn; quy trình sản xuất video bằng AI.",
+			"tools": "Webapp, Google Apps Script/Sheets, AI, quy trình tự động hoá",
+			"scale": "Dùng nội bộ cho khoảng 2–5 người; chưa đo thời gian tiết kiệm nên không công bố số giờ/phần trăm.",
+			"result": "4 hệ thống đi vào sử dụng nội bộ tại ECO.",
+			"evidence": [
+				{ "label": "Webapp tra cứu thuốc BVTV", "href": "/projects/tra-cuu-thuoc-bvtv/" }
+			],
+			"href": "/projects/#he-thong-ai",
+			"image": "/assets/images/huong/cover-eco-agri-tech.webp"
+		},
+		{
+			"id": "hay-ho-marketing",
+			"title": "Hay Ho Marketing — xây kênh cùng nhóm thực tập",
+			"status": "Dự án nhóm đã bàn giao nội dung",
+			"time": "2024",
+			"role": "Trưởng nhóm: định hướng nội dung, lên ý tưởng và kịch bản chính",
+			"problem": "Cần kênh TikTok chia sẻ kiến thức marketing thực tế cho người làm nghề tại Cần Thơ và rộng hơn.",
+			"solution": "Cùng nhóm xây Hay Ho Marketing: thống nhất trụ nội dung, kịch bản video ngắn, định hướng sản xuất và đăng tải.",
+			"tools": "TikTok, kịch bản video ngắn, nội dung marketing thực tế",
+			"scale": "Nhóm thực tập tại LANA Digital",
+			"result": "944 follower, 4.025 lượt thích tại 25/12/2026; video cao nhất 83.000 lượt xem, nhiều video trên 10.000 lượt xem.",
+			"evidence": [
+				{ "label": "TikTok @hay.ho.marketing", "href": "https://www.tiktok.com/@hay.ho.marketing" }
+			],
+			"href": "/projects/hay-ho-marketing/",
+			"image": "/assets/images/huong/cover-4.svg"
+		}
+	],
+	"skills": [
+		{
+			"group": "Performance",
+			"items": "Facebook Ads, Google Ads",
+			"evidence": "Đã chạy Facebook Ads cho Haci-Haci, Mr.Chef, Bệnh viện Hòa Hảo, DV Center; Google Ads cho Cân Cửu Long tại LANA Digital."
+		},
+		{
+			"group": "Content & Channel",
+			"items": "Chiến lược kênh TikTok/YouTube/Facebook, kịch bản, lịch nội dung",
+			"evidence": "ECO Sầu Riêng, Hay Ho Marketing, Zares Baron - Top Bolt Baron."
+		},
+		{
+			"group": "SEO & Content",
+			"items": "Nghiên cứu từ khóa, viết và chuẩn hoá bài SEO",
+			"evidence": "Nội dung website và blog cá nhân."
+		},
+		{
+			"group": "AI & Automation",
+			"items": "Webapp, quy trình tự động hoá, chatbot, sản xuất video bằng AI",
+			"evidence": "4 hệ thống nội bộ tại ECO dùng cho khoảng 2–5 người."
+		},
+		{
+			"group": "Quản trị & phối hợp",
+			"items": "Lập kế hoạch marketing một người; điều phối nhóm nhỏ",
+			"evidence": "Digital Marketer tại ECO; trưởng nhóm Hay Ho Marketing; Marketing Teamleader WZ Team; trưởng nhóm nghiên cứu sinh viên."
+		}
+	],
+	"research": {
+		"title": "Review of Marketing Science 24(1), 137–165",
+		"doi": "10.1515/roms-2025-0054",
+		"doiUrl": "https://doi.org/10.1515/roms-2025-0054",
+		"online": "16/09/2025",
+		"issue": "Số tạp chí 2026",
+		"author": "Tri Huong Nguyen",
+		"role": "Trưởng nhóm nghiên cứu sinh viên, dưới sự hướng dẫn chính của thầy mentor",
+		"note": "Chỉ hiển thị thông tin thư mục và DOI."
+	},
+	"channels": [
+		{
+			"name": "Zares Baron - Top Bolt Baron",
+			"platform": "YouTube",
+			"handle": "@Topboltbaron",
+			"started": "Tham gia 04/11/2024",
+			"stats": "6.100 subscriber · 152 video · 2.198.939 lượt xem (25/12/2026); video phổ biến 114.000 lượt xem",
+			"href": "https://www.youtube.com/@topboltbaron"
+		},
+		{
+			"name": "Hay Ho Marketing",
+			"platform": "TikTok",
+			"handle": "@hay.ho.marketing",
+			"started": "2024",
+			"stats": "944 follower · 4.025 lượt thích · video cao nhất 83.000 lượt xem (25/12/2026)",
+			"href": "https://www.tiktok.com/@hay.ho.marketing"
+		}
+	],
+	"analytics": {
+		"googleAnalyticsId": "",
+		"googleTagManagerId": "GTM-5TCC95LZ",
+		"microsoftClarityId": "",
+		"cloudflareWebAnalyticsToken": "",
+		"umamiWebsiteId": "",
+		"umamiScriptUrl": "https://cloud.umami.is/script.js"
+	},
+	"background": {
+		"mode": "banner",
+		"desktop": "/assets/images/huong/banner-desktop.webp",
+		"mobile": "/assets/images/huong/banner-mobile.webp",
+		"position": "0% 20%",
+		"fullscreenPosition": "center",
+		"dimOpacity": 0.38
+	},
+	"banner": {
+		"title": "Hướng Nguyễn",
+		"subtitle": [
+			"Digital Marketer tại ECO AGRO VN",
+			"Ứng dụng AI và tự động hoá vào marketing",
+			"30 lead trong 2 tuần · 4 hệ thống AI nội bộ"
+		],
+		"carousel": false
+	}
 }

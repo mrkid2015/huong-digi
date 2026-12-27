@@ -1,50 +1,161 @@
 ---
 import { Icon } from "astro-icon/components";
 import QuickActions from "@/components/common/QuickActions.astro";
-import { contactEntries } from "@/config/contactConfig";
+import { siteConfig } from "@/config";
+import { companyFacebookUrl, contactEntries } from "@/config/contactConfig";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
----
-<MainGridLayout title="Liên hệ" heading="Liên hệ với Hướng Nguyễn" description="Thông tin liên hệ của Hướng Nguyễn tại Cần Thơ: email, điện thoại, Zalo, Facebook, YouTube.">
-  <section class="card-base p-6 md:p-8 mb-4 onload-animation">
-    <p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">LIÊN HỆ</p>
-    <h2 class="text-3xl font-extrabold mt-2">Kết nối với Hướng Nguyễn</h2>
-    <p class="mt-3 leading-7 opacity-80">Chọn kênh phù hợp để trao đổi công việc, hợp tác nội dung hoặc công cụ.</p>
-    <QuickActions class="mt-5" active="contact" />
-  </section>
+import { buildBreadcrumbList } from "@/utils/schema-utils";
 
-  <section class="card-base p-5 md:p-7 onload-animation" style="animation-delay: 60ms" aria-label="Các kênh liên hệ">
-    <div class="grid sm:grid-cols-2 gap-3">
-      {contactEntries.map((entry) => entry.isReady && entry.url ? (
-        <a
-          href={entry.url}
-          target={entry.key === "email" || entry.key === "phone" ? undefined : "_blank"}
-          rel={entry.key === "email" || entry.key === "phone" ? undefined : "noopener noreferrer"}
-          aria-label={`${entry.label}: ${entry.displayValue}`}
-          class="group flex min-h-[84px] items-center gap-3 rounded-2xl border border-black/8 dark:border-white/10 bg-(--btn-regular-bg)/40 px-4 py-3.5 text-left no-underline transition-colors hover:border-(--primary)/40 hover:bg-(--btn-regular-bg)"
-        >
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--primary)/12 text-(--primary)">
-            <Icon name={entry.icon} class="text-lg" />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-[11px] font-bold uppercase tracking-wide opacity-55">{entry.label}</span>
-            <span class="mt-0.5 block text-sm font-bold leading-5 break-words">{entry.displayValue}</span>
-          </span>
-          <Icon name="material-symbols:arrow-outward-rounded" class="text-base opacity-35 transition group-hover:opacity-80 group-hover:text-(--primary)" />
-        </a>
-      ) : (
-        <div
-          class="flex min-h-[84px] items-center gap-3 rounded-2xl border border-dashed border-black/12 dark:border-white/15 px-4 py-3.5 opacity-65"
-          aria-disabled="true"
-        >
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--btn-regular-bg) text-(--btn-content)/60">
-            <Icon name={entry.icon} class="text-lg" />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-[11px] font-bold uppercase tracking-wide opacity-60">{entry.label}</span>
-            <span class="mt-0.5 block text-sm font-semibold leading-5">{entry.placeholderLabel}</span>
-          </span>
-        </div>
-      ))}
-    </div>
-  </section>
+const channelEntries = contactEntries.filter((entry) => entry.isReady && entry.url);
+const emailEntry = channelEntries.find((entry) => entry.key === "email");
+// Tạo điểm ngắt dòng đẹp sau "@" và "/" (không chèn ký tự thừa khi sao chép)
+const wrapParts = (value: string) => value.split(/(?<=[@/])/).filter(Boolean);
+
+const siteRoot = new URL("/", siteConfig.site_url).toString();
+const contactUrl = new URL(Astro.url.pathname, siteConfig.site_url).toString();
+const contactJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "ContactPage",
+			"@id": `${contactUrl}#webpage`,
+			url: contactUrl,
+			name: "Liên hệ - Hướng Nguyễn",
+			description:
+				"Thông tin liên hệ của Hướng Nguyễn — Digital Marketer tại ECO AGRO VN, Cần Thơ: Zalo, email, điện thoại, Facebook cá nhân, YouTube, LinkedIn.",
+			inLanguage: "vi",
+			isPartOf: { "@id": `${siteRoot}#website` },
+			about: { "@id": `${siteRoot}#person` },
+			breadcrumb: { "@id": `${contactUrl}#breadcrumb` },
+		},
+		{
+			...buildBreadcrumbList([
+				{ name: "Trang chủ", url: siteRoot },
+				{ name: "Liên hệ", url: contactUrl },
+			]),
+			"@id": `${contactUrl}#breadcrumb`,
+		},
+	],
+};
+---
+
+<MainGridLayout
+	title="Liên hệ"
+	heading="Liên hệ với Hướng Nguyễn"
+	description="Thông tin liên hệ của Hướng Nguyễn — Digital Marketer tại ECO AGRO VN, Cần Thơ: Zalo, email, điện thoại, Facebook cá nhân, YouTube, LinkedIn."
+>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(contactJsonLd)} />
+	<section class="card-base p-6 md:p-8 mb-4 onload-animation">
+		<p class="text-sm font-bold tracking-[0.16em] uppercase text-(--primary)">LIÊN HỆ</p>
+		<h2 class="text-3xl md:text-4xl font-extrabold mt-2">Kết nối với Hướng Nguyễn</h2>
+		<p class="mt-3 leading-7 opacity-80">Chọn kênh phù hợp để trao đổi công việc, hợp tác nội dung hoặc dự án tự động hoá marketing. Tôi phản hồi trong 1–2 ngày làm việc.</p>
+		<QuickActions class="mt-5" active="contact" currentPath={Astro.url.pathname} />
+	</section>
+
+	<section class="card-base p-5 md:p-7 mb-4 onload-animation" style="animation-delay: 60ms" aria-label="Các kênh liên hệ">
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+			{channelEntries.map((entry) => {
+				const isExternal = entry.key !== "email" && entry.key !== "phone";
+				return (
+					<a
+						href={entry.url as string}
+						target={isExternal ? "_blank" : undefined}
+						rel={isExternal ? "noopener noreferrer" : undefined}
+						aria-label={`${entry.label}: ${entry.displayValue}`}
+						class="group flex min-h-[84px] w-full min-w-0 items-center gap-3 rounded-2xl border border-black/8 dark:border-white/10 bg-(--btn-regular-bg)/40 px-4 py-3.5 text-left no-underline transition-colors hover:border-(--primary)/40 hover:bg-(--btn-regular-bg)"
+					>
+						<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--primary)/12 text-(--primary)">
+							<Icon name={entry.icon} class="text-lg" />
+						</span>
+						<span class="min-w-0 flex-1">
+							<span class="block text-[12px] font-bold uppercase tracking-wide opacity-55">{entry.label}</span>
+							<span class:list={["mt-0.5 block text-[15px] font-bold leading-6 break-words [overflow-wrap:anywhere]", entry.key === "email" && "text-[14px] sm:text-[15px]"]}>
+								{wrapParts(entry.displayValue).map((part, i) => (
+									<Fragment>{i > 0 && <wbr />}{part}</Fragment>
+								))}
+							</span>
+						</span>
+						<Icon name="material-symbols:arrow-outward-rounded" class="text-base shrink-0 opacity-35 transition group-hover:opacity-80 group-hover:text-(--primary)" />
+					</a>
+				);
+			})}
+		</div>
+		{emailEntry && (
+			<div class="mt-4 flex flex-wrap items-center gap-2 border-t border-black/8 dark:border-white/10 pt-4">
+				<button
+					type="button"
+					id="copy-email-btn"
+					data-copy-email={emailEntry.rawValue}
+					class="btn-regular inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold"
+					aria-label={`Sao chép địa chỉ email ${emailEntry.rawValue}`}
+				>
+					<Icon name="material-symbols:content-copy-outline-rounded" class="text-base" aria-hidden="true" />
+					<span data-copy-email-label>Sao chép email</span>
+				</button>
+				<span id="copy-email-status" class="text-sm text-(--primary) font-semibold" role="status" aria-live="polite"></span>
+			</div>
+		)}
+	</section>
+
+	<section class="card-base p-5 md:p-7 onload-animation" style="animation-delay: 120ms">
+		<h2 class="text-xl font-extrabold">Thông tin thêm</h2>
+		<ul class="mt-3 space-y-2 text-[15px] md:text-sm leading-7 md:leading-6 opacity-80 list-disc pl-5">
+			<li>Địa điểm: Cần Thơ, Việt Nam · làm việc từ xa toàn quốc.</li>
+			<li>Thời gian phản hồi dự kiến: 1–2 ngày làm việc.</li>
+			<li>
+				<a href="https://www.facebook.com/huongnguyenk2" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-bold text-(--primary)">Facebook cá nhân</a>
+				là trang cá nhân; fanpage công ty là
+				<a href={companyFacebookUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-bold text-(--primary)">Fanpage ECO Sầu Riêng</a>,
+				không phải trang cá nhân.
+			</li>
+		</ul>
+	</section>
 </MainGridLayout>
+
+<script>
+	const copyButton = document.getElementById("copy-email-btn") as HTMLButtonElement | null;
+	const copyStatus = document.getElementById("copy-email-status");
+	const copyLabel = copyButton?.querySelector("[data-copy-email-label]");
+
+	async function copyText(value: string): Promise<boolean> {
+		try {
+			if (navigator.clipboard && window.isSecureContext) {
+				await navigator.clipboard.writeText(value);
+				return true;
+			}
+		} catch {
+			// Thử fallback bên dưới
+		}
+		try {
+			const textarea = document.createElement("textarea");
+			textarea.value = value;
+			textarea.setAttribute("readonly", "");
+			textarea.style.position = "fixed";
+			textarea.style.opacity = "0";
+			document.body.appendChild(textarea);
+			textarea.select();
+			const legacyExecCommand = (
+				document as unknown as { execCommand?: (commandId: string) => boolean }
+			).execCommand;
+			const ok = typeof legacyExecCommand === "function" ? legacyExecCommand.call(document, "copy") : false;
+			textarea.remove();
+			return ok;
+		} catch {
+			return false;
+		}
+	}
+
+	copyButton?.addEventListener("click", async () => {
+		const email = copyButton.dataset.copyEmail || "";
+		if (!email) return;
+		const ok = await copyText(email);
+		if (copyStatus) copyStatus.textContent = ok ? "Đã sao chép email." : "Không sao chép được, vui lòng chọn email thủ công.";
+		if (copyLabel) copyLabel.textContent = ok ? "Đã sao chép" : "Sao chép email";
+		if (ok) {
+			window.setTimeout(() => {
+				if (copyLabel) copyLabel.textContent = "Sao chép email";
+				if (copyStatus) copyStatus.textContent = "";
+			}, 2500);
+		}
+	});
+</script>

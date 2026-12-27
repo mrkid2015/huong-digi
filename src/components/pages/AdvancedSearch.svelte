@@ -4,7 +4,6 @@ import { i18n } from "@i18n/translation";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
-import { url as formatUrl } from "@/utils/url-utils";
 
 // --- Props ---
 export let title = i18n(I18nKey.search);
@@ -16,7 +15,7 @@ let results: SearchResult[] = [];
 let isSearching = false;
 let initialized = false;
 
-// 在客户端获取 URL 参数
+// Lấy từ khóa ban đầu từ query string ?q=
 const getInitialKeyword = (): string => {
 	if (typeof window !== "undefined") {
 		const searchParams = new URLSearchParams(window.location.search);
@@ -25,21 +24,7 @@ const getInitialKeyword = (): string => {
 	return "";
 };
 
-// --- Mocks for Dev Mode ---
-const fakeResult: SearchResult[] = [
-	{
-		url: formatUrl("/"),
-		meta: { title: "Dev Mode Search Result 1" },
-		excerpt: "This is a <mark>mock</mark> result for development.",
-	},
-	{
-		url: formatUrl("/"),
-		meta: { title: "Dev Mode Search Result 2" },
-		excerpt: "Pagefind only works in <mark>production</mark> build.",
-	},
-];
-
-// --- Core Search Logic ---
+// --- Tìm kiếm bằng Pagefind ---
 const search = async () => {
 	if (!initialized || !keyword.trim()) {
 		results = [];
@@ -49,49 +34,40 @@ const search = async () => {
 
 	try {
 		if (import.meta.env.PROD && window.pagefind) {
-			const response = await window.pagefind.search(keyword);
-			const rawResults = await Promise.all(
-				response.results.map((item) => item.data()),
-			);
-			results = rawResults;
-		} else if (import.meta.env.DEV) {
-			// 开发模式下的模拟结果
-			results = fakeResult.filter(
-				(item) =>
-					item.excerpt.toLowerCase().includes(keyword.toLowerCase()) ||
-					item.meta.title.toLowerCase().includes(keyword.toLowerCase()),
-			);
+			const response = await window.pagefind.search(keyword.trim());
+			results = await Promise.all(response.results.map((item) => item.data()));
+		} else {
+			results = [];
 		}
 	} catch (error) {
-		console.error("Search error:", error);
+		console.error("Lỗi tìm kiếm:", error);
 		results = [];
 	} finally {
 		isSearching = false;
 	}
 };
 
-// --- Initialization onMount ---
+// --- Khởi tạo ---
 onMount(() => {
 	const initialize = async () => {
 		initialized = true;
 
-		// 从 URL 获取初始关键词
+		// Lấy từ khóa ban đầu từ query string
 		const initialKeyword = getInitialKeyword();
 		if (initialKeyword) {
 			keyword = initialKeyword;
 		}
 
-		// 如果有关键词，自动执行搜索
+		// Tự tìm nếu URL đã có từ khóa
 		if (keyword.trim()) {
 			await search();
 		}
 	};
 
-	// 开发环境直接初始化
 	if (import.meta.env.DEV) {
 		initialize();
 	} else {
-		// 生产环境等待 Pagefind 加载
+		// Ở bản build, chờ Pagefind sẵn sàng
 		window.__loadPagefind?.();
 		if (window.pagefind) {
 			initialize();
@@ -113,7 +89,7 @@ const handleInput = () => {
 </script>
 
 <div class="card-base px-6 py-6 md:px-9 md:py-6 mb-4 rounded-(--radius-large)">
-    <!-- Title Section -->
+    <!-- Tiêu đề -->
     <div class="mb-4">
         <div class="flex items-center gap-3 mb-3">
             <div class="h-8 w-8 rounded-lg bg-(--primary) flex items-center justify-center text-white dark:text-black/70">
@@ -130,14 +106,15 @@ const handleInput = () => {
         {/if}
     </div>
 
-    <!-- Search Bar -->
-    <div class="relative flex">
+    <!-- Ô tìm kiếm -->
+    <div class="relative flex" role="search">
         <div class="relative flex-1">
             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                 <Icon icon="material-symbols:search" class="text-2xl text-50" />
             </div>
             <input
-                type="text"
+                type="search"
+                aria-label="Từ khóa tìm kiếm"
                 class="block w-full p-4 pl-10 text-sm bg-transparent border border-black/10 dark:border-white/10 rounded-lg focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:border-black/20 dark:hover:border-white/20 text-75 placeholder:opacity-50 transition-colors outline-hidden"
                 placeholder={i18n(I18nKey.search)}
                 bind:value={keyword}
@@ -148,13 +125,14 @@ const handleInput = () => {
 </div>
 
 <div class="grid grid-cols-1 gap-4">
-    <!-- Results Area -->
+    <!-- Kết quả -->
     <div>
         {#if isSearching}
-            <div class="flex justify-center py-10">
+            <div class="flex justify-center py-10" aria-live="polite" aria-label="Đang tìm kiếm">
                 <Icon icon="svg-spinners:ring-resize" class="text-4xl text-(--primary)" />
             </div>
         {:else if results.length > 0}
+            <p class="mb-3 text-sm opacity-70" aria-live="polite">Tìm thấy {results.length} kết quả cho “{keyword.trim()}”.</p>
             <div class="space-y-4">
                 {#each results as result}
                     <div class="card-base p-6 block rounded-(--radius-large)">
@@ -170,7 +148,7 @@ const handleInput = () => {
                 {/each}
             </div>
         {:else if keyword}
-            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">
+            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)" aria-live="polite">
                 {i18n(I18nKey.searchNoResults)}
             </div>
         {:else}
@@ -182,7 +160,7 @@ const handleInput = () => {
 </div>
 
 <style>
-    /* 关键字高亮效果 - 主题色 */
+    /* Màu highlight theo màu chủ đạo */
     :global(mark) {
         background: transparent;
         color: var(--primary);

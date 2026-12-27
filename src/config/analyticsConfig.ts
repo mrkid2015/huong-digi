@@ -7,6 +7,8 @@ const analytics = siteContent.analytics ?? {};
 export const analyticsConfig: AnalyticsConfig = {
 	// Google Analytics ID (G-XXXXXXXXXX)
 	googleAnalyticsId: analytics.googleAnalyticsId || "",
+	// Google Tag Manager container ID (GTM-XXXXXXX)
+	googleTagManagerId: analytics.googleTagManagerId || "",
 	// Microsoft Clarity ID
 	microsoftClarityId: analytics.microsoftClarityId || "",
 	// Cloudflare Web Analytics token (privacy-friendly, không cookie)

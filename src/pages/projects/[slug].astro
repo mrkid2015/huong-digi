@@ -8,7 +8,6 @@ import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getSortedProjects } from "@/utils/content-utils";
-import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import {
 	getProjectStatusMeta,
 	resolveLinkIcon,
@@ -20,8 +19,8 @@ import {
 	removeFileExtension,
 	url,
 } from "@/utils/url-utils";
+import { buildBreadcrumbList } from "@/utils/schema-utils";
 
-// 检查页面是否启用
 if (!siteConfig.pages.projects) {
 	return Astro.redirect("/404/");
 }
@@ -37,114 +36,155 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 
-const { title, description, published, tags, link, status } = entry.data;
+const { title, description, tags, link, status } = entry.data;
 
-// OG 元数据用绝对 URL；页面内封面由 <CoverImage> 用原始 src + basePath 解析（同文章页）
-const coverOg = await resolveProjectImageAbsolute(
+const coverOgRaw = await resolveProjectImageAbsolute(
 	entry.data.image,
 	entry.filePath,
 );
-// 灯箱用的同源可加载 URL（本地调试不指向远程域名）
+// Mạng xã hội không hỗ trợ ảnh SVG làm og:image → dùng ảnh chia sẻ mặc định
+const coverOg =
+	coverOgRaw && /\.(?:png|jpe?g|webp|avif)(?:[?#].*)?$/i.test(coverOgRaw)
+		? coverOgRaw
+		: undefined;
 const coverLightboxSrc = await resolveProjectImage(
 	entry.data.image,
 	entry.filePath,
 );
-// 封面 basePath：封面本体走 <CoverImage>（astro:assets 才会真正产出资源）
 const coverBasePath = getFileDirFromPath(entry.filePath || "");
-
-// 状态元数据（标准 key → 本地化 + 配色）
 const statusMeta = status ? getProjectStatusMeta(status) : null;
-
-// 标签：详情页完整显示所有标签（不折叠成 +N）
 const visibleTags = tags || [];
+const hasMeta =
+	Boolean(entry.data.time) ||
+	Boolean(entry.data.role) ||
+	Boolean(entry.data.result);
+
+const siteRoot = new URL("/", siteConfig.site_url).toString();
+const projectsIndexUrl = new URL(url("/projects/"), siteConfig.site_url).toString();
+const projectUrl = new URL(
+	url(`/projects/${removeFileExtension(entry.id)}/`),
+	siteConfig.site_url,
+).toString();
+const projectJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebPage",
+			"@id": `${projectUrl}#webpage`,
+			url: projectUrl,
+			name: `${title} — Dự án · Hướng Nguyễn`,
+			description: description || title,
+			inLanguage: entry.data.lang || "vi",
+			isPartOf: { "@id": `${siteRoot}#website` },
+			about: { "@id": `${siteRoot}#person` },
+			mainEntity: { "@id": `${projectUrl}#project` },
+			breadcrumb: { "@id": `${projectUrl}#breadcrumb` },
+			...(coverOgRaw
+				? { primaryImageOfPage: { "@type": "ImageObject", url: coverOgRaw } }
+				: {}),
+		},
+		{
+			"@type": "CreativeWork",
+			"@id": `${projectUrl}#project`,
+			name: title,
+			description: description || title,
+			url: projectUrl,
+			author: { "@id": `${siteRoot}#person` },
+			...(coverOgRaw ? { image: coverOgRaw } : {}),
+			...(visibleTags.length ? { keywords: visibleTags.join(", ") } : {}),
+		},
+		{
+			...buildBreadcrumbList([
+				{ name: "Trang chủ", url: siteRoot },
+				{ name: "Dự án", url: projectsIndexUrl },
+				{ name: title, url: projectUrl },
+			]),
+			"@id": `${projectUrl}#breadcrumb`,
+		},
+	],
+};
 ---
 
 <MainGridLayout
-  title={title}
+  title={`${title} — Dự án · Hướng Nguyễn`}
+  heading={title}
   description={description || title}
   lang={entry.data.lang || undefined}
   setOGTypeArticle={true}
   headings={headings}
   postCoverImage={coverOg}
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(projectJsonLd)} />
   <div class="flex w-full rounded-(--radius-large) overflow-hidden relative mb-4">
-    <div id="post-container" class="card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full">
-      <!-- 返回列表 -->
+    <div id="post-container" class="card-base z-10 px-6 md:px-9 pt-6 pb-6 relative w-full">
       <a
         href={url("/projects/")}
-        class="inline-flex items-center gap-1.5 text-sm text-(--primary) hover:underline mb-4"
+        class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-(--primary) hover:underline mb-2"
       >
         <Icon name="material-symbols:arrow-back" class="text-base" />
         {i18n(I18nKey.projectBack)}
       </a>
 
-      <!-- 项目头部：封面在上，信息在下（单栏） -->
-      <div class="mb-6">
-        <!-- 状态（名称前）+ 名称 -->
+      <header class="mb-6">
         <div class="flex items-center gap-3 flex-wrap">
-          <div
+          <h1
             data-pagefind-weight="10"
             data-pagefind-meta="title"
             class="text-3xl md:text-[2.25rem]/[2.75rem] font-bold leading-tight text-neutral-900 dark:text-neutral-100"
           >
             {title}
-          </div>
+          </h1>
           {statusMeta && (
-            <span class={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-lg ${statusMeta.className}`}>
-              {statusMeta.icon && <Icon name={statusMeta.icon} class="text-xl" />}
+            <span class={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm ${statusMeta.className}`}>
+              {statusMeta.icon && <Icon name={statusMeta.icon} class="text-base" />}
               {statusMeta.label}
             </span>
           )}
         </div>
 
-        <!-- 日期 + 标签-->
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3">
-          <div class="flex items-center">
-            <div class="meta-icon">
-              <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl" />
-            </div>
-            <time datetime={published.toISOString()} class="text-50 text-sm font-medium">
-              {formatDateToYYYYMMDD(published)}
-            </time>
-          </div>
-          {visibleTags.length > 0 && (
-            <div class="flex items-center">
-              <div class="meta-icon">
-                <Icon name="material-symbols:tag-rounded" class="text-xl" />
-              </div>
-              <span class="flex flex-wrap items-center">
-                {visibleTags.map((tag, i) => (
-                  <span class="flex items-center">
-                    {i !== 0 && (
-                      <span class="mx-1.5 text-sm font-medium text-(--meta-divider)">/</span>
-                    )}
-                    <span class="text-50 text-sm font-medium whitespace-nowrap">{tag}</span>
-                  </span>
-                ))}
-              </span>
-            </div>
-          )}
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-sm opacity-75">
+          <span class="font-semibold">Hướng Nguyễn — Digital Marketer</span>
+          {entry.data.time && <span>Thời gian: {entry.data.time}</span>}
         </div>
 
+        {entry.data.role && (
+          <p class="mt-3 text-sm leading-6"><strong>Vai trò:</strong> {entry.data.role}</p>
+        )}
+        {entry.data.result && (
+          <p class="mt-1 text-sm leading-6"><strong>Kết quả:</strong> {entry.data.result}</p>
+        )}
+
         {description && (
-          <p class="mt-2 text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-4">
+          <p class="mt-3 text-neutral-600 dark:text-neutral-400 leading-relaxed">
             {description}
           </p>
         )}
 
-        <!-- 外链按钮-->
+        {visibleTags.length > 0 && (
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-3 text-sm text-50">
+            <span class="font-semibold">Thẻ:</span>
+            {visibleTags.map((tag, i) => (
+              <span>
+                {i !== 0 && <span class="mx-1.5 text-(--meta-divider)">/</span>}
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
         {link.length > 0 && (
           <div class="flex flex-wrap items-center gap-2.5 mt-4">
             {link.map((r, i) => {
               const resolvedIcon = resolveLinkIcon(r.icon, r.label);
               const isFirst = i === 0;
+              const isExternal = /^https?:\/\//i.test(r.value);
               return (
                 <a
                   href={r.value}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
                   class:list={[
-                    "inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors",
+                    "inline-flex min-h-11 items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors",
                     isFirst
                       ? "bg-(--primary) text-white dark:text-black/70 hover:bg-(--primary)/80"
                       : "border border-(--primary)/40 text-(--primary) hover:bg-(--primary)/10",
@@ -170,7 +210,6 @@ const visibleTags = tags || [];
           </div>
         )}
 
-        <!-- 封面（在元数据与链接下方，完整显示、灯箱放大；未配置则不显示） -->
         {entry.data.image && (
           <div class="mt-4">
             <div
@@ -182,7 +221,7 @@ const visibleTags = tags || [];
               <CoverImage
                 src={entry.data.image}
                 basePath={coverBasePath}
-                alt={title}
+                alt={`Minh hoạ dự án ${title}`}
                 class="w-full"
                 preview={false}
                 naturalHeight
@@ -190,14 +229,20 @@ const visibleTags = tags || [];
             </div>
           </div>
         )}
-      </div>
+      </header>
 
-      <!-- README 正文 -->
       <div data-pagefind-body>
         <Markdown class="mb-6 markdown-content">
           <Content />
         </Markdown>
       </div>
+
+      {hasMeta && (
+        <div class="flex flex-wrap gap-2 border-t border-(--line-divider) pt-5">
+          <a href={url("/projects/#du-an-noi-bat")} class="btn-regular inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-bold no-underline">Xem dự án tiêu biểu</a>
+          <a href={url("/lien-he/")} class="btn-plain inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-bold no-underline">Kết nối trao đổi</a>
+        </div>
+      )}
     </div>
   </div>
 </MainGridLayout>

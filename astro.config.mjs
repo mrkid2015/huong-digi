@@ -241,8 +241,12 @@ export default defineConfig({
 				// 根据页面开关配置过滤sitemap
 				const url = new URL(page);
 				const pathname = url.pathname;
-				// Trang quản trị không đưa vào sitemap
-				if (pathname.startsWith("/admin/")) {
+				// Trang quản trị / 404 không đưa vào sitemap
+				if (pathname.startsWith("/admin/") || pathname === "/404/" || pathname === "/admin") {
+					return false;
+				}
+				// Trang chuyển hướng cũ và trang công cụ tĩnh không đưa vào sitemap
+				if (pathname === "/projects/tool/" || pathname.startsWith("/tools/apps/")) {
 					return false;
 				}
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {

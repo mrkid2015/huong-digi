@@ -46,16 +46,16 @@ export const siteConfig: SiteConfig = {
 	title: siteContent.profile.name,
 
 	// 站点副标题
-	subtitle: "Marketing Manager · Xây kênh · AI & công cụ",
+	subtitle: "Digital Marketer tại ECO AGRO VN · Ứng dụng AI & tự động hoá",
 
 	// 站点 URL
 	site_url: "https://huong-digi.io.vn",
 
 	// 站点描述
-	description: "Trang cá nhân của Hướng Nguyễn — Marketing Manager tại ECO AGRO VN, xây kênh nội dung, ứng dụng AI/công cụ và nghiên cứu hành vi mua hàng trên TikTok Livestream.",
+	description: "Hồ sơ nghề nghiệp của Hướng Nguyễn — Digital Marketer tại ECO AGRO VN, Cần Thơ. Một mình phụ trách kênh, quảng cáo, website và Zalo; ứng dụng AI và tự động hoá vào marketing.",
 
 	// 站点关键词
-	keywords: ["Hướng Nguyễn","ECO AGRO VN","digital marketing","xây kênh","AI marketing","TikTok livestream","Cần Thơ"],
+	keywords: ["Hướng Nguyễn","Nguyễn Trí Hướng","ECO AGRO VN","Digital Marketer","AI marketing","tự động hoá marketing","Cần Thơ"],
 
 	// 主题色
 	themeColor: {
@@ -237,7 +237,7 @@ export const siteConfig: SiteConfig = {
 		// 是否显示相关文章推荐
 		relatedPosts: true,
 		// 是否显示随机文章推荐
-		randomPosts: true,
+		randomPosts: false,
 		// OpenGraph图片功能，注意开启后要渲染很长时间，不建议本地调试的时候开启
 		generateOgImages: true,
 		// 沉浸阅读配置：电脑端文章详情页右下角按钮，进入后只留文章卡片+左侧目录

@@ -23,7 +23,7 @@ export const vi: Translation = {
 	[Key.all]: "Tất cả",
 
 	[Key.tags]: "Thẻ",
-	[Key.categories]: "Danh mục",
+	[Key.categories]: "Chuyên mục",
 	[Key.allCategories]: "Tất cả danh mục",
 	[Key.allTags]: "Tất cả thẻ",
 	[Key.allSeries]: "Tất cả loạt bài",

@@ -9,8 +9,10 @@ import SideBar from "@components/layout/SideBar.astro";
 import type { MarkdownHeading } from "astro";
 import FloatingControls from "@/components/controls/FloatingControls.astro";
 import CategoryBar from "@/components/layout/CategoryBar.astro";
+import MobileStickyCTA from "@/components/layout/MobileStickyCTA.astro";
 import SidebarColumn from "@/components/layout/SidebarColumn.astro";
 import WallpaperSection from "@/components/layout/WallpaperSection.astro";
+import MobileProfileCard from "@/components/widget/MobileProfileCard.astro";
 import {
 	live2dWidgetConfig,
 	navbarMode,
@@ -82,8 +84,6 @@ const banner = getBannerVisibilityState({
 const sidebar = getEffectiveSidebarState({ isPostPage });
 
 const { hasWallpaper } = banner;
-// Trang chủ mobile: đưa hồ sơ + thông báo lên trước nội dung chính để thứ tự đọc tự nhiên hơn.
-const mobileTopWidgetTypes = isHomePageCheck ? ["profile", "announcement"] : [];
 const {
 	hideSidebarOnPostPage,
 	hasLeftComponents,
@@ -130,10 +130,10 @@ const {
             <div id="content-column" class={staticBarClass}>
                 {/* 分类导航栏 - 全站渲染并显示 */}
                 {shouldRenderCategoryBar && <div id="category-bar-wrapper"><CategoryBar currentPostCategory={postCategory} /></div>}
-                {/* Trang chủ mobile: hồ sơ + thông báo hiển thị trước nội dung chính */}
-                {mobileTopWidgetTypes.length > 0 && (
+                {/* Trang chủ mobile: hồ sơ gọn hiển thị ngay sau banner, trước nội dung chính */}
+                {isHomePageCheck && (
                     <div id="mobile-top-sidebar" class="block md:hidden mb-4">
-                        <SideBar side="bottom" sidebarId="bottom-top-sidebar" only={mobileTopWidgetTypes} headings={headings} encrypted={encrypted} />
+                        <MobileProfileCard />
                     </div>
                 )}
                 {/* 主内容区 - 始终渲染，确保 Swup 容器存在 */}
@@ -144,7 +144,7 @@ const {
                 >
                 {/* 为每个页面提供一个隐藏的h1标题，用于SEO和可访问性 */}
                 <h1 class="sr-only">{heading || title}</h1>
-                <div id="content-wrapper" class="onload-animation transition-leaving">
+                <div id="content-wrapper" class="onload-animation transition-leaving" data-pagefind-body>
                     <slot></slot>
                 </div>
             </main>
@@ -152,7 +152,7 @@ const {
                 {/* 移动端底部组件：<768px 时 #main-grid 是 display:block，必须排在页脚之前 */}
                 {sidebarLayoutConfig.mobileBottomComponents && sidebarLayoutConfig.mobileBottomComponents.length > 0 && (
                     <div id="mobile-bottom-sidebar" class="block md:hidden mt-4">
-                        <SideBar side="bottom" exclude={mobileTopWidgetTypes} headings={headings} encrypted={encrypted}></SideBar>
+                        <SideBar side="bottom" headings={headings} encrypted={encrypted}></SideBar>
                     </div>
                 )}
             </div>
@@ -181,6 +181,9 @@ const {
 </div>
 
 <FloatingControls headings={headings} encrypted={encrypted} />
+
+<!-- Thanh CTA cố định trên mobile -->
+<MobileStickyCTA />
 
 <!-- 移动端导航抽屉：渲染为 <body> 直系子元素，脱离导航栏的 transform 包含块才能铺满视口 -->
 <NavMenuPanel links={resolveNavMenuLinks()} />

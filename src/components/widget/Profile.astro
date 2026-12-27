@@ -4,7 +4,7 @@ import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import { profileConfig } from "@/config/profileConfig";
 import { readyContactEntries } from "@/config/contactConfig";
 import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "@/utils/email-utils";
-import { url } from "@/utils/url-utils";
+import siteContent from "@/data/siteContent.json";
 
 interface Props {
 	class?: string;
@@ -13,37 +13,22 @@ interface Props {
 const { style } = Astro.props;
 const className = Astro.props.class;
 // Mỗi ý trong bio nằm trên một dòng riêng, canh trái dưới ảnh đại diện.
-const bioLines = (profileConfig.bio ?? "")
-	.split(" · ")
-	.map((line) => line.trim())
-	.filter(Boolean);
+const bioLines = siteContent.profile.bioLines.filter(Boolean);
 // Các kênh liên hệ dạng dòng: Zalo là thẻ kết nối riêng ở trên cùng (không hiện số).
 const zaloEntry = readyContactEntries.find((entry) => entry.key === "zalo");
 const contactListEntries = readyContactEntries.filter(
 	(entry) => entry.key !== "zalo",
 );
-// Hàng nút hành động ngắn gọn (Tải CV, RSS).
+// Hàng nút hành động ngắn gọn (chỉ Tải CV).
 const actionLinks = profileConfig.links.filter(
-	(item) => item.name === "Tải CV" || item.name === "RSS",
+	(item) => item.name === "Tải CV",
 );
+const isExternalUrl = (href: string) =>
+	/^https?:\/\//i.test(href) && !href.startsWith("mailto:") && !href.startsWith("tel:");
 ---
 
 <div class:list={["card-base", "p-3", className]} style={style}>
-  <a
-    aria-label="Go to About Page"
-    href={url("/about/")}
-    class="group block relative mx-auto lg:mx-0 lg:mt-0 mb-3
-       max-w-48 lg:max-w-none overflow-hidden rounded-xl active:scale-95"
-  >
-    <div
-      class="absolute transition pointer-events-none group-hover:bg-black/30 group-active:bg-black/50
-        w-full h-full z-50 flex items-center justify-center"
-    >
-      <Icon
-        name="fa7-regular:address-card"
-        class="transition opacity-0 scale-90 group-hover:scale-100 group-hover:opacity-100 text-white text-5xl"
-      />
-    </div>
+  <div class="relative mx-auto lg:mx-0 lg:mt-0 mb-3 max-w-48 lg:max-w-none overflow-hidden rounded-xl">
     <ImageWrapper
       src={profileConfig.avatar || ""}
       alt={`Ảnh đại diện ${profileConfig.name}`}
@@ -53,7 +38,7 @@ const actionLinks = profileConfig.links.filter(
       widths={[350]}
       sizes="350px"
     />
-  </a>
+  </div>
   <div class="px-2 text-left">
     <div class="font-bold text-xl mb-1 text-left dark:text-neutral-50 transition">
       {profileConfig.name}
@@ -93,7 +78,7 @@ const actionLinks = profileConfig.links.filter(
               aria-label={entry.displayValue ? `${entry.label}: ${entry.displayValue}` : entry.label}
               href={entry.url as string}
               target={isExternal ? "_blank" : undefined}
-              class="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-(--btn-regular-bg) transition-colors"
+              class="group flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-(--btn-regular-bg) transition-colors"
             >
               <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-(--btn-regular-bg) text-(--primary)">
                 <Icon name={entry.icon} class="text-sm" />
@@ -103,7 +88,14 @@ const actionLinks = profileConfig.links.filter(
                   {entry.label}
                 </span>
                 {entry.displayValue && (
-                  <span class="block text-xs leading-4 opacity-85 break-all">
+                  <span
+                    class:list={[
+                      "block opacity-85",
+                      entry.key === "email"
+                        ? "text-[10.5px] leading-4 tracking-tight whitespace-nowrap"
+                        : "text-xs leading-4 break-words",
+                    ]}
+                  >
                     {entry.displayValue}
                   </span>
                 )}
@@ -117,10 +109,11 @@ const actionLinks = profileConfig.links.filter(
     <div class="flex flex-wrap gap-2 justify-start mb-1">
       {actionLinks.length > 1 &&
         actionLinks.map((item) => {
+          const external = isExternalUrl(item.url);
           const showName = item.showName;
           const btnClass = showName
-            ? "btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95"
-            : "btn-regular rounded-lg h-10 w-10 active:scale-90";
+            ? "btn-regular rounded-lg min-h-11 gap-2 px-3 font-bold active:scale-95"
+            : "btn-regular rounded-lg min-h-11 min-w-11 active:scale-90";
 
           if (item.url.startsWith("mailto:")) {
             const encodedEmail = encodeMailto(item.url);
@@ -141,11 +134,11 @@ const actionLinks = profileConfig.links.filter(
           }
           return (
             <a
-              rel="me"
+              rel={external ? "me noopener noreferrer" : "me"}
               aria-label={item.name}
               title={item.name}
               href={item.url}
-              target="_blank"
+              target={external ? "_blank" : undefined}
               class={btnClass}
             >
               <Icon name={item.icon} class="text-[1.5rem]" />
@@ -155,14 +148,15 @@ const actionLinks = profileConfig.links.filter(
         })}
       {actionLinks.length === 1 && (() => {
         const item = actionLinks[0];
+        const external = isExternalUrl(item.url);
         return (
           <a
-            rel="me"
+            rel={external ? "me noopener noreferrer" : "me"}
             aria-label={item.name}
             title={item.name}
             href={item.url}
-            target="_blank"
-            class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95"
+            target={external ? "_blank" : undefined}
+            class="btn-regular rounded-lg min-h-11 gap-2 px-3 font-bold active:scale-95"
           >
             <Icon name={item.icon} class="text-[1.5rem]" />
             {item.name}

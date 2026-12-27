@@ -43,20 +43,9 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 		],
 	},
 
-	// 本地音乐配置（当 mode 为 'local' 时使用）
-	// 1. 支持传入歌词文件的路径
-	// lrc: "/assets/music/lrc/使一颗心免于哀伤-哼唱.lrc",
-	// 2. 或者直接填入歌词字符串内容
-	// lrc: "[00:00.00]歌词内容...",
+	// Cấu hình nhạc nền cục bộ (khi mode = "local").
 	local: {
-		playlist: [
-			{
-				name: "使一颗心免于哀伤",
-				artist: "知更鸟 / HOYO-MiX / Chevy",
-				url: "",
-				cover: "/assets/images/huong/logo.png",
-				lrc: "",
-			},
-		],
+		// Trang cá nhân không dùng nhạc nền: để trống để không lộ nội dung theme cũ.
+		playlist: [],
 	},
 };

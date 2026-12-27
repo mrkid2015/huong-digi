@@ -1,11 +1,8 @@
 ---
-
 import { getEntry, render } from "astro:content";
 import Markdown from "@components/common/Markdown.astro";
 import { profileConfig } from "@/config/profileConfig";
 import { siteConfig } from "@/config/siteConfig";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getAuthorAvatarUrl } from "@/utils/schema-image";
 import { buildProfilePage } from "@/utils/schema-utils";
@@ -19,21 +16,65 @@ if (!aboutPost) {
 const { Content } = await render(aboutPost);
 
 const avatarUrl = await getAuthorAvatarUrl();
+const pageTitle = "Giới thiệu · Hướng Nguyễn — Digital Marketer";
+const pageDescription =
+	"Hướng Nguyễn (Nguyễn Trí Hướng) — Digital Marketer tại ECO AGRO VN, Cần Thơ. Một mình phụ trách kênh nội dung, quảng cáo, website, Zalo và xây hệ thống AI/tự động hoá cho marketing.";
 const jsonLd = buildProfilePage({
 	site: siteConfig.site_url,
 	profileConfig,
-	authorUrl: Astro.url.toString(),
+	authorUrl: new URL("/about/", siteConfig.site_url).toString(),
 	avatarUrl,
-	description: profileConfig.bio,
+	description: pageDescription,
 });
 ---
-<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
-        </div>
-    </div>
+
+<MainGridLayout title={pageTitle} description={pageDescription} heading="Giới thiệu">
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	<article class="card-base w-full px-5 py-6 md:px-9 md:py-8">
+		<Markdown class="about-content">
+			<Content />
+		</Markdown>
+	</article>
 </MainGridLayout>
+
+<style>
+	article :global(.about-content a[href^="/"]:not(.cta-btn)) {
+		color: var(--primary);
+		font-weight: 600;
+	}
+
+	article :global(.about-content .about-cta) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.25rem;
+	}
+
+	article :global(.about-content .cta-btn) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0.6rem 1.15rem;
+		border-radius: 9999px;
+		font-size: 0.9rem;
+		font-weight: 700;
+		text-decoration: none;
+		background: var(--btn-regular-bg);
+		color: var(--btn-content);
+		transition: background-color 0.2s ease, transform 0.2s ease;
+	}
+
+	article :global(.about-content .cta-btn--primary) {
+		background: var(--primary);
+		color: #fff;
+	}
+
+	article :global(.about-content .cta-btn:hover) {
+		transform: translateY(-1px);
+	}
+
+	article :global(.about-content h2) {
+		scroll-margin-top: 6rem;
+	}
+</style>

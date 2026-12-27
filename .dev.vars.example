@@ -1,0 +1,7 @@
+# Sao chép thành .dev.vars rồi điền giá trị thật khi chạy `wrangler dev`.
+# KHÔNG commit file .dev.vars.
+ADMIN_PASSWORD=doi-mat-khau-manh-tren-8-ky-tu
+SESSION_SECRET=chuoi-ngau-nhien-toi-thieu-16-ky-tu
+GITHUB_TOKEN=github_pat_xxx
+API_KEY=api-key-ngau-nhien-cho-rest-va-mcp
+# SESSION_TTL_HOURS=12
