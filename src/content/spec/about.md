@@ -28,12 +28,12 @@ Tôi học Digital Marketing tại Đại học FPT Cần Thơ, đã đi làm t�
 
 ## Hành trình
 
-- **2020 — 2024:** Học Digital Marketing tại Đại học FPT Cần Thơ.
-- **2022 — 2023:** Vừa học vừa làm; từ 04/2022 đến 08/2023 bắt đầu viết nội dung và làm freelance.
-- **08/2023 — 03/2024:** Làm marketing và chạy Facebook Ads, Google Ads tại LANA Digital.
-- **03/2024 — 11/2024:** Học, làm đồ án tốt nghiệp và cùng bạn bè hình thành WZ Team.
-- **11/2024 — 02/2025:** Marketing Teamleader tại WZ Team — nhóm tự lập khoảng 2–3 người hoạt động như một agency nhỏ.
 - **01/2025 — nay:** Digital Marketer tại ECO AGRO VN; một mình phụ trách marketing toàn hệ thống.
+- **11/2024 — 02/2025:** Marketing Teamleader tại WZ Team — nhóm tự lập khoảng 2–3 người hoạt động như một agency nhỏ.
+- **03/2024 — 11/2024:** Học, làm đồ án tốt nghiệp và cùng bạn bè hình thành WZ Team.
+- **08/2023 — 03/2024:** Làm marketing và chạy Facebook Ads, Google Ads tại LANA Digital.
+- **2022 — 2023:** Vừa học vừa làm; từ 04/2022 đến 08/2023 bắt đầu viết nội dung và làm freelance.
+- **2020 — 2024:** Học Digital Marketing tại Đại học FPT Cần Thơ.
 
 Hiện tôi chỉ nhận dự án freelance ngoài giờ khi thật sự phù hợp, ưu tiên các bài toán ứng dụng AI/tự động hoá marketing, xây kênh TikTok/YouTube và chạy Facebook Ads hoặc Google Ads.
 

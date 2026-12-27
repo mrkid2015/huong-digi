@@ -26,7 +26,7 @@ const menuId = `dropdown-menu-${processedLink.name
 	.toLowerCase()}`;
 ---
 
-<div class:list={["dropdown-container", className]} data-dropdown data-open="false">
+<div class:list={["dropdown-container", className]} data-dropdown>
 	{hasChildren ? (
 		<>
 			<button
@@ -47,8 +47,6 @@ const menuId = `dropdown-menu-${processedLink.name
 				id={menuId}
 				class="dropdown-menu"
 				data-dropdown-menu
-				hidden
-				inert
 			>
 				<DropdownPanel class="dropdown-content">
 					{children.map((child, index) => (
@@ -95,21 +93,18 @@ const menuId = `dropdown-menu-${processedLink.name
 	}
 
 	.dropdown-menu {
-		@apply absolute top-full left-0 pt-2 z-50;
+		@apply absolute top-full left-0 pt-2 pointer-events-none z-50;
 	}
 
-	/* Mở bằng click / bàn phím (không phụ thuộc hover) */
-	.dropdown-container[data-open="true"] .dropdown-menu {
-		display: block;
+	/* Giống bản gốc: chỉ cần rê chuột vào menu là danh sách hiện ra */
+	.dropdown-container:hover .dropdown-menu,
+	.dropdown-container:focus-within .dropdown-menu {
+		@apply pointer-events-auto;
 	}
 
-	.dropdown-container[data-open="true"] .dropdown-arrow {
+	.dropdown-container:hover .dropdown-arrow,
+	.dropdown-container:focus-within .dropdown-arrow {
 		transform: rotate(180deg);
-	}
-
-	/* Hover chỉ là gợi ý thị giác, không tự mở menu */
-	.dropdown-container:hover .dropdown-arrow {
-		opacity: 0.75;
 	}
 
 	/* Mobile: menu chính nằm trong drawer, ẩn dropdown desktop */
@@ -121,61 +116,36 @@ const menuId = `dropdown-menu-${processedLink.name
 </style>
 
 <script>
-	function getParts(dropdown: HTMLElement) {
+	function bindDropdown(dropdown: HTMLElement) {
+		if (dropdown.dataset.dropdownBound === "true") return;
 		const trigger = dropdown.querySelector<HTMLButtonElement>(
 			"[data-dropdown-trigger]",
 		);
-		const menu = dropdown.querySelector<HTMLElement>("[data-dropdown-menu]");
 		const items = Array.from(
 			dropdown.querySelectorAll<HTMLElement>(".dropdown-item"),
 		);
-		return { trigger, menu, items };
-	}
-
-	function setOpen(dropdown: HTMLElement, open: boolean, focusTrigger = false) {
-		const { trigger, menu } = getParts(dropdown);
-		if (!trigger || !menu) return;
-		dropdown.setAttribute("data-open", open ? "true" : "false");
-		trigger.setAttribute("aria-expanded", open ? "true" : "false");
-		menu.hidden = !open;
-		menu.inert = !open;
-		if (!open && focusTrigger) trigger.focus();
-	}
-
-	function closeAll(except?: HTMLElement, focusTrigger = false) {
-		document
-			.querySelectorAll<HTMLElement>("[data-dropdown]")
-			.forEach((dropdown) => {
-				if (dropdown !== except) setOpen(dropdown, false, focusTrigger);
-			});
-	}
-
-	function bindDropdown(dropdown: HTMLElement) {
-		if (dropdown.dataset.dropdownBound === "true") return;
-		const { trigger, menu, items } = getParts(dropdown);
-		if (!trigger || !menu) return;
+		if (!trigger) return;
 		dropdown.dataset.dropdownBound = "true";
 
-		trigger.addEventListener("click", (event) => {
-			event.preventDefault();
-			event.stopPropagation();
-			const isOpen = dropdown.getAttribute("data-open") === "true";
-			if (isOpen) {
-				setOpen(dropdown, false);
-			} else {
-				closeAll(dropdown);
-				setOpen(dropdown, true);
-			}
+		const setExpanded = (open: boolean) => {
+			trigger.setAttribute("aria-expanded", open ? "true" : "false");
+		};
+
+		dropdown.addEventListener("mouseenter", () => setExpanded(true));
+		dropdown.addEventListener("mouseleave", () => setExpanded(false));
+		dropdown.addEventListener("focusin", () => setExpanded(true));
+		dropdown.addEventListener("focusout", (event) => {
+			const next = event.relatedTarget as Node | null;
+			if (!next || !dropdown.contains(next)) setExpanded(false);
 		});
 
 		trigger.addEventListener("keydown", (event) => {
 			if (event.key === "ArrowDown") {
 				event.preventDefault();
-				closeAll(dropdown);
-				setOpen(dropdown, true);
 				items[0]?.focus();
 			} else if (event.key === "Escape") {
-				setOpen(dropdown, false, true);
+				trigger.blur();
+				setExpanded(false);
 			}
 		});
 
@@ -196,18 +166,10 @@ const menuId = `dropdown-menu-${processedLink.name
 					items[items.length - 1]?.focus();
 				} else if (key === "Escape") {
 					event.preventDefault();
-					setOpen(dropdown, false, true);
-				} else if (key === "Tab") {
-					setOpen(dropdown, false);
+					(event.target as HTMLElement | null)?.blur();
+					setExpanded(false);
 				}
 			});
-		});
-
-		dropdown.addEventListener("focusout", (event) => {
-			const next = event.relatedTarget as Node | null;
-			if (next && !dropdown.contains(next)) {
-				setOpen(dropdown, false);
-			}
 		});
 	}
 
@@ -219,24 +181,4 @@ const menuId = `dropdown-menu-${processedLink.name
 
 	initDropdowns();
 	document.addEventListener("astro:page-load", initDropdowns);
-
-	document.addEventListener("click", (event) => {
-		const target = event.target as Node | null;
-		document
-			.querySelectorAll<HTMLElement>('[data-dropdown][data-open="true"]')
-			.forEach((dropdown) => {
-				if (!target || !dropdown.contains(target)) {
-					setOpen(dropdown, false);
-				}
-			});
-	});
-
-	document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape") {
-			const open = document.querySelector<HTMLElement>(
-				'[data-dropdown][data-open="true"]',
-			);
-			if (open) setOpen(open, false, true);
-		}
-	});
 </script>
