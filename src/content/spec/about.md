@@ -50,6 +50,7 @@ Tôi là đồng tác giả bài nghiên cứu đăng trên *Review of Marketing
 ## Học vấn & ngoại ngữ
 
 - **Đại học FPT Cần Thơ** — ngành Digital Marketing, 2020 — 2024, đã tốt nghiệp.
+- **AI Fundamentals** — khóa học trực tuyến do Google ủy quyền, cung cấp qua Coursera, cấp ngày 19/12/2026. Mã xác thực: `YVV63I4A7C2E` · [Xác thực trên Coursera](https://coursera.org/verify/YVV63I4A7C2E) · <a href="/assets/certificates/ai-fundamentals-coursera-google.pdf" download="AI-Fundamentals-Coursera-Google-YVV63I4A7C2E.pdf">Tải chứng chỉ (PDF)</a>
 - **Tiếng Anh:** giao tiếp cơ bản.
 
 ## Mục tiêu

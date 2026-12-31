@@ -20,7 +20,7 @@
     "logo": "/assets/images/huong/logo.png"
   },
   "contact": {
-    "email": "trihuong.bussiness2002@gmail.com",
+    "email": "trihuong.work02@gmail.com",
     "phone": "0812618267",
     "zalo": "https://zalo.me/84812618267",
     "facebook": "https://www.facebook.com/huongnguyenk2",
@@ -146,7 +146,19 @@
     "time": "2020 — 2024",
     "status": "Đã tốt nghiệp",
     "english": "Tiếng Anh giao tiếp cơ bản",
-    "note": "Không hiển thị chứng chỉ trên web/CV."
+    "note": "Chứng chỉ AI Fundamentals (Google/Coursera) có sẵn file PDF để tải về.",
+    "certifications": [
+      {
+        "name": "AI Fundamentals",
+        "issuer": "Google · Coursera",
+        "description": "Khóa học trực tuyến do Google ủy quyền, cung cấp qua Coursera.",
+        "date": "19/12/2026",
+        "credentialId": "YVV63I4A7C2E",
+        "verifyUrl": "https://coursera.org/verify/YVV63I4A7C2E",
+        "file": "/assets/certificates/ai-fundamentals-coursera-google.pdf",
+        "fileName": "AI-Fundamentals-Coursera-Google-YVV63I4A7C2E.pdf"
+      }
+    ]
   },
   "timeline": [
     {
